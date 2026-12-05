@@ -34,6 +34,7 @@ export function renderContextBar({ dataset = "No dataset", horizon = 0, maxDay =
       <span class="contextbar__label">Dataset</span>
       <span class="contextbar__value truncate" style="max-width:240px">${dataset}</span>
       <span class="t-meta t-num">${int(totalRecords)} records</span>
+      <a class="btn btn--secondary btn--sm" href="#/data?tab=datasets" title="Upload a CSV / ZIP dataset or switch datasets">${raw(icon("dataset"))}Upload CSV</a>
     </div>
     <span class="contextbar__sep" aria-hidden="true"></span>
     <div class="contextbar__group" title="Days processed by the replay engine">

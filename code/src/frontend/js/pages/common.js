@@ -22,7 +22,10 @@ export function notStarted(ctx) {
     ${raw(icon("play"))}
     <div class="state__title">No days processed yet</div>
     <div class="state__body">${ctx.maxDay ? html`The active dataset spans ${ctx.maxDay} days. Use <b>Step</b> or <b>Run to Day ${ctx.maxDay}</b> in the bar above to start the replay — every view reflects only what was known on the day you are viewing.` : html`No dataset is loaded yet. Upload a CSV / ZIP dataset or pick a built-in dataset in <a href="${ctx.href("data", null, { tab: "datasets" })}">Data Explorer → Datasets</a>.`}</div>
-    ${!ctx.maxDay ? html`<div class="mt-4"><a class="btn btn--primary" href="${ctx.href("data", null, { tab: "datasets" })}">${raw(icon("dataset"))}Upload CSV / Select Dataset</a></div>` : ""}
+    <div class="row gap-3 mt-4 wrap" style="justify-content:center">
+      ${ctx.maxDay ? html`<button type="button" class="btn btn--primary" data-action="replay-all">${raw(icon("play"))}Run to Day ${ctx.maxDay}</button>` : ""}
+      <a class="btn ${ctx.maxDay ? "btn--secondary" : "btn--primary"}" href="${ctx.href("data", null, { tab: "datasets" })}">${raw(icon("dataset"))}Upload CSV / Select Dataset</a>
+    </div>
   </div></div>`;
 }
 
