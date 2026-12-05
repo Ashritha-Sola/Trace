@@ -112,6 +112,13 @@ cd src && TRACE_AUTH_ENABLED=false uvicorn backend.app.main:app --host 0.0.0.0 -
 **Evaluation**
 - From the UI: **Evaluation Lab → Run evaluation**.
 - From the command line: `cd code/src && python evaluate.py --versions data/datasets --json`.
+- **Baselines and ablations:** Evaluation Lab → *Run comparison*. This scores two simple baselines, the full model and four one-component-removed ablations on every labelled challenge folder (official A–E, `data/holdout/`, and generated datasets) with the same protocol.
+- **Held-out data:** `code/src/data/holdout/` holds three versions generated with fresh seeds after the thresholds were frozen. They were never used for tuning.
+
+**Generate a dataset**
+- In the app: **Data Explorer → Datasets → Generate a synthetic dataset**. Pick a seed (the same seed reproduces the same dataset) and a scenario. This runs `code/src/generate_dataset_cli.py`.
+- The new folder appears in the dataset list, with a ZIP and a flat CSV to download. Its labels go to a sibling `_eval_only/` folder and are read only by the Evaluation Lab.
+- From the command line: `cd code/src && python generate_dataset_cli.py [--seed N] [--risk|--no-risk] [--into-app]`.
 
 With thresholds frozen after tuning on `main`, all five dataset versions pass:
 

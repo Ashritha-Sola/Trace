@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import functools
 import json
+import re
 import threading
 from pathlib import Path
 from typing import Any, Literal
@@ -19,7 +20,7 @@ from .auth import COOKIE_NAME, LOCAL_PRINCIPAL, AuthError, AuthService, Principa
 from .config import get_settings
 from .datasets import discover_datasets, resolve_dataset
 from .db import Database
-from .eval_harness import evaluate_challenge_version, evaluate_engine
+from .eval_harness import compare_methods, evaluate_challenge_version, evaluate_engine, labelled_versions
 from .ingestion import load_dataset_from_path, normalize_entities, normalize_ground_truth, normalize_raw_rows
 from .replay import ReplayEngine
 from .schemas import BotExplainRequest, QARequest, ReviewActionRequest, SeedPayload
@@ -321,6 +322,56 @@ def _load_stored(dataset_id: str) -> tuple[Any, Any, Any, dict[str, Any]]:
     return loaded.records, loaded.ground_truth, loaded.entities, entry
 
 
+class GenerateRequest(BaseModel):
+    seed: int | None = Field(None, ge=0, le=2_147_483_647)
+    scenario: Literal["random", "risk", "null"] = "random"
+
+
+GENERATE_LOCK = threading.Lock()
+_SAFE_NAME = re.compile(r"^[A-Za-z0-9_.-]{1,80}$")
+
+
+@app.post("/api/datasets/generate")
+def generate_dataset(req: GenerateRequest, request: Request) -> dict[str, Any]:
+    """Run generate_dataset_cli.py in-app: a new synthetic challenge folder (+ eval-only labels, ZIP, flat CSV).
+
+    Generation never touches the active engine; the new folder is simply discovered like any other dataset.
+    Its labels go to a sibling `_eval_only/` folder and are read only by the Evaluation Lab.
+    """
+    import generate_dataset_cli as gen
+
+    argv = ["--into-app"] + (["--seed", str(req.seed)] if req.seed is not None else [])
+    argv += {"risk": ["--risk"], "null": ["--no-risk"]}.get(req.scenario, [])
+    if not GENERATE_LOCK.acquire(blocking=False):
+        raise HTTPException(status_code=409, detail="A dataset is already being generated. Try again when it finishes.")
+    try:
+        info = gen.run(gen.build_parser().parse_args(argv), app_data_dir=settings.data_dir)
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Generation failed: {type(exc).__name__}: {exc}") from exc
+    finally:
+        GENERATE_LOCK.release()
+    engine.audit.log(event_type="DATASET_GENERATE", actor=principal_of(request).username,
+                     payload={"name": info["name"], "seed": info["seed"], "qa_pass": info["qa_pass"]})
+    # Scenario parameters are evaluation-side knowledge: they are returned to the requester for the demo
+    # log, but the dataset itself carries no labels and the runtime engine never sees these values.
+    return {
+        **{k: v for k, v in info.items() if k not in {"folder", "zip", "flat_csv"}},
+        "dataset_id": f"generated/{info['name']}",
+        "downloads": {k: f"/api/datasets/generated/{info['name']}/download?format={k}" for k, p in (("zip", info["zip"]), ("csv", info["flat_csv"])) if p},
+    }
+
+
+@app.get("/api/datasets/generated/{name}/download")
+def download_generated(name: str, format: Literal["zip", "csv"] = "zip") -> FileResponse:
+    if not _SAFE_NAME.match(name):
+        raise HTTPException(status_code=400, detail="Invalid dataset name.")
+    fname = f"{name}.zip" if format == "zip" else f"{name}_flat.csv"
+    path = Path(settings.data_dir) / "generated" / "_exports" / fname
+    if not path.is_file():
+        raise HTTPException(status_code=404, detail=f"No {format} export for '{name}'.")
+    return FileResponse(path, filename=fname, media_type="application/zip" if format == "zip" else "text/csv")
+
+
 @app.post("/api/datasets/select")
 @locked
 def select_dataset(req: DatasetSelectRequest) -> dict[str, Any]:
@@ -563,6 +614,27 @@ def run_evaluation() -> dict[str, Any]:
             "message": "Seed both records and ground truth to run evaluation.",
         }
     return evaluate_engine(records, ground_truth, threshold_cfg=cfg, settings=settings)
+
+
+_compare_cache: dict[str, Any] = {}
+
+
+@app.get("/api/eval/compare")
+def eval_compare() -> dict[str, Any]:
+    """Baselines vs full model vs ablations on every labelled challenge folder (official A–E, held-out, generated).
+
+    Runs separate engines (never the analyst engine); cached per dataset fingerprints + thresholds.
+    """
+    versions = labelled_versions(settings.data_dir, exclude=[settings.state_dir])
+    if not versions:
+        return {"versions": [], "methods": [], "message": "No labelled challenge datasets found."}
+    with ENGINE_LOCK:
+        cfg = engine.threshold_cfg
+    key = json.dumps([[v[0], str(v[1].stat().st_mtime)] for v in versions] + [cfg.model_dump()], sort_keys=True, default=str)
+    if key not in _compare_cache:
+        _compare_cache.clear()
+        _compare_cache[key] = compare_methods(versions, cfg)
+    return _compare_cache[key]
 
 
 @app.post("/api/bot/explain")

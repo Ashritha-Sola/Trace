@@ -26,7 +26,7 @@
 .tag-new { display: inline-block; padding: 0 5px; border-radius: var(--radius-xs); background: var(--accent-soft); color: var(--accent-text); font-family: var(--font-sans); font-size: 10.5px; font-weight: var(--fw-semibold); text-transform: uppercase; letter-spacing: .04em; }
 .page-header__sub { max-width: 80ch; margin-top: var(--sp-2); }
 .state--hero { min-height: 60vh; }
-.state--hero svg { width: 36px; height: 36px; color: var(--accent); }
+.state--hero > svg { width: 36px; height: 36px; color: var(--accent); }
 
 /* ── Navigation additions ── */
 .nav__tools { display: flex; align-items: center; gap: var(--sp-4); }
@@ -396,3 +396,18 @@
 /* ---- Settings form ---------------------------------------------------------------------------- */
 .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--sp-5) var(--sp-6); }
 .form-grid .field:has(textarea), .form-grid__full { grid-column: 1 / -1; }
+/* Overview first-run: "What happens next" steps */
+.howto { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-6); }
+.howto__item { display: flex; gap: var(--sp-4); align-items: flex-start; }
+.howto__item .grow { display: flex; flex-direction: column; gap: var(--sp-1); }
+.howto__glyph { flex: none; width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; background: var(--accent-soft, var(--surface-2)); color: var(--accent); }
+.howto__glyph svg { width: 18px; height: 18px; }
+/* Evaluation Lab: baselines vs ablations */
+.cmp-bar { width: 120px; height: 8px; border-radius: 4px; background: var(--surface-sunken); overflow: hidden; }
+.cmp-bar__fill { display: block; height: 100%; }
+.cmp-bar__fill--ok { background: var(--accent); }
+.cmp-bar__fill--bad { background: var(--risk-emerging); }
+.table tr.row--emph td { background: var(--accent-soft); }
+.cmp-table td:first-child { min-width: 280px; white-space: normal; }
+.cmp-table .pass { white-space: nowrap; }
+.cmp-head { display: inline-block; max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }

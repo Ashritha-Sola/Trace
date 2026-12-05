@@ -1,11 +1,12 @@
 // Overview: enterprise posture on the viewed day. Everything is derived from /api/day/{viewed}.
-import { endpoints } from "../api.js";
+import { actions, endpoints } from "../api.js";
 import { barChart } from "../ui/charts.js";
 import { html, mount, raw } from "../ui/dom.js";
 import { icon } from "../ui/icons.js";
-import { byPriority, int, score, signed, statusMeta } from "../ui/format.js";
-import { emptyState, kpi, panel, reviewBadge, statusBadge } from "../ui/components.js";
-import { asOf, entityIndex, entityName, exposure, notStarted, pageHeader, pluralize } from "./common.js";
+import { byPriority, bytes, int, score, signed, statusMeta } from "../ui/format.js";
+import { emptyState, errorState, kpi, panel, reviewBadge, skeletonRows, statusBadge } from "../ui/components.js";
+import { toast } from "../ui/overlay.js";
+import { asOf, entityIndex, entityName, exposure, pageHeader, pluralize } from "./common.js";
 
 const STACKS = [
   { key: "emerging_count", label: "Emerging", color: "var(--risk-emerging)" },
@@ -30,10 +31,100 @@ function legend() {
   return html`<div class="legend">${STACKS.map((s) => html`<span class="legend__item"><span class="dot" style="background:${s.color}"></span>${s.label}</span>`)}</div>`;
 }
 
+const KIND = { challenge_folder: "Challenge folder", folder: "Folder", zip: "ZIP archive", file: "File" };
+
+const STEPS = [
+  ["data", "Ingest", "Records are released on the day they were observed, never earlier."],
+  ["graph", "Link", "Each day's signals join the knowledge graph through shared services, controls and semantic similarity."],
+  ["temporal", "Accumulate", "Clusters are scored on persistence, source diversity, severity trend and acceleration."],
+  ["audit", "Review", "Emerging and ambiguous hypotheses go to an analyst with evidence, counter-evidence and an audit trail."],
+];
+
+const nodeCount = (p, ...types) => (p.abstract_map?.nodes || []).filter((n) => types.includes(n.type || n.node_type)).length;
+
+/** First-run view (no day processed yet): built from the live dataset catalogue, not placeholder content. */
+function welcome(root, ctx) {
+  const p = ctx.payload || {};
+  const loaded = ctx.maxDay > 0;
+  mount(root, html`<div class="page">
+    ${pageHeader({
+      overline: loaded ? `Ready to replay · ${p.dataset_label || p.dataset_name}` : "Getting started",
+      title: "Overview",
+      subtitle: loaded
+        ? `${p.dataset_label || p.dataset_name} is loaded and the replay clock is at Day 0. Process days to see how risk emerges, one day at a time.`
+        : "No dataset is loaded. Choose one below, or upload your own, to start the day-by-day replay.",
+      actions: loaded
+        ? html`<button type="button" class="btn btn--secondary" data-action="replay-step">${raw(icon("next"))}Process Day 1</button><button type="button" class="btn btn--primary" data-action="replay-all">${raw(icon("play"))}Run to Day ${ctx.maxDay}</button>`
+        : html`<a class="btn btn--secondary" href="${ctx.href("data", null, { tab: "datasets" })}">${raw(icon("dataset"))}Upload CSV / ZIP</a>`,
+    })}
+    ${loaded ? html`<section class="panel kpi-row kpi-row--5 mb-6" aria-label="Active dataset">
+        ${kpi({ label: "Signal records", value: int(p.total_records), note: "Ready to replay" })}
+        ${kpi({ label: "Simulated days", value: int(ctx.maxDay), note: "Clock at Day 0" })}
+        ${kpi({ label: "Services & apps", value: int(nodeCount(p, "application", "service")), note: "From the reference catalogue" })}
+        ${kpi({ label: "Controls", value: int(nodeCount(p, "control")), note: "Linked to services" })}
+        ${kpi({ label: "Business objectives", value: int(nodeCount(p, "objective")), note: "Reachable through the graph" })}
+      </section>` : ""}
+    <div class="ws-grid">
+      <div class="span-8">${panel({
+        title: loaded ? "Switch dataset" : "Available datasets",
+        subtitle: "Discovered in the data directory. Evaluation labels, where present, are used only by the Evaluation Lab.",
+        flush: true,
+        body: html`<div id="ov-datasets">${skeletonRows(4)}</div>`,
+      })}</div>
+      <div class="span-4">${panel({
+        title: "What happens next",
+        subtitle: "Every view shows only what was known on the day you are viewing",
+        body: html`<ol class="howto">${STEPS.map(([ic, t, b]) => html`<li class="howto__item"><span class="howto__glyph">${raw(icon(ic))}</span><span class="grow"><span class="t-title">${t}</span><span class="t-meta">${b}</span></span></li>`)}</ol>`,
+      })}</div>
+    </div>
+  </div>`);
+
+  const host = root.querySelector("#ov-datasets");
+  endpoints.datasets().then((res) => {
+    if (!ctx.isCurrent() || !host) return;
+    const items = (res.datasets || []).filter((d) => d.compatible);
+    if (!items.length) {
+      mount(host, emptyState({ title: "No compatible datasets found", body: html`Upload a CSV, JSON or ZIP dataset in <a href="${ctx.href("data", null, { tab: "datasets" })}">Data Explorer → Datasets</a>.`, iconName: "dataset" }));
+      return;
+    }
+    mount(host, html`<div class="table-wrap"><table class="table">
+      <thead><tr><th>Dataset</th><th>Type</th><th class="num">Files</th><th class="num">Size</th><th>Evaluation labels</th><th class="num">Actions</th></tr></thead>
+      <tbody>${items.map((d) => html`<tr>
+        <td><span class="t-title t-mono">${d.id}</span>${d.active ? html` <span class="kv-pill">Active</span>` : ""}</td>
+        <td>${KIND[d.kind] || d.kind}</td>
+        <td class="num">${int(d.file_count)}</td>
+        <td class="num">${bytes(d.size_bytes)}</td>
+        <td>${d.evaluation_labels_available ? "Available" : html`<span class="t-3">None</span>`}</td>
+        <td class="num nowrap"><div class="row gap-3" style="justify-content:flex-end">
+          <button type="button" class="btn btn--ghost btn--sm" data-ov-load="${d.id}">Load</button>
+          <button type="button" class="btn btn--secondary btn--sm" data-ov-load="${d.id}" data-run="1">${raw(icon("play"))}Load &amp; run</button>
+        </div></td>
+      </tr>`)}</tbody></table></div>`);
+  }).catch((err) => { if (ctx.isCurrent()) mount(host, errorState({ title: "Could not list datasets", body: err.message })); });
+
+  const onClick = async (e) => {
+    const b = e.target.closest("[data-ov-load]");
+    if (!b) return;
+    root.querySelectorAll("[data-ov-load]").forEach((x) => { x.disabled = true; });
+    b.innerHTML = '<span class="spinner"></span>Loading…';
+    try {
+      const r = await actions.selectDataset(b.dataset.ovLoad, !!b.dataset.run);
+      toast(`${r.message} ${int(r.records_loaded)} records · ${r.max_day} days.`, { tone: "success" });
+      await ctx.reload({ followHorizon: true });
+    } catch (err) {
+      toast(`Could not load: ${err.message}`, { tone: "error", timeout: 8000 });
+      root.querySelectorAll("[data-ov-load]").forEach((x) => { x.disabled = false; });
+      b.textContent = b.dataset.run ? "Load & run" : "Load";
+    }
+  };
+  root.addEventListener("click", onClick);
+  return () => root.removeEventListener("click", onClick);
+}
+
 export default {
   async render(root, ctx) {
     const p = ctx.payload;
-    if (!ctx.horizon) return mount(root, notStarted(ctx)) && null;
+    if (!ctx.horizon) return welcome(root, ctx);
     const insights = [...(p.insights || [])].sort(byPriority);
     const raised = insights.filter((i) => i.status !== "none");
     const count = (s) => insights.filter((i) => i.status === s).length;

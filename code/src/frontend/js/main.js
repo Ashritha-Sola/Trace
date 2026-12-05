@@ -103,7 +103,7 @@ function renderChrome() {
       <div class="replay" role="group" aria-label="Replay engine">
         <span class="contextbar__label">Replay</span>
         <button class="btn btn--secondary btn--sm" data-action="replay-step" ${atEnd || busy ? raw("disabled") : ""} title="Process the next day of records">${raw(icon("next"))}Step</button>
-        <button class="btn btn--secondary btn--sm" data-action="replay-all" ${atEnd || busy ? raw("disabled") : ""} title="Process all remaining days">${raw(icon("play"))}Run to Day ${store.maxDay}</button>
+        <button class="btn btn--secondary btn--sm" data-action="replay-all" ${atEnd || busy ? raw("disabled") : ""} title="Process all remaining days">${raw(icon("play"))}${store.maxDay ? `Run to Day ${store.maxDay}` : "Run all"}</button>
         <button class="btn btn--ghost btn--sm btn--icon" data-action="replay-reset" ${store.horizon === 0 || busy ? raw("disabled") : ""} title="Reset the replay clock" aria-label="Reset the replay clock">${raw(icon("clock"))}</button>
       </div>
       ${busy ? html`<span class="busy" role="status"><span class="spinner"></span>${busy}</span>` : ""}`,

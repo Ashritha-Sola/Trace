@@ -181,10 +181,10 @@
 
 /* ── States ── */
 .state { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--sp-4); padding: var(--sp-10) var(--sp-8); text-align: center; color: var(--text-3); }
-.state svg { width: 28px; height: 28px; color: var(--text-3); }
+.state > svg { width: 28px; height: 28px; color: var(--text-3); }
 .state__title { font-size: var(--fs-body); font-weight: var(--fw-semibold); color: var(--text); }
 .state__body { max-width: 42ch; font-size: var(--fs-dense); }
-.state--error svg { color: var(--risk-emerging); }
+.state--error > svg { color: var(--risk-emerging); }
 .skeleton { position: relative; overflow: hidden; background: var(--surface-sunken); border-radius: var(--radius-xs); }
 .skeleton::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent); animation: shimmer 1.4s infinite; }
 [data-theme="nocturne"] .skeleton::after { background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent); }

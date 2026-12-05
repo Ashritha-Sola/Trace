@@ -82,6 +82,34 @@ function datasetCard(d) {
   </article>`;
 }
 
+/** Runs generate_dataset_cli.py on the server; the new folder is then discovered like any other dataset. */
+function generateCard() {
+  return html`<article class="ds-card">
+    <header class="row gap-3"><span class="ds-card__icon">${raw(icon("layers"))}</span>
+      <div class="stack grow"><h3 class="t-title">Generate a synthetic dataset</h3><span class="t-meta">Runs <span class="t-mono">generate_dataset_cli.py</span>: a full 90-day challenge folder, quality-checked, with labels kept apart for the Evaluation Lab.</span></div></header>
+    <div class="stack gap-3">
+      <label class="t-meta" for="gen-seed">Seed (blank = new random seed; the same seed reproduces the same dataset)</label>
+      <input id="gen-seed" class="input" type="number" min="0" step="1" placeholder="Random">
+      <label class="t-meta" for="gen-scenario">Scenario</label>
+      <select id="gen-scenario" class="select"><option value="random">Random (risk or no risk, drawn from the seed)</option><option value="risk">Emerging risk</option><option value="null">No emerging risk (baseline and decoys)</option></select>
+    </div>
+    <footer><button type="button" class="btn btn--primary" data-generate>${raw(icon("play"))}Generate dataset</button></footer>
+  </article>`;
+}
+
+function generatedResult(r) {
+  return html`<section class="panel mt-6"><header class="panel__header"><div class="stack"><h3 class="panel__title">Generated ${r.name}</h3><p class="panel__subtitle">Discovered as <span class="t-mono">${r.dataset_id}</span>. The scenario below is shown for the demo log only; the engine sees just the records.</p></div>
+    <div class="panel__actions row gap-3">${Object.entries(r.downloads || {}).map(([k, url]) => html`<a class="btn btn--ghost btn--sm" href="${url}" download>${k === "zip" ? "Download ZIP" : "Download flat CSV"}</a>`)}
+      <button class="btn btn--secondary btn--sm" data-load="${r.dataset_id}" data-run="false">Load</button><button class="btn btn--primary btn--sm" data-load="${r.dataset_id}" data-run="true">${raw(icon("play"))}Load &amp; replay</button></div></header>
+    <div class="panel__body"><dl class="kv kv--compact">
+      <dt>Seed</dt><dd class="t-mono">${r.seed}</dd>
+      <dt>Scenario</dt><dd>${r.risk_present ? `Emerging risk on ${r.risk_service} from Day ${r.risk_start_day}, strength ${r.signal_strength}` : "No emerging risk"}</dd>
+      <dt>Variation</dt><dd>${r.decoy_count} decoy bursts · ${r.drop_domains.length ? `missing source: ${r.drop_domains.join(", ")}` : "all sources present"}</dd>
+      <dt>Volume</dt><dd>${int(r.raw_rows)} raw rows → ${int(r.signal_records)} signal records over ${r.days} days</dd>
+      <dt>Quality checks</dt><dd>${r.qa_pass ? "All checks passed" : `Failed: ${r.qa_issues.join("; ")}`}</dd>
+    </dl></div></section>`;
+}
+
 async function renderDatasets(root, ctx) {
   const host = $("#ds-host", root);
   try {
@@ -90,7 +118,9 @@ async function renderDatasets(root, ctx) {
       <div class="ds-grid">${res.datasets.map(datasetCard)}
         <label class="ds-card ds-card--upload" tabindex="0"><input type="file" id="ds-upload" accept=".csv,.json,.jsonl,.ndjson,.txt,.zip" multiple hidden>
           ${raw(icon("dataset"))}<span class="t-title">Upload a dataset</span><span class="t-meta">Select <b>all CSV files</b> of a dataset at once (services, relationships, service_telemetry, incidents, …), a ZIP of them, or a single records file (CSV, JSON, JSONL). Baselines, signals and scores are computed from what you upload.</span></label>
-      </div>`);
+        ${generateCard()}
+      </div>
+      <div id="ds-generated"></div>`);
   } catch (err) {
     mount(host, errorState({ title: "Could not list datasets", body: err.message, retry: true }));
   }
@@ -177,6 +207,26 @@ export default {
         if (!ok) return;
         try { const r = await actions.deleteDataset(del.dataset.delete); toast(r.message, { tone: "success" }); renderDatasets(root, ctx); }
         catch (err) { toast(`Could not delete: ${err.message}`, { tone: "error" }); }
+        return;
+      }
+      const gen = e.target.closest("[data-generate]");
+      if (gen) {
+        const seedRaw = $("#gen-seed", root)?.value.trim();
+        const body = { scenario: $("#gen-scenario", root)?.value || "random" };
+        if (seedRaw) body.seed = Number(seedRaw);
+        gen.disabled = true;
+        gen.innerHTML = '<span class="spinner"></span>Generating…';
+        try {
+          const r = await actions.generateDataset(body);
+          toast(`Generated ${r.name} (seed ${r.seed}): ${int(r.signal_records)} signal records.`, { tone: r.qa_pass ? "success" : "warning" });
+          await renderDatasets(root, ctx);
+          const out = $("#ds-generated", root);
+          if (out) mount(out, generatedResult(r));
+        } catch (err) {
+          toast(`Could not generate: ${err.message}`, { tone: "error", timeout: 8000 });
+          gen.disabled = false;
+          gen.innerHTML = "Generate dataset";
+        }
         return;
       }
       const ld = e.target.closest("[data-load]");

@@ -1,0 +1,29 @@
+incident_id,service_id,control_id,severity,status,event_ts,observed_ts,duration_min,description
+INC-0001,SVC-PORTAL-UI,CTL-10,2,resolved,2026-01-07T10:00:00Z,2026-01-07T10:25:00Z,37,Transient worker restart and queue drain on SVC-PORTAL-UI
+INC-0002,SVC-MOB-API,CTL-07,3,resolved,2026-01-14T16:00:00Z,2026-01-14T16:25:00Z,35,Transient worker restart and queue drain on SVC-MOB-API
+INC-0003,SVC-MOB-API,CTL-07,3,resolved,2026-01-15T19:00:00Z,2026-01-15T19:25:00Z,13,Transient worker restart and queue drain on SVC-MOB-API
+INC-0004,SVC-WEB-CHK,CTL-07,2,resolved,2026-01-17T09:00:00Z,2026-01-17T09:25:00Z,35,Transient worker restart and queue drain on SVC-WEB-CHK
+INC-0005,SVC-PORTAL-UI,CTL-10,2,resolved,2026-01-27T18:00:00Z,2026-01-27T18:25:00Z,10,Transient worker restart and queue drain on SVC-PORTAL-UI
+INC-0006,SVC-ACH-CLR,CTL-07,2,resolved,2026-01-30T19:00:00Z,2026-01-30T19:25:00Z,36,Transient worker restart and queue drain on SVC-ACH-CLR
+INC-0007,SVC-WEB-CHK,CTL-07,2,resolved,2026-02-02T17:00:00Z,2026-02-02T17:25:00Z,31,Transient worker restart and queue drain on SVC-WEB-CHK
+INC-0008,SVC-MOB-API,CTL-07,3,resolved,2026-02-05T03:00:00Z,2026-02-05T03:25:00Z,36,Transient worker restart and queue drain on SVC-MOB-API
+INC-0009,SVC-MOB-API,CTL-07,3,resolved,2026-02-06T08:00:00Z,2026-02-06T08:25:00Z,11,Transient worker restart and queue drain on SVC-MOB-API
+INC-0010,SVC-MOB-API,CTL-07,3,resolved,2026-02-12T13:00:00Z,2026-02-12T13:25:00Z,28,Transient worker restart and queue drain on SVC-MOB-API
+INC-0011,SVC-WEB-CHK,CTL-07,2,resolved,2026-02-15T11:00:00Z,2026-02-15T11:25:00Z,25,Transient worker restart and queue drain on SVC-WEB-CHK
+INC-0012,SVC-WEB-CHK,CTL-07,2,resolved,2026-02-16T19:00:00Z,2026-02-16T19:25:00Z,35,Transient worker restart and queue drain on SVC-WEB-CHK
+INC-0013,SVC-MOB-API,CTL-07,3,resolved,2026-02-21T07:00:00Z,2026-02-21T07:25:00Z,44,Transient worker restart and queue drain on SVC-MOB-API
+INC-0014,SVC-PORTAL-UI,CTL-10,2,resolved,2026-03-04T14:00:00Z,2026-03-04T14:25:00Z,24,Transient worker restart and queue drain on SVC-PORTAL-UI
+INC-0015,SVC-WEB-CHK,CTL-07,2,resolved,2026-03-07T08:00:00Z,2026-03-07T08:25:00Z,21,Transient worker restart and queue drain on SVC-WEB-CHK
+INC-0016,SVC-PORTAL-UI,CTL-10,3,resolved,2026-03-11T21:00:00Z,2026-03-11T21:25:00Z,36,Transient worker restart and queue drain on SVC-PORTAL-UI
+INC-0017,SVC-PORTAL-UI,CTL-10,3,resolved,2026-03-12T10:00:00Z,2026-03-12T10:25:00Z,41,Transient worker restart and queue drain on SVC-PORTAL-UI
+INC-0018,SVC-ACH-CLR,CTL-07,3,resolved,2026-03-15T05:00:00Z,2026-03-15T05:25:00Z,44,Transient worker restart and queue drain on SVC-ACH-CLR
+INC-0019,SVC-MOB-API,CTL-07,2,resolved,2026-03-16T16:00:00Z,2026-03-16T16:25:00Z,42,Transient worker restart and queue drain on SVC-MOB-API
+INC-0020,SVC-ACH-CLR,CTL-07,2,resolved,2026-03-25T18:00:00Z,2026-03-25T18:25:00Z,15,Transient worker restart and queue drain on SVC-ACH-CLR
+INC-0021,SVC-ACH-CLR,CTL-06,5,resolved,2026-01-22T14:00:00Z,2026-01-22T14:15:00Z,65,Isolated batch file mount failure on ACH Clearing Engine resolved via standby mount
+INC-0022,SVC-WEB-CHK,CTL-08,4,resolved,2026-01-28T11:00:00Z,2026-01-28T11:20:00Z,35,CDN edge cache invalidation spike on Web Checkout resolved without payment impact
+INC-0023,SVC-WEB-CHK,CTL-08,4,resolved,2026-02-16T11:00:00Z,2026-02-16T11:20:00Z,35,CDN edge cache invalidation spike on Web Checkout resolved without payment impact
+INC-0024,SVC-PROC-ADP,CTL-02,2,open,2026-02-22T14:20:00Z,2026-02-22T14:50:00Z,55,Intermittent ISO8583 socket pool saturation during peak authorization window
+INC-0025,SVC-CARD-GW,CTL-01,3,investigating,2026-02-27T14:20:00Z,2026-02-27T14:50:00Z,70,Upstream retry burst causing connection backlog on processor link
+INC-0026,SVC-PROC-ADP,CTL-02,2,mitigated,2026-03-05T14:20:00Z,2026-03-05T14:50:00Z,55,Temporary connection pool flush reduced queue depth temporarily
+INC-0027,SVC-PROC-ADP,CTL-02,4,open,2026-03-12T14:20:00Z,2026-03-12T14:50:00Z,85,Recurring card authorization contention and issuer soft-decline escalation
+INC-0028,SVC-CARD-AUTH,CTL-03,4,open,2026-03-18T14:20:00Z,2026-03-18T14:50:00Z,85,Card authorization latency SLO degradation impacting legitimate payment approvals

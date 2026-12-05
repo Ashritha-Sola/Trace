@@ -8,7 +8,26 @@ import { emptyState, errorState, kpi, panel, statusBadge } from "../ui/component
 import { confirmDialog, toast } from "../ui/overlay.js";
 import { pageHeader } from "./common.js";
 
-let last = null; // { key, result } — evaluation is expensive, keep the last run per dataset/size
+let last = null;
+let lastCompare = null; // baselines/ablations across all labelled datasets (server-cached)
+
+const KIND_LABEL = { baseline: "Baseline", model: "Full model", ablation: "Ablation" };
+
+/** Methods × datasets: pass-rate bar, false-alert bar and a per-dataset detection cell, from GET /api/eval/compare. */
+function comparison(res) {
+  if (!res.methods?.length) return emptyState({ title: "No labelled datasets found", body: res.message || "", iconName: "eval" });
+  const maxFalse = Math.max(1, ...res.methods.map((m) => m.false_alert_days));
+  const cell = (r) => html`<td class="num"><span class="pass ${r.pass ? "pass--ok" : "pass--fail"}" title="${r.acceptable_window ? `Window Days ${r.acceptable_window[0]}–${r.acceptable_window[1]}` : "No risk present"} · ${r.false_alert_days} false alert-days">${raw(icon(r.pass ? "check" : "close"))}${r.detected_day ? `Day ${r.detected_day}` : r.acceptable_window ? "Missed" : "Quiet"}</span></td>`;
+  return html`<div class="table-wrap"><table class="table cmp-table">
+    <thead><tr><th>Method</th><th>Versions passed</th><th>False alert-days</th>${res.versions.map((v) => html`<th class="num t-mono" title="${v}"><span class="cmp-head">${v.split("/").pop()}</span></th>`)}</tr></thead>
+    <tbody>${res.methods.map((m) => html`<tr class="${m.kind === "model" ? "row--emph" : ""}">
+      <td><div class="t-title">${m.label}</div><div class="t-meta">${KIND_LABEL[m.kind] || m.kind}</div></td>
+      <td><div class="cmp-bar"><i class="cmp-bar__fill cmp-bar__fill--ok" style="width:${((m.passed / Math.max(1, m.total)) * 100).toFixed(1)}%"></i></div><div class="t-meta t-num">${m.passed} of ${m.total}</div></td>
+      <td><div class="cmp-bar"><i class="cmp-bar__fill cmp-bar__fill--bad" style="width:${((m.false_alert_days / maxFalse) * 100).toFixed(1)}%"></i></div><div class="t-meta t-num">${m.false_alert_days}</div></td>
+      ${m.results.map(cell)}
+    </tr>`)}</tbody></table></div>
+    <p class="t-meta mt-4">${res.protocol}</p>`;
+} // { key, result } — evaluation is expensive, keep the last run per dataset/size
 
 function windowBar(r, maxDay) {
   const [a, b] = r.acceptable_window || [];
@@ -59,10 +78,37 @@ export default {
           <button class="btn btn--primary" data-run>${raw(icon("play"))}${last?.key === key ? "Re-run evaluation" : "Run evaluation"}</button>`,
       })}
       <div class="banner mb-6">${raw(icon("info"))}<span>The evaluation replays <b>${ctx.payload.dataset_name || "the active dataset"}</b> from scratch in an isolated engine (all ${ctx.maxDay} days), so its results are independent of the day you are viewing and of reviewer decisions.</span></div>
+      ${panel({
+        title: "Baselines and ablations",
+        subtitle: "The same records, observed-day release and scoring protocol for every method, on every labelled dataset (official versions, held-out and generated)",
+        actions: html`<button class="btn btn--secondary btn--sm" data-compare>${raw(icon("play"))}${lastCompare ? "Refresh comparison" : "Run comparison"}</button>`,
+        flush: true,
+        body: html`<div id="cmp-host">${lastCompare ? comparison(lastCompare) : emptyState({ title: "Comparison not run yet", body: "Replays every labelled dataset once per method in isolated engines. The first run takes a minute or two; results are then cached on the server.", iconName: "eval" })}</div>`,
+      })}
+      <div class="mb-6"></div>
       <div id="ev-host">${last?.key === key ? results(last.result, ctx.maxDay) : emptyState({ title: "Evaluation not run yet", body: "Run it to score the detector on the active dataset. It can take a few seconds on large datasets.", iconName: "eval" })}</div>
     </div>`);
 
     root.addEventListener("click", async (e) => {
+      const cmp = e.target.closest("[data-compare]");
+      if (cmp) {
+        cmp.disabled = true;
+        cmp.innerHTML = '<span class="spinner"></span>Comparing…';
+        const host = $("#cmp-host", root);
+        host.setAttribute("aria-busy", "true");
+        try {
+          const t0 = performance.now();
+          lastCompare = await endpoints.compare();
+          mount(host, comparison(lastCompare));
+          toast(`Comparison finished in ${((performance.now() - t0) / 1000).toFixed(1)} s.`, { tone: "success" });
+        } catch (err) {
+          mount(host, errorState({ title: "Comparison failed", body: err.message }));
+        }
+        host.removeAttribute("aria-busy");
+        cmp.disabled = false;
+        cmp.innerHTML = `${icon("play")}Refresh comparison`;
+        return;
+      }
       const run = e.target.closest("[data-run]");
       if (run) {
         run.disabled = true;

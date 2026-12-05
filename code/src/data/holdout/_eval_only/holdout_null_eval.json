@@ -1,0 +1,33 @@
+{
+  "version": "holdout_null",
+  "risk_present": false,
+  "intended_scenario": "Baseline, isolated noise, and decoys only (no emerging risk)",
+  "business_objective": null,
+  "risk_service": null,
+  "reasonable_detection_window": null,
+  "expected_outcome": "none",
+  "expected_non_alert_decoys": [
+    {
+      "id": "DECOY-INC-ACH",
+      "day": 21,
+      "service": "SVC-ACH-CLR"
+    },
+    {
+      "id": "DECOY-BIZ-PROMO",
+      "days": [
+        41,
+        42,
+        43
+      ],
+      "services": [
+        "SVC-MOB-API",
+        "SVC-WEB-CHK"
+      ]
+    },
+    {
+      "id": "DECOY-GAP-TREAS",
+      "day": 52,
+      "service": "SVC-TREAS-RPT"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+control_id,name,service_id,control_type
+CTL-01,ISO8583 Framing & Retry Guard,SVC-CARD-GW,preventive
+CTL-02,Acquirer Circuit Breaker,SVC-PROC-ADP,preventive
+CTL-03,Authorization Latency SLO Monitor,SVC-CARD-AUTH,detective
+CTL-04,Token Cache Pool Watchdog,SVC-TOK-VLT,detective
+CTL-05,Velocity & Anomaly Rule Set,SVC-FRAUD-ENG,preventive
+CTL-06,Daily Ledger Reconciliation Check,SVC-ACH-CLR,detective
+CTL-07,Mobile API Auto-Scaler,SVC-MOB-API,preventive
+CTL-08,Checkout Rate Limiter,SVC-WEB-CHK,preventive
+CTL-09,Telemetry Agent Heartbeat,SVC-TREAS-RPT,detective
+CTL-10,Portal Session Timeout Guard,SVC-PORTAL-UI,preventive
+CTL-11,HSM Key Rotation Verifier,SVC-TOK-VLT,detective
+CTL-12,Cross-Region Failover Drill,SVC-PROC-ADP,corrective

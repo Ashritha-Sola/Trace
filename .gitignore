@@ -11,3 +11,7 @@ target/
 .state/
 .pytest_cache/
 *.egg-info/
+
+# Datasets generated at demo time (generate_dataset_cli.py / Data Explorer)
+generated_datasets/
+code/src/data/generated/

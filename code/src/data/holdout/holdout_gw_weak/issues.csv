@@ -1,0 +1,19 @@
+issue_id,service_id,control_id,severity,status,event_ts,observed_ts,description
+ISS-0001,SVC-PROC-ADP,CTL-02,2,monitoring,2025-03-10T09:00:00Z,2025-03-10T10:00:00Z,Known backlog maintenance item for SVC-PROC-ADP
+ISS-0002,SVC-CARD-AUTH,CTL-03,2,monitoring,2025-02-22T09:00:00Z,2025-02-22T10:00:00Z,Known backlog maintenance item for SVC-CARD-AUTH
+ISS-0003,SVC-TOK-VLT,CTL-04,2,monitoring,2025-08-28T09:00:00Z,2025-08-28T10:00:00Z,Known backlog maintenance item for SVC-TOK-VLT
+ISS-0004,SVC-FRAUD-ENG,CTL-05,2,monitoring,2025-10-06T09:00:00Z,2025-10-06T10:00:00Z,Known backlog maintenance item for SVC-FRAUD-ENG
+ISS-0005,SVC-ACH-CLR,CTL-06,2,monitoring,2025-07-17T09:00:00Z,2025-07-17T10:00:00Z,Known backlog maintenance item for SVC-ACH-CLR
+ISS-0006,SVC-MOB-API,CTL-07,2,monitoring,2025-09-25T09:00:00Z,2025-09-25T10:00:00Z,Known backlog maintenance item for SVC-MOB-API
+ISS-0007,SVC-WEB-CHK,CTL-08,2,monitoring,2025-06-03T09:00:00Z,2025-06-03T10:00:00Z,Known backlog maintenance item for SVC-WEB-CHK
+ISS-0008,SVC-TREAS-RPT,CTL-09,2,monitoring,2025-07-10T09:00:00Z,2025-07-10T10:00:00Z,Known backlog maintenance item for SVC-TREAS-RPT
+ISS-0009,SVC-PORTAL-UI,CTL-10,2,monitoring,2025-06-06T09:00:00Z,2025-06-06T10:00:00Z,Known backlog maintenance item for SVC-PORTAL-UI
+ISS-0010,SVC-CARD-GW,CTL-11,2,monitoring,2025-08-27T09:00:00Z,2025-08-27T10:00:00Z,Known backlog maintenance item for SVC-CARD-GW
+ISS-0011,SVC-PROC-ADP,CTL-12,2,open,2026-01-17T09:00:00Z,2026-01-17T10:00:00Z,Known backlog maintenance item for SVC-PROC-ADP
+ISS-0012,SVC-CARD-AUTH,CTL-01,2,open,2026-03-13T09:00:00Z,2026-03-13T10:00:00Z,Known backlog maintenance item for SVC-CARD-AUTH
+ISS-0013,SVC-TOK-VLT,CTL-02,2,open,2026-03-05T09:00:00Z,2026-03-05T10:00:00Z,Known backlog maintenance item for SVC-TOK-VLT
+ISS-0014,SVC-CARD-GW,CTL-01,3,open,2026-02-21T09:00:00Z,2026-02-21T10:00:00Z,Open connection-pool sizing weakness identified under peak card retry load on SVC-CARD-GW
+ISS-0015,SVC-ACH-CLR,CTL-04,2,open,2026-03-05T09:00:00Z,2026-03-05T10:00:00Z,Known backlog maintenance item for SVC-ACH-CLR
+ISS-0016,SVC-MOB-API,CTL-05,2,open,2026-03-07T09:00:00Z,2026-03-07T10:00:00Z,Known backlog maintenance item for SVC-MOB-API
+ISS-0017,SVC-WEB-CHK,CTL-06,2,open,2026-01-26T09:00:00Z,2026-01-26T10:00:00Z,Known backlog maintenance item for SVC-WEB-CHK
+ISS-0018,SVC-TREAS-RPT,CTL-07,2,open,2026-01-10T09:00:00Z,2026-01-10T10:00:00Z,Known backlog maintenance item for SVC-TREAS-RPT

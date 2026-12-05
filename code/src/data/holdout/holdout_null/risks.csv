@@ -1,0 +1,11 @@
+risk_id,name,category,description
+OBJ-AUTH,Authorize legitimate card payments reliably,objective,Completing legitimate customer payments
+OBJ-PROTECT,Protect cardholder accounts and PAN tokens,objective,Safeguarding customer credentials and tokens
+OBJ-FRAUD,Prevent fraudulent payment activity,objective,Blocking unauthorized transactions without false declines
+OBJ-SETTLE,Accurate daily clearing and ledger settlement,objective,Reconciling batch settlement funds
+OBJ-AVAIL,Maintain digital channel availability,objective,Sustaining 99.95% payment channel uptime
+OBJ-DETECT,Detect operational degradation promptly,objective,Timely telemetry and incident observability
+RSK-CONTENTION,Connection-pool & retry contention degradation,risk,Cascading timeout creep across payment routing
+RSK-FALSE-DEC,Elevated false-decline rate on legitimate cards,risk,Customer checkout abandonment and revenue loss
+RSK-SETTLE-BRK,Settlement reconciliation break,risk,Delayed clearing and ledger exceptions
+RSK-TELEM-GAP,Observability pipeline telemetry gap,risk,Blind spots during batch ingestion

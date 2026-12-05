@@ -54,6 +54,7 @@ export const endpoints = {
   audit: (limit, eventType) => api("/api/audit", { params: { limit, event_type: eventType } }),
   verifyAudit: () => api("/api/audit/verify"),
   evaluation: () => api("/api/eval", { timeoutMs: 300000 }),
+  compare: () => api("/api/eval/compare", { timeoutMs: 600000 }),
   authStatus: () => api("/api/auth/status"),
   assistantConfig: () => api("/api/assistant/config"),
 };
@@ -66,6 +67,7 @@ export const actions = {
   step: () => api("/api/replay/step", { method: "POST" }),
   runAll: () => api("/api/replay/run-all", { method: "POST", timeoutMs: 300000 }),
   reset: () => api("/api/replay/reset", { method: "POST" }),
+  generateDataset: (body) => api("/api/datasets/generate", { method: "POST", body, timeoutMs: 180000 }),
   selectDataset: (datasetId, runAll) => api("/api/datasets/select", { method: "POST", body: { dataset_id: datasetId, run_all: runAll }, timeoutMs: 300000 }),
   injectNoise: (day) => api("/api/noise/inject", { method: "POST", params: { day } }),
   /** Upload one or more files (all CSVs of a challenge folder, a zip, or a single records file). */
