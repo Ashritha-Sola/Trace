@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from copy import deepcopy
+from pathlib import Path
 from typing import Any
 
 from .config import AppSettings, ThresholdConfig, get_settings, load_threshold_config
@@ -11,8 +12,7 @@ from .schemas import GroundTruthEntry, Insight, Record
 
 
 def _match_insight_to_gt(insight: Insight, gt: GroundTruthEntry) -> bool:
-    if insight.scenario_id and gt.scenario_id and insight.scenario_id == gt.scenario_id:
-        return True
+    """Label-free match: evidence overlap or affected entities only. Scenario labels never reach insights (ISS-09)."""
     if gt.required_evidence:
         overlap = set(insight.evidence) & set(gt.required_evidence)
         if len(overlap) >= max(1, len(gt.required_evidence) // 2):
@@ -130,12 +130,11 @@ def evaluate_engine(
         )
 
     # Check if any unassociated emerging insights fired outside ground-truth scenarios
-    matched_gt_ids = {gt.scenario_id for gt in ground_truth}
+    # Every emerging insight that matches no ground-truth scenario is a false alert (ISS-09)
     for d, ins_list in daily_insights.items():
         for ins in ins_list:
-            if ins.status == "emerging" and ins.scenario_id and ins.scenario_id not in matched_gt_ids:
-                if not any(_match_insight_to_gt(ins, gt) for gt in ground_truth):
-                    false_alerts += 1
+            if ins.status == "emerging" and not any(_match_insight_to_gt(ins, gt) for gt in ground_truth):
+                false_alerts += 1
 
     total = len(ground_truth)
     return {
@@ -184,4 +183,97 @@ def tune_thresholds(
     return {
         "best_params": best_params,
         "best_report": best_report,
+    }
+
+
+_STATUS_RANK = {"emerging": 3, "ambiguous": 2, "unknown_pattern": 1, "none": 0}
+
+
+def evaluate_challenge_version(vdir: Path, gt: dict[str, Any], cfg: ThresholdConfig | None = None) -> dict[str, Any]:
+    """Score one challenge-folder version against its `_eval_only` labels.
+
+    Labels are read by the caller from `_eval_only/<ver>_eval.json` and used only here, after a label-free replay.
+    Shared by `evaluate.py --versions` and `/api/eval` so both report identical numbers.
+    """
+    from .challenge_adapter import load_challenge_folder
+
+    cfg = cfg or load_threshold_config()
+    records, entities, meta = load_challenge_folder(vdir)
+    eng = ReplayEngine(threshold_cfg=cfg, auto_load_store=False)
+    eng.load_dataset(records, entities=entities, dataset_name=vdir.name, clear_existing=True,
+                     persist=False, log_seed=False, restore_reviews=False)
+    daily = eng.run_all(log_audit=False)
+
+    risk_present = bool(gt.get("risk_present", False))
+    target_svc = gt.get("risk_service")
+    coupled_svc = gt.get("coupled_service")
+    targets = {s for s in (target_svc, coupled_svc) if s}
+    win = gt.get("reasonable_detection_window") or {}
+    earliest, latest = win.get("earliest_day"), win.get("latest_day")
+
+    target_emerging: list[tuple[int, Insight]] = []
+    false_emerging_days: list[int] = []
+    ambiguous_target_days: list[int] = []
+    off_target_ambiguous = 0  # ambiguous/unknown insight-days not touching the labelled risk (noise budget, ISS-06)
+    for d in range(1, eng.max_day + 1):
+        for ins in daily.get(d, []):
+            on_target = risk_present and bool(targets & set(ins.entities))
+            if ins.status == "emerging":
+                (target_emerging.append((d, ins)) if on_target else false_emerging_days.append(d))
+            elif ins.status in {"ambiguous", "unknown_pattern"}:
+                if on_target:
+                    ambiguous_target_days.append(d)
+                else:
+                    off_target_ambiguous += 1
+
+    final = daily.get(eng.max_day, [])
+    scoped = [i for i in final if targets & set(i.entities)] if risk_present else final
+    final_state = max((i.status for i in scoped), key=lambda s: _STATUS_RANK.get(s, 0), default="none")
+
+    first_ins = target_emerging[0][1] if target_emerging else None
+    if not risk_present:
+        passed = not false_emerging_days
+        detected_day, timing_err = None, 0
+        note = "Clean null baseline (0 false emerging alerts)" if passed else f"False emerging alerts on days {false_emerging_days[:10]}"
+    elif target_emerging:
+        first_em = target_emerging[0][0]
+        detected_day = first_em
+        if earliest <= first_em <= latest:
+            timing_err, passed = 0, not false_emerging_days
+            note = f"Detected emerging on Day {first_em} within [{earliest}, {latest}]"
+        elif first_em < earliest:
+            timing_err, passed, note = first_em - earliest, False, f"Too early: Day {first_em} < {earliest}"
+        else:
+            timing_err, passed, note = first_em - latest, False, f"Too late: Day {first_em} > {latest}"
+    else:
+        detected_day = ambiguous_target_days[0] if ambiguous_target_days else None
+        timing_err, passed = None, False
+        note = f"Never reached emerging (ambiguous days: {ambiguous_target_days[:5]})"
+
+    return {
+        "version": vdir.name,
+        "risk_present": risk_present,
+        "target_service": target_svc,
+        "acceptable_window": [earliest, latest] if risk_present else None,
+        "detected_day": detected_day,
+        "timing_error_days": timing_err,
+        "false_alerts": len(false_emerging_days),
+        "off_target_ambiguous": off_target_ambiguous,
+        "final_state": final_state,
+        "signals_extracted": meta["extracted_signal_records"],
+        "pass": passed,
+        "note": note,
+        # UI-shaped row (Evaluation Lab), same fields as evaluate_engine results
+        "scenario_row": {
+            "scenario_id": gt.get("version", vdir.name),
+            "expected_risk": gt.get("intended_scenario"),
+            "expected_status": "emerging" if risk_present else "none",
+            "acceptable_window": [earliest, latest] if risk_present else [1, eng.max_day],
+            "detected_day": detected_day,
+            "detected_risk": first_ins.risk if first_ins else None,
+            "confidence": first_ins.confidence if first_ins else None,
+            "pass": passed,
+            "reason": note,
+        },
+        "max_day": eng.max_day,
     }

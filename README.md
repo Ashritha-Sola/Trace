@@ -104,8 +104,13 @@ PYTHONPATH=src uvicorn backend.app.main:app --host 0.0.0.0 --port 8080
 - Run it from the UI: **Evaluation Lab → Run evaluation**.
 - Or from the command line: `cd code/src && python evaluate.py --versions data/datasets --json`.
 
-**Known limitation**
-The 90K-record scale/performance test (`test_90k_records_scale_performance`) is excluded from the default run in `code/pytest.ini`. It is an open performance item and is not counted as passing.
+**Scale test**
+The 90K-record scale/performance test (`test_90k_records_scale_performance`) runs in the default suite and completes in about 25 s against its 30 s budget in the Docker image.
+
+**Known limitations**
+- The null version shows 4 *ambiguous* (not emerging) insight-days from single-domain security bursts on one service. These are review prompts, not alerts.
+- Engine state (records, graph, insights) is rebuilt from the seeded files on restart. Reviews, the review journal and the replay clock persist per dataset in `engine_state.json`; graph history has no retention limit.
+- The default image uses hashing n-gram semantics. Transformer embeddings need `INSTALL_ML=true` and a pre-downloaded model.
 
 **Repository layout**
 ```

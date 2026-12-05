@@ -1,0 +1,10 @@
+# Failure-mode taxonomy used to label clusters that carry no explicit failure_mode (ISS-20).
+# Label -> descriptive keywords. Replace or extend for non-payments business units; no code change needed.
+failure_modes:
+  "Card Authorization & Gateway Degradation": "card gateway authorization issuer decline timeout iso8583 processor adapter 3ds pan tokenize acquirer"
+  "Payment Settlement & Reconciliation Failure": "payment settlement reconciliation mismatch failed transaction clearing ledger break ach wire batch"
+  "Processor Adapter & Routing Resilience Risk": "processor adapter routing failover external gateway sla breach partner webhook circuit breaker"
+  "Access & Identity Control Breakdown": "unauthorized access privilege escalation authentication login token bypass permission failure"
+  "Data Integrity & Pipeline Drift": "data corruption schema drift missing batch feed pipeline delay stale record checksum"
+  "Availability & Latency Degradation": "timeout latency outage thread pool exhaustion memory leak queue backlog service unavailable"
+  "Change & Release Governance Gap": "deployment rollback config change unapproved release patch regression build defect"

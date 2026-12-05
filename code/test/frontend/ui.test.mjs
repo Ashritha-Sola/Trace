@@ -106,7 +106,7 @@ test("IA covers the whole workflow and keeps evaluation out of runtime stages", 
 import { niceStep, ticks, sparkline, statusColor } from "../../src/frontend/js/ui/charts.js";
 import { evidenceIndex, levelForZoom, LEVEL_ZOOM, metaEdges } from "../../src/frontend/js/graph/view.js";
 import { pool } from "../../src/frontend/js/store.js";
-import { exposure, entityIndex, entityName, pluralize } from "../../src/frontend/js/pages/common.js";
+import { exposure, entityIndex, entityName, pluralize, resolveInsight } from "../../src/frontend/js/pages/common.js";
 
 test("chart ticks are nice, integer when asked, and cover the domain", () => {
   assert.equal(niceStep(100, 5), 20);
@@ -162,4 +162,25 @@ test("objective exposure and entity naming come from the payload", () => {
   assert.equal(entityName(idx, "X"), "X");
   assert.equal(pluralize(1, "entity", "entities"), "1 entity");
   assert.equal(pluralize(3, "signal"), "3 signals");
+});
+
+test("investigation resolves assessment ids and shared hypothesis lineage ids (audit regression)", () => {
+  const ins = [
+    { id: "INS-D47-CLU-A", hypothesis_id: "HYP-D38-CLU-A", status: "emerging" },
+    { id: "INS-D47-NOISE-1", hypothesis_id: "HYP-D47-NOISE-1", status: "none" },
+  ];
+  assert.equal(resolveInsight(ins, "INS-D47-CLU-A", null).id, "INS-D47-CLU-A");
+  // A HYP-… id in the path (copied from the page chip) used to 404 against /api/insights
+  assert.equal(resolveInsight(ins, "HYP-D38-CLU-A", null).id, "INS-D47-CLU-A");
+  assert.equal(resolveInsight(ins, "INS-D99-MISSING", null), null);
+  assert.equal(resolveInsight(ins, null, "HYP-D47-NOISE-1").id, "INS-D47-NOISE-1");
+  assert.equal(resolveInsight(ins, null, null).id, "INS-D47-CLU-A");
+  assert.equal(resolveInsight([], null, null), null);
+});
+
+test("audit event-type filter options are escaped (audit regression)", async () => {
+  const types = ["REVIEWER_ACTION", '"><img src=x onerror=alert(1)>'];
+  const out = String(html`${types.map((t) => html`<option value="${t}">${t.replace(/_/g, " ").toLowerCase()}</option>`)}`);
+  assert.ok(!out.includes("<img"), out);
+  assert.ok(out.includes('<option value="REVIEWER_ACTION">reviewer action</option>'));
 });

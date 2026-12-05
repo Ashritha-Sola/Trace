@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import logging
 import re
 from typing import Sequence
@@ -40,6 +41,18 @@ DEFAULT_FAILURE_MODES: dict[str, str] = {
 }
 
 
+
+def load_failure_modes() -> dict[str, str]:
+    """Taxonomy from `config/failure_modes.yaml` (ISS-20); the built-in payments taxonomy is only a fallback."""
+    try:
+        from .config import CONFIG_DIR, load_yaml
+
+        raw = (load_yaml(CONFIG_DIR / "failure_modes.yaml") or {}).get("failure_modes") or {}
+        modes = {str(k): str(v) for k, v in raw.items() if str(v).strip()}
+        return modes or dict(DEFAULT_FAILURE_MODES)
+    except Exception:  # missing/invalid file must never break detection
+        return dict(DEFAULT_FAILURE_MODES)
+
 class SemanticEngine:
     """Computes cached fixed-dimension semantic embeddings for 90K+ record throughput."""
 
@@ -49,6 +62,7 @@ class SemanticEngine:
         self._backend = "hashing-ngram"
         self._text_vec_cache: dict[str, np.ndarray] = {}
         self._failure_mode_vecs: np.ndarray | None = None
+        self.failure_modes = load_failure_modes()
         self._word_hv = HashingVectorizer(
             n_features=1024,
             lowercase=True,
@@ -76,6 +90,9 @@ class SemanticEngine:
             try:
                 self._st_model = SentenceTransformer(self.model_name, local_files_only=True)
             except Exception:
+                # Offline by default (ISS-26): download only when explicitly allowed, never stall startup.
+                if os.getenv("RISK_RADAR_ALLOW_MODEL_DOWNLOAD", "").lower() not in {"1", "true", "yes"}:
+                    raise
                 self._st_model = SentenceTransformer(self.model_name)
             self._backend = f"sentence-transformers:{self.model_name}"
             logger.info("Loaded SentenceTransformer model: %s", self.model_name)
@@ -220,10 +237,10 @@ class SemanticEngine:
 
         sample = sorted(records[:500], key=lambda r: (-r.severity, r.day))[:25]
         combined_text = " ".join(dict.fromkeys(self._record_semantic_text(r) for r in sample))
-        labels = list(DEFAULT_FAILURE_MODES.keys())
+        labels = list(self.failure_modes.keys())
 
         if self._failure_mode_vecs is None:
-            self._failure_mode_vecs = self.embed_texts([DEFAULT_FAILURE_MODES[lbl] for lbl in labels])
+            self._failure_mode_vecs = self.embed_texts([self.failure_modes[lbl] for lbl in labels])
         query_vec = self.embed_texts([combined_text])
         sims = cosine_similarity(query_vec, self._failure_mode_vecs)[0]
 

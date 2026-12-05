@@ -45,6 +45,8 @@ class ThresholdConfig(BaseModel):
             "delay_weight": 0.15,
         }
     )
+    # Challenge-folder adapter: days used to learn the per-(service, hour, weekday) baseline
+    adapter: dict[str, float] = Field(default_factory=lambda: {"baseline_days": 33})
     novelty: dict[str, float] = Field(
         default_factory=lambda: {
             "min_community_size": 3,

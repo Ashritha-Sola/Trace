@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections import defaultdict
+from collections import defaultdict, deque
 from dataclasses import dataclass
 from typing import Any
 
@@ -68,6 +68,9 @@ class KnowledgeGraph:
         self._last_clusters: list[ClusterCandidate] = []
         self.daily_diffs: dict[int, GraphDiff] = {}
         self._prev_cluster_sizes: dict[str, int] = {}
+        # Entity-to-entity adjacency (no record nodes): keeps traversals independent of record volume
+        self._entity_adj: dict[str, set[str]] = defaultdict(set)
+        self._records_by_day: dict[int, list[Record]] = defaultdict(list)
 
     def reset(self) -> None:
         self.graph.clear()
@@ -79,6 +82,8 @@ class KnowledgeGraph:
         self._last_clusters = []
         self.daily_diffs.clear()
         self._prev_cluster_sizes.clear()
+        self._entity_adj.clear()
+        self._records_by_day.clear()
         for ent in self.entity_catalog.values():
             self._register_catalogue_entity(ent)
 
@@ -107,6 +112,14 @@ class KnowledgeGraph:
         for obj in ent.supports:
             self._ensure_entity_node(obj, "objective", obj, day=1, added_nodes=added_nodes)
             self._ensure_edge(ent.id, obj, "SUPPORTS_OBJECTIVE", day=1, added_edges=added_edges, provenance="reference")
+        for rel in ent.relations:
+            tgt = str(rel.get("target") or "").strip()
+            if not tgt or tgt == ent.id:
+                continue
+            tcat = self.entity_catalog.get(tgt)
+            self._ensure_entity_node(tgt, tcat.type if tcat else "entity", tgt, day=1, added_nodes=added_nodes)
+            relation = str(rel.get("relation") or "related").strip().upper().replace(" ", "_")
+            self._ensure_edge(ent.id, tgt, relation, day=1, added_edges=added_edges, provenance="reference")
 
     def _ensure_entity_node(
         self,
@@ -159,6 +172,10 @@ class KnowledgeGraph:
                 **(extra or {}),
             }
             self.graph.add_edge(u, v, **attrs)
+            nodes = self.graph.nodes
+            if nodes[u].get("node_type") != "record" and nodes[v].get("node_type") != "record":
+                self._entity_adj[u].add(v)
+                self._entity_adj[v].add(u)
             if len(added_edges) < 350:
                 added_edges.append(attrs)
 
@@ -176,6 +193,7 @@ class KnowledgeGraph:
             if rec.id in self.records_by_id:
                 continue
             self.records_by_id[rec.id] = rec
+            self._records_by_day[rec.day].append(rec)
             new_records.append(rec)
 
             rec_attrs = {
@@ -190,7 +208,6 @@ class KnowledgeGraph:
                 "status": rec.status,
                 "completeness": rec.completeness,
                 "delayed": rec.delayed,
-                "scenario_id": rec.scenario_id,
             }
             self.graph.add_node(rec.id, **rec_attrs)
             if len(added_nodes) < 250:
@@ -235,7 +252,8 @@ class KnowledgeGraph:
                 self._contradict_adj[rec.id].add(source_id)
 
         # Sparse-backbone Entity-Bucketed Hybrid Linking within rolling window (O(N) for 90K+ records)
-        min_link_day = max(1, day - self.rolling_window_days)
+        # Same window as the temporal scorer (replay.step_day): days [day - window + 1, day]
+        min_link_day = max(1, day - self.rolling_window_days + 1)
         for rec in new_records:
             anchors = self._strong_entities(rec)
             if not anchors:
@@ -288,7 +306,7 @@ class KnowledgeGraph:
                         break
 
         # Compute cluster growth diff once per day on active window records
-        window_recs = [r for r in self.records_by_id.values() if min_link_day <= r.day <= day]
+        window_recs = [r for d in range(min_link_day, day + 1) for r in self._records_by_day.get(d, [])]
         clusters = self.get_candidate_clusters(window_records=window_recs)
         self._last_clusters = clusters
         cluster_growth: dict[str, int] = {}
@@ -474,16 +492,13 @@ class KnowledgeGraph:
                 continue
             # Traverse ONLY entity-to-entity edges (avoid traversing through 90K record nodes!)
             visited = {ent: 0}
-            queue = [ent]
+            queue = deque([ent])
             while queue:
-                curr = queue.pop(0)
+                curr = queue.popleft()
                 dist = visited[curr]
                 if dist >= max_hops:
                     continue
-                for nbr in self.graph.neighbors(curr):
-                    ntype = self.graph.nodes[nbr].get("node_type")
-                    if ntype == "record":
-                        continue
+                for nbr in sorted(self._entity_adj.get(curr, ())):
                     if not self._edge_visible(curr, nbr, max_day) or not self._entity_visible(nbr, max_day):
                         continue
                     if nbr not in visited:
@@ -538,10 +553,8 @@ class KnowledgeGraph:
 
         # Connected entity-to-entity links (abstracted from raw errors)
         connected_entities: list[dict[str, Any]] = []
-        for nbr in self.graph.neighbors(entity_id):
+        for nbr in sorted(self._entity_adj.get(entity_id, ())):
             nbr_data = self.graph.nodes[nbr]
-            if nbr_data.get("node_type") == "record":
-                continue
             if not self._edge_visible(entity_id, nbr, max_day) or not self._entity_visible(nbr, max_day):
                 continue
             edge_data = self.graph[entity_id][nbr]
@@ -565,9 +578,7 @@ class KnowledgeGraph:
         reach_entities = self.get_blast_radius([entity_id], max_hops=2, max_day=max_day)
         inspect_paths: list[list[str]] = []
         for tgt in reach_entities[:20]:
-            for nbr in self.graph.neighbors(entity_id):
-                if self.graph.nodes[nbr].get("node_type") == "record":
-                    continue
+            for nbr in sorted(self._entity_adj.get(entity_id, ())):
                 if not self._edge_visible(entity_id, nbr, max_day) or not self._entity_visible(nbr, max_day):
                     continue
                 if nbr == tgt:
@@ -666,8 +677,11 @@ class KnowledgeGraph:
 
         edges: list[dict[str, Any]] = []
         horizon = max_day if (max_day is not None and max_day > 0) else None
-        for u, v, data in self.graph.edges(data=True):
-            if u in entity_ids and v in entity_ids and self._edge_visible(u, v, horizon):
+        for u in sorted(entity_ids):
+            for v in sorted(self._entity_adj.get(u, ())):
+                if u >= v or v not in entity_ids or not self._edge_visible(u, v, horizon):
+                    continue
+                data = self.graph[u][v]
                 relation = data.get("relation", "RELATED")
                 edges.append(
                     {

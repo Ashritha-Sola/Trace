@@ -52,6 +52,16 @@ export function exposure(insights) {
   return m;
 }
 
+/**
+ * Assessment to open in the Investigation workspace. A path id may be an assessment id (INS-…) or a
+ * hypothesis lineage id (HYP-…, as shown on the page and shared between analysts); ?hyp= is also accepted.
+ * Returns null when a requested id is not assessed on the viewed day.
+ */
+export function resolveInsight(insights, id, hyp) {
+  if (id) return insights.find((i) => i.id === id) || insights.find((i) => i.hypothesis_id === id) || null;
+  return (hyp && insights.find((i) => i.hypothesis_id === hyp)) || insights.find((i) => i.status !== "none") || insights[0] || null;
+}
+
 export function pluralize(n, one, many = `${one}s`) {
   return `${n} ${n === 1 ? one : many}`;
 }

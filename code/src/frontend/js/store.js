@@ -28,7 +28,7 @@ function memo(cache, key, fn) {
   return cache.get(key);
 }
 
-/** Never requests a day beyond the horizon: GET /api/day/{d>clock} would advance the backend clock. */
+/** Never requests a day beyond the horizon: GET /api/day/{d>clock} is rejected (409); advancing is an explicit POST. */
 export function loadDay(day) {
   const d = Math.max(0, Math.min(day, store.horizon));
   return memo(dayCache, d, () => endpoints.day(d));

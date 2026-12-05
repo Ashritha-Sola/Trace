@@ -37,6 +37,8 @@ class EntityMetadata(BaseModel):
     serves: list[str] = Field(default_factory=list)
     depends_on: list[str] = Field(default_factory=list)
     supports: list[str] = Field(default_factory=list)
+    # Any other declared reference relationship: [{"target": id, "relation": "monitors"}, ...]
+    relations: list[dict[str, str]] = Field(default_factory=list)
     extra: dict[str, Any] = Field(default_factory=dict)
 
 
@@ -56,7 +58,7 @@ class Record(BaseModel):
     objective: str | None = None
     failure_mode: str | None = None
     risk_theme: str | None = None
-    scenario_id: str | None = None
+    # scenario labels are evaluation-only: never kept on runtime records (ISS-09)
     status: str | None = None
     contradicts: str | None = None
     completeness: float = 1.0
@@ -120,7 +122,6 @@ class Insight(BaseModel):
     narrative: str = ""
     citation_verified: bool = True
     novelty: bool = False
-    scenario_id: str | None = None
     review_status: ReviewDecision = "pending"
     review_notes: list[dict[str, Any]] = Field(default_factory=list)
     # Investigation identity: stable across consecutive days while evidence continues (assigned by the replay engine)
@@ -176,12 +177,12 @@ class ReviewActionRequest(BaseModel):
         "dismissed",
         "escalated",
     ]
-    reviewer: str = "risk_analyst"
-    rationale: str = ""
+    reviewer: str = Field(default="risk_analyst", max_length=80)
+    rationale: str = Field(default="", max_length=2000)
 
 
 class QARequest(BaseModel):
-    question: str
+    question: str = Field(max_length=1000)
     day: int | None = None
 
 

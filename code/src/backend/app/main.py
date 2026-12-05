@@ -2,7 +2,11 @@
 
 from __future__ import annotations
 
+import functools
+import json
+import os
 import tempfile
+import threading
 from pathlib import Path
 from typing import Any
 
@@ -15,7 +19,7 @@ from pydantic import BaseModel
 
 from .config import get_settings
 from .datasets import discover_datasets, resolve_dataset
-from .eval_harness import evaluate_engine
+from .eval_harness import evaluate_challenge_version, evaluate_engine
 from .ingestion import load_dataset_from_path, normalize_entities, normalize_ground_truth, normalize_raw_rows
 from .replay import ReplayEngine
 from .schemas import BotExplainRequest, QARequest, ReviewActionRequest, SeedPayload
@@ -30,19 +34,37 @@ app = FastAPI(
     version="2.0.0",
 )
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+# The UI is served from the same origin, so cross-origin access is off unless explicitly allowed.
+_cors = [o.strip() for o in os.getenv("CORS_ALLOW_ORIGINS", "").split(",") if o.strip()]
+if _cors:
+    app.add_middleware(CORSMiddleware, allow_origins=_cors, allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
+
+# One engine, one clock: every request that reads or mutates engine state is serialised.
+# (Sync endpoints run in a thread pool, so without this concurrent steps/reviews race.)
+ENGINE_LOCK = threading.RLock()
+MAX_UPLOAD_BYTES = int(os.getenv("MAX_UPLOAD_BYTES", str(25 * 1024 * 1024)))
+UPLOAD_SUFFIXES = {".csv", ".json", ".jsonl", ".ndjson", ".txt", ".zip"}
+
+
+def locked(fn):
+    @functools.wraps(fn)
+    def wrapper(*args, **kwargs):
+        with ENGINE_LOCK:
+            return fn(*args, **kwargs)
+
+    return wrapper
 
 
 def _current_day_payload(day: int, review_as_of: int | None = None) -> dict[str, Any]:
     if day < 0 or day > engine.max_day:
         raise HTTPException(status_code=400, detail=f"Day {day} out of range [0, {engine.max_day}].")
     if day > engine.current_day:
-        engine.seek_day(day, log_audit=True)
+        # Reads never move the shared replay clock; advancing is an explicit POST action.
+        raise HTTPException(
+            status_code=409,
+            detail=f"Day {day} has not been processed yet (replay clock is at Day {engine.current_day}). "
+            "Use POST /api/replay/seek/{day} to advance.",
+        )
     insights = engine.daily_insights.get(day, []) if day > 0 else []
     diff = engine.daily_diffs.get(day) if day > 0 else None
     abstract_map = engine.kg.serialize_abstract_map(max_day=day, insights=insights)
@@ -72,6 +94,7 @@ def _current_day_payload(day: int, review_as_of: int | None = None) -> dict[str,
 
 
 @app.get("/api/health")
+@locked
 def health() -> dict[str, Any]:
     return {
         "status": "ok",
@@ -87,8 +110,11 @@ def health() -> dict[str, Any]:
 
 
 @app.post("/api/seed")
+@locked
 def seed_json(payload: SeedPayload) -> dict[str, Any]:
     records = normalize_raw_rows(payload.records)
+    if not records:
+        raise HTTPException(status_code=422, detail="No usable records; the active dataset was not changed.")
     gt = normalize_ground_truth(payload.ground_truth)
     entities = normalize_entities(payload.entities)
     summary = engine.load_dataset(
@@ -104,17 +130,26 @@ def seed_json(payload: SeedPayload) -> dict[str, Any]:
 
 
 @app.post("/api/seed/upload")
-async def seed_upload(file: UploadFile = File(...), clear_existing: bool = True, run_all: bool = True) -> dict[str, Any]:
-    suffix = Path(file.filename or "upload.csv").suffix
+@locked
+def seed_upload(file: UploadFile = File(...), clear_existing: bool = True, run_all: bool = True) -> dict[str, Any]:
+    suffix = Path(file.filename or "").suffix.lower()
+    if suffix not in UPLOAD_SUFFIXES:
+        raise HTTPException(status_code=415, detail=f"Unsupported file type '{suffix or 'none'}'. Allowed: {', '.join(sorted(UPLOAD_SUFFIXES))}.")
     ds_name = Path(file.filename or "Uploaded Dataset").stem
+    content = file.file.read(MAX_UPLOAD_BYTES + 1)
+    if len(content) > MAX_UPLOAD_BYTES:
+        raise HTTPException(status_code=413, detail=f"File exceeds the {MAX_UPLOAD_BYTES // (1024 * 1024)} MB upload limit.")
     with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
-        content = await file.read()
         tmp.write(content)
         tmp_path = Path(tmp.name)
     try:
         records, gt, entities = load_dataset_from_path(tmp_path)
+    except Exception as exc:  # parse errors leave the active dataset untouched
+        raise HTTPException(status_code=422, detail=f"Could not parse '{file.filename}': {type(exc).__name__}: {exc}") from exc
     finally:
         tmp_path.unlink(missing_ok=True)
+    if not records:
+        raise HTTPException(status_code=422, detail=f"'{file.filename}' contains no usable records; the active dataset was not changed.")
 
     summary = engine.load_dataset(
         records,
@@ -143,6 +178,7 @@ _dataset_summaries: dict[tuple[str, str], dict[str, Any]] = {}
 
 
 @app.get("/api/datasets")
+@locked
 def list_datasets() -> dict[str, Any]:
     """Compatible datasets discovered under the data directory (metadata only; labels never exposed)."""
     items = discover_datasets(settings.data_dir, exclude=[settings.state_dir])
@@ -153,6 +189,7 @@ def list_datasets() -> dict[str, Any]:
 
 
 @app.post("/api/datasets/select")
+@locked
 def select_dataset(req: DatasetSelectRequest) -> dict[str, Any]:
     resolved = resolve_dataset(settings.data_dir, req.dataset_id, exclude=[settings.state_dir])
     if resolved is None:
@@ -181,6 +218,7 @@ def select_dataset(req: DatasetSelectRequest) -> dict[str, Any]:
 
 
 @app.post("/api/replay/step")
+@locked
 def replay_step() -> dict[str, Any]:
     if engine.max_day == 0:
         return _current_day_payload(0)
@@ -189,6 +227,7 @@ def replay_step() -> dict[str, Any]:
 
 
 @app.post("/api/replay/seek/{day}")
+@locked
 def replay_seek(day: int) -> dict[str, Any]:
     if engine.max_day == 0 and day == 0:
         return _current_day_payload(0)
@@ -197,6 +236,7 @@ def replay_seek(day: int) -> dict[str, Any]:
 
 
 @app.post("/api/replay/run-all")
+@locked
 def replay_run_all() -> dict[str, Any]:
     if engine.max_day == 0:
         return _current_day_payload(0)
@@ -205,22 +245,26 @@ def replay_run_all() -> dict[str, Any]:
 
 
 @app.post("/api/replay/reset")
+@locked
 def replay_reset() -> dict[str, Any]:
     engine.reset_clock()
     return _current_day_payload(0)
 
 
 @app.get("/api/state")
+@locked
 def get_state() -> dict[str, Any]:
     return _current_day_payload(engine.current_day)
 
 
 @app.get("/api/day/{day}")
+@locked
 def get_day(day: int, review_as_of: int | None = None) -> dict[str, Any]:
     return _current_day_payload(day, review_as_of)
 
 
 @app.get("/api/entities/{entity_id}")
+@locked
 def get_entity(entity_id: str, day: int | None = None) -> dict[str, Any]:
     target_day = day if day is not None else engine.current_day
     detail = engine.kg.get_entity_detail(entity_id, max_day=target_day if target_day > 0 else None)
@@ -230,6 +274,7 @@ def get_entity(entity_id: str, day: int | None = None) -> dict[str, Any]:
 
 
 @app.get("/api/records")
+@locked
 def list_records(
     day: int | None = None,
     entity_id: str | None = None,
@@ -249,6 +294,7 @@ def list_records(
 
 
 @app.get("/api/insights")
+@locked
 def list_insights(day: int | None = None, status: str | None = None, review_as_of: int | None = None) -> dict[str, Any]:
     target_day = day if day is not None else engine.current_day
     insights = engine.daily_insights.get(target_day, [])
@@ -259,6 +305,7 @@ def list_insights(day: int | None = None, status: str | None = None, review_as_o
 
 
 @app.get("/api/insights/{insight_id}")
+@locked
 def get_insight(insight_id: str, review_as_of: int | None = None) -> dict[str, Any]:
     for d_insights in engine.daily_insights.values():
         for ins in d_insights:
@@ -268,6 +315,7 @@ def get_insight(insight_id: str, review_as_of: int | None = None) -> dict[str, A
 
 
 @app.get("/api/hypotheses/{cluster_id}/history")
+@locked
 def hypothesis_history(cluster_id: str, day: int | None = None) -> dict[str, Any]:
     """Day-by-day progression of one hypothesis from stored snapshots, never beyond `day` or the replay clock."""
     history = engine.get_hypothesis_history(cluster_id, day=day)
@@ -277,6 +325,7 @@ def hypothesis_history(cluster_id: str, day: int | None = None) -> dict[str, Any
 
 
 @app.post("/api/insights/{insight_id}/review")
+@locked
 def review_insight(insight_id: str, req: ReviewActionRequest) -> dict[str, Any]:
     updated = engine.record_review_action(insight_id, req)
     if updated is None:
@@ -286,17 +335,20 @@ def review_insight(insight_id: str, req: ReviewActionRequest) -> dict[str, Any]:
 
 
 @app.get("/api/reviews")
+@locked
 def get_review_journal(day: int | None = None) -> dict[str, Any]:
     return {"reviews": engine.get_review_journal(day=day)}
 
 
 @app.post("/api/noise/inject")
+@locked
 def inject_noise(day: int | None = None) -> dict[str, Any]:
     result = engine.inject_demo_noise(day=day)
     return {"message": "Injected uncorrelated noise records for live verification.", **result, "state": _current_day_payload(engine.current_day)}
 
 
 @app.get("/api/audit")
+@locked
 def get_audit(limit: int = 200, event_type: str | None = None) -> dict[str, Any]:
     entries = engine.audit.read_entries(limit=limit, event_type=event_type)
     verification = engine.audit.verify_chain()
@@ -307,15 +359,43 @@ def get_audit(limit: int = 200, event_type: str | None = None) -> dict[str, Any]
 
 
 @app.get("/api/audit/verify")
+@locked
 def verify_audit() -> dict[str, Any]:
     return engine.audit.verify_chain().model_dump()
 
 
 @app.get("/api/eval")
 def run_evaluation() -> dict[str, Any]:
-    if not engine.records or not engine.ground_truth:
+    # Snapshot under the lock, replay outside it: evaluation runs a separate engine and must not block analysts (ISS-10).
+    with ENGINE_LOCK:
+        records = list(engine.records)
+        ground_truth = list(engine.ground_truth)
+        dataset_name = engine.dataset_name
+        cfg = engine.threshold_cfg
+    if records and not ground_truth and dataset_name:
+        # Challenge folders keep labels in a sibling `_eval_only/<ver>_eval.json`, read only on this path.
+        resolved = resolve_dataset(settings.data_dir, dataset_name, exclude=[settings.state_dir])
+        if resolved is not None and resolved[0].get("kind") == "challenge_folder":
+            vdir = resolved[1]
+            label_file = vdir.parent / "_eval_only" / f"{vdir.name}_eval.json"
+            if label_file.exists():
+                res = evaluate_challenge_version(vdir, json.loads(label_file.read_text(encoding="utf-8")), cfg)
+                row = res["scenario_row"]
+                return {
+                    "total_scenarios": 1,
+                    "passed": int(res["pass"]),
+                    "failed": int(not res["pass"]),
+                    "pass_rate": float(res["pass"]),
+                    "false_alerts": res["false_alerts"],
+                    "off_target_ambiguous": res["off_target_ambiguous"],
+                    "final_state": res["final_state"],
+                    "thresholds": cfg.thresholds,
+                    "rolling_window_days": cfg.rolling_window_days,
+                    "results": [row],
+                }
+    if not records or not ground_truth:
         return {
-            "total_scenarios": len(engine.ground_truth),
+            "total_scenarios": len(ground_truth),
             "passed": 0,
             "failed": 0,
             "pass_rate": 0.0,
@@ -323,10 +403,11 @@ def run_evaluation() -> dict[str, Any]:
             "results": [],
             "message": "Seed both records and ground truth to run evaluation.",
         }
-    return evaluate_engine(engine.records, engine.ground_truth, threshold_cfg=engine.threshold_cfg, settings=settings)
+    return evaluate_engine(records, ground_truth, threshold_cfg=cfg, settings=settings)
 
 
 @app.post("/api/bot/explain")
+@locked
 def bot_explain(req: BotExplainRequest) -> dict[str, Any]:
     return engine.bot_explain(
         entity_id=req.entity_id,
@@ -337,6 +418,7 @@ def bot_explain(req: BotExplainRequest) -> dict[str, Any]:
 
 
 @app.post("/api/qa")
+@locked
 def graph_qa(req: QARequest) -> dict[str, Any]:
     return engine.answer_question(req.question, day=req.day)
 

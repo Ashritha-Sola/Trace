@@ -24,8 +24,16 @@ def is_challenge_folder(path: Path) -> bool:
     return path.is_dir() and all((path / f).exists() for f in CHALLENGE_CORE_FILES)
 
 
-def load_challenge_folder(folder: Path) -> tuple[list[Record], list[EntityMetadata], dict[str, Any]]:
-    """Transform a 90-day multi-CSV challenge folder into EntityMetadata + canonical Records."""
+def load_challenge_folder(
+    folder: Path, baseline_days: int | None = None
+) -> tuple[list[Record], list[EntityMetadata], dict[str, Any]]:
+    """Transform a multi-CSV challenge folder into EntityMetadata + canonical Records.
+
+    Causality: every record is released on the day it was *observed* (``observed_ts``), never earlier;
+    its event day is kept in ``extra``. Baseline statistics are learned from the first ``baseline_days``
+    and statistical deviation signals are only emitted after that warm-up (the baseline is not known
+    before it has been observed), so no signal depends on later data.
+    """
     services_df = pd.read_csv(folder / "services.csv")
     controls_df = pd.read_csv(folder / "controls.csv") if (folder / "controls.csv").exists() else pd.DataFrame()
     risks_df = pd.read_csv(folder / "risks.csv") if (folder / "risks.csv").exists() else pd.DataFrame()
@@ -37,6 +45,7 @@ def load_challenge_folder(folder: Path) -> tuple[list[Record], list[EntityMetada
     depends_map: dict[str, list[str]] = defaultdict(list)
     supports_map: dict[str, list[str]] = defaultdict(list)
     svc_to_ctl: dict[str, str] = {}
+    other_rels: dict[str, list[dict[str, str]]] = defaultdict(list)
 
     for _, row in rels_df.iterrows():
         src, tgt, rel = str(row["source_id"]), str(row["target_id"]), str(row["relation"])
@@ -47,8 +56,11 @@ def load_challenge_folder(folder: Path) -> tuple[list[Record], list[EntityMetada
         elif rel == "supports_objective":
             supports_map[src].append(tgt)
             svc_to_obj[src] = tgt
-        elif rel == "monitors":
-            svc_to_ctl.setdefault(tgt, src)
+        else:
+            if rel == "monitors":
+                svc_to_ctl.setdefault(tgt, src)
+            # Every other declared relationship is kept as a typed reference edge (nothing dropped)
+            other_rels[src].append({"target": tgt, "relation": rel})
 
     entities: list[EntityMetadata] = []
     svc_name_map: dict[str, str] = {}
@@ -95,6 +107,12 @@ def load_challenge_folder(folder: Path) -> tuple[list[Record], list[EntityMetada
             )
         )
 
+    known_ids = {e.id for e in entities}
+    for e in entities:
+        e.relations = list(other_rels.get(e.id, []))
+    for src in sorted(set(other_rels) - known_ids):  # relationship sources missing from the catalogue
+        entities.append(EntityMetadata(id=src, type="entity", name=src, relations=list(other_rels[src])))
+
     # Determine Day-0 anchor from service_telemetry.csv
     tel_df = pd.read_csv(folder / "service_telemetry.csv")
     tel_ev = pd.to_datetime(tel_df["event_ts"], utc=True)
@@ -103,6 +121,22 @@ def load_challenge_folder(folder: Path) -> tuple[list[Record], list[EntityMetada
     def _to_day(ts_series: pd.Series) -> pd.Series:
         dt = pd.to_datetime(ts_series, utc=True)
         return ((dt.dt.normalize() - day0).dt.days + 1).astype(int)
+
+    span_days = int(_to_day(tel_df["event_ts"]).max())
+    if baseline_days is None:
+        from .config import load_threshold_config
+
+        baseline_days = int(load_threshold_config().adapter.get("baseline_days", 33))
+    # Never let the learning window swallow most of a shorter dataset
+    B = max(1, min(int(baseline_days), span_days // 2))
+
+    def _obs_col(df: pd.DataFrame) -> pd.Series:
+        col = "observed_ts" if "observed_ts" in df.columns else "event_ts"
+        return _to_day(df[col])
+
+    def _timing(event_day: int, obs_day: int) -> dict[str, Any]:
+        release = max(int(event_day), int(obs_day))
+        return {"day": release, "delayed": release > int(event_day), "extra": {"event_day": int(event_day), "observed_day": release}}
 
     records: list[Record] = []
 
@@ -117,11 +151,10 @@ def load_challenge_folder(folder: Path) -> tuple[list[Record], list[EntityMetada
     tel_df = tel_df.copy()
     tel_df["day"] = _to_day(tel_df["event_ts"])
     tel_df["hour"] = tel_ev.dt.hour
-    tel_df["is_wknd"] = (tel_ev.dt.weekday >= 5).astype(int)
-    tel_obs = pd.to_datetime(tel_df["observed_ts"], utc=True)
-    tel_df["delayed"] = (tel_obs - tel_ev).dt.total_seconds() >= 86400
+    tel_df["is_wknd"] = (tel_ev.dt.day_of_week >= 5).astype(int)
+    tel_df["obs_day"] = _obs_col(tel_df)
 
-    base_tel = tel_df[tel_df["day"] <= 33]
+    base_tel = tel_df[tel_df["day"] <= B]
     lat_stats = base_tel.groupby(["service_id", "hour", "is_wknd"])["latency_ms"].agg(["mean", "std"]).reset_index()
     err_stats = base_tel.groupby(["service_id", "hour", "is_wknd"])["error_rate"].agg(["mean", "std"]).reset_index()
     tel_merged = tel_df.merge(lat_stats, on=["service_id", "hour", "is_wknd"], how="left")
@@ -139,7 +172,7 @@ def load_challenge_folder(folder: Path) -> tuple[list[Record], list[EntityMetada
             max_lat=("latency_ms", "max"),
             mean_err=("error_rate", "mean"),
             event_ts=("event_ts", "first"),
-            any_delayed=("delayed", "any"),
+            obs_day=("obs_day", "max"),
             hour_count=("telemetry_id", "count"),
         )
         .reset_index()
@@ -150,6 +183,7 @@ def load_challenge_folder(folder: Path) -> tuple[list[Record], list[EntityMetada
         anom_h = int(row["anom_hours"])
         mean_z = float(row["mean_z"])
         ctl, proc, obj = _svc_context(sid)
+        timing = _timing(d, int(row["obs_day"]))
         # Missing telemetry gap notice (e.g. < 20 hours collected in a day)
         if int(row["hour_count"]) < 20:
             records.append(
@@ -157,7 +191,7 @@ def load_challenge_folder(folder: Path) -> tuple[list[Record], list[EntityMetada
                     id=f"TELGAP-{sid}-D{d}",
                     type="issue",
                     ts=str(row["event_ts"])[:10],
-                    day=d,
+                    **timing,
                     text=f"Telemetry collection gap on {svc_name_map.get(sid, sid)}: only {int(row['hour_count'])}/24 hourly samples collected",
                     severity=2.0,
                     app=sid,
@@ -165,17 +199,16 @@ def load_challenge_folder(folder: Path) -> tuple[list[Record], list[EntityMetada
                     process=proc,
                     objective=obj,
                     completeness=0.55,
-                    delayed=bool(row["any_delayed"]),
                 )
             )
-        elif anom_h >= 4 and mean_z >= 1.2:
+        elif d > B and anom_h >= 4 and mean_z >= 1.2:
             sev = min(4.5, 2.0 + mean_z * 0.6)
             records.append(
                 Record(
                     id=f"TELKRI-{sid}-D{d}",
                     type="kri",
                     ts=str(row["event_ts"])[:10],
-                    day=d,
+                    **timing,
                     text=f"Sustained diurnal telemetry drift on {svc_name_map.get(sid, sid)}: {anom_h}h above baseline (z={mean_z:.2f}, error_rate={float(row['mean_err']):.4f})",
                     severity=round(sev, 2),
                     app=sid,
@@ -191,9 +224,10 @@ def load_challenge_folder(folder: Path) -> tuple[list[Record], list[EntityMetada
         auth_ev = pd.to_datetime(auth_df["event_ts"], utc=True)
         auth_df["day"] = ((auth_ev.dt.normalize() - day0).dt.days + 1).astype(int)
         auth_df["hour"] = auth_ev.dt.hour
-        auth_df["is_wknd"] = (auth_ev.dt.weekday >= 5).astype(int)
+        auth_df["is_wknd"] = (auth_ev.dt.day_of_week >= 5).astype(int)
+        auth_df["obs_day"] = _obs_col(auth_df)
 
-        base_auth = auth_df[auth_df["day"] <= 33]
+        base_auth = auth_df[auth_df["day"] <= B]
         sd_stats = base_auth.groupby(["service_id", "hour", "is_wknd"])["soft_decline_rate"].agg(["mean", "std"]).reset_index()
         to_stats = base_auth.groupby(["service_id", "hour", "is_wknd"])["timeout_rate"].agg(["mean", "std"]).reset_index()
         am = auth_df.merge(sd_stats, on=["service_id", "hour", "is_wknd"], how="left")
@@ -209,11 +243,12 @@ def load_challenge_folder(folder: Path) -> tuple[list[Record], list[EntityMetada
                 mean_z=("z_auth", "mean"),
                 mean_sd=("soft_decline_rate", "mean"),
                 event_ts=("event_ts", "first"),
+                obs_day=("obs_day", "max"),
             )
             .reset_index()
         )
         for _, row in daily_auth.iterrows():
-            if int(row["anom_hours"]) >= 5 and float(row["mean_z"]) >= 1.25:
+            if int(row["day"]) > B and int(row["anom_hours"]) >= 5 and float(row["mean_z"]) >= 1.25:
                 sid = str(row["service_id"])
                 d = int(row["day"])
                 ctl, proc, obj = _svc_context(sid)
@@ -223,7 +258,7 @@ def load_challenge_folder(folder: Path) -> tuple[list[Record], list[EntityMetada
                         id=f"AUTHKRI-{sid}-D{d}",
                         type="kri",
                         ts=str(row["event_ts"])[:10],
-                        day=d,
+                        **_timing(d, int(row["obs_day"])),
                         text=f"Payment authorization soft-decline and timeout creep on {svc_name_map.get(sid, sid)} (z={float(row['mean_z']):.2f}, soft_decline={float(row['mean_sd']):.4f})",
                         severity=round(sev, 2),
                         app=sid,
@@ -238,14 +273,16 @@ def load_challenge_folder(folder: Path) -> tuple[list[Record], list[EntityMetada
         sec_df = pd.read_csv(folder / "security_fraud_alerts.csv")
         sec_ev = pd.to_datetime(sec_df["event_ts"], utc=True)
         sec_df["day"] = ((sec_ev.dt.normalize() - day0).dt.days + 1).astype(int)
+        sec_df["obs_day"] = _obs_col(sec_df)
         daily_sec = sec_df.groupby(["service_id", "day"]).agg(
+            obs_day=("obs_day", "max"),
             cnt=("alert_id", "count"),
             max_sev=("severity", "max"),
             ctl=("control_id", "first"),
             desc=("description", "first"),
             event_ts=("event_ts", "first"),
         ).reset_index()
-        base_sec_df = daily_sec[daily_sec["day"] <= 33]
+        base_sec_df = daily_sec[daily_sec["day"] <= B]
         sec_stats = base_sec_df.groupby("service_id")["cnt"].agg(["mean", "std"]).to_dict("index")
         for _, row in daily_sec.iterrows():
             sid = str(row["service_id"])
@@ -253,14 +290,14 @@ def load_challenge_folder(folder: Path) -> tuple[list[Record], list[EntityMetada
             b_mean = float(st["mean"])
             b_std = float(st["std"]) if not np.isnan(st["std"]) else 2.0
             cutoff = max(8.0, b_mean + 2.2 * max(1.5, b_std))
-            if int(row["cnt"]) >= cutoff and int(row["day"]) >= 1:
+            if int(row["cnt"]) >= cutoff and int(row["day"]) > B:
                 _, proc, obj = _svc_context(sid)
                 records.append(
                     Record(
                         id=f"SECBURST-{sid}-D{int(row['day'])}",
                         type="ore",
                         ts=str(row["event_ts"])[:10],
-                        day=int(row["day"]),
+                        **_timing(int(row["day"]), int(row["obs_day"])),
                         text=f"Elevated security/fraud challenge alerts on {svc_name_map.get(sid, sid)} ({int(row['cnt'])} alerts vs {b_mean:.1f}/day baseline): {row['desc']}",
                         severity=float(row["max_sev"]),
                         app=sid,
@@ -285,7 +322,7 @@ def load_challenge_folder(folder: Path) -> tuple[list[Record], list[EntityMetada
             event_ts=("event_ts", "first"),
             obs_day=("obs_day", "max"),
         ).reset_index()
-        base_imp_df = daily_imp[daily_imp["day"] <= 33]
+        base_imp_df = daily_imp[daily_imp["day"] <= B]
         imp_stats = base_imp_df.groupby("service_id")["cnt"].agg(["mean", "std"]).to_dict("index")
         for _, row in daily_imp.iterrows():
             sid = str(row["service_id"])
@@ -293,7 +330,7 @@ def load_challenge_folder(folder: Path) -> tuple[list[Record], list[EntityMetada
             b_mean = float(st["mean"])
             b_std = float(st["std"]) if not np.isnan(st["std"]) else 1.2
             cutoff = max(6.0, b_mean + 2.2 * max(1.0, b_std))
-            if int(row["cnt"]) >= cutoff:
+            if int(row["cnt"]) >= cutoff and int(row["day"]) > B:
                 ctl, proc, _ = _svc_context(sid)
                 d = int(row["day"])
                 records.append(
@@ -301,14 +338,13 @@ def load_challenge_folder(folder: Path) -> tuple[list[Record], list[EntityMetada
                         id=f"IMPBURST-{sid}-D{d}",
                         type="ore",
                         ts=str(row["event_ts"])[:10],
-                        day=d,
+                        **_timing(d, int(row["obs_day"])),
                         text=f"Customer-impact escalation on {svc_name_map.get(sid, sid)} ({int(row['cnt'])} complaints vs {b_mean:.1f}/day): {row['desc']}",
                         severity=float(row["max_sev"]),
                         app=sid,
                         control=ctl,
                         process=proc,
                         objective=str(row["obj"]),
-                        delayed=int(row["obs_day"]) - d >= 2,
                     )
                 )
 
@@ -316,6 +352,7 @@ def load_challenge_folder(folder: Path) -> tuple[list[Record], list[EntityMetada
     if (folder / "incidents.csv").exists():
         inc_df = pd.read_csv(folder / "incidents.csv")
         inc_df["day"] = _to_day(inc_df["event_ts"])
+        inc_df["obs_day"] = _obs_col(inc_df)
         for _, row in inc_df[inc_df["day"] >= 1].iterrows():
             sid = str(row["service_id"])
             _, proc, obj = _svc_context(sid)
@@ -324,7 +361,7 @@ def load_challenge_folder(folder: Path) -> tuple[list[Record], list[EntityMetada
                     id=str(row["incident_id"]),
                     type="incident",
                     ts=str(row["event_ts"])[:10],
-                    day=int(row["day"]),
+                    **_timing(int(row["day"]), int(row["obs_day"])),
                     text=str(row["description"]),
                     severity=float(row["severity"]),
                     app=sid,
@@ -338,6 +375,7 @@ def load_challenge_folder(folder: Path) -> tuple[list[Record], list[EntityMetada
     if (folder / "control_tests.csv").exists():
         ct_df = pd.read_csv(folder / "control_tests.csv")
         ct_df["day"] = _to_day(ct_df["event_ts"])
+        ct_df["obs_day"] = _obs_col(ct_df)
         for _, row in ct_df[ct_df["day"] >= 1].iterrows():
             sid = str(row["service_id"])
             _, proc, obj = _svc_context(sid)
@@ -348,7 +386,7 @@ def load_challenge_folder(folder: Path) -> tuple[list[Record], list[EntityMetada
                     id=str(row["test_id"]),
                     type="control_failure",
                     ts=str(row["event_ts"])[:10],
-                    day=int(row["day"]),
+                    **_timing(int(row["day"]), int(row["obs_day"])),
                     text=str(row["notes"]),
                     severity=4.0 if res_str == "failed" else 1.0,
                     app=sid,
@@ -362,6 +400,7 @@ def load_challenge_folder(folder: Path) -> tuple[list[Record], list[EntityMetada
     if (folder / "issues.csv").exists():
         iss_df = pd.read_csv(folder / "issues.csv")
         iss_df["day"] = _to_day(iss_df["event_ts"])
+        iss_df["obs_day"] = _obs_col(iss_df)
         for _, row in iss_df[iss_df["day"] >= 1].iterrows():
             sid = str(row["service_id"])
             _, proc, obj = _svc_context(sid)
@@ -370,7 +409,7 @@ def load_challenge_folder(folder: Path) -> tuple[list[Record], list[EntityMetada
                     id=str(row["issue_id"]),
                     type="issue",
                     ts=str(row["event_ts"])[:10],
-                    day=int(row["day"]),
+                    **_timing(int(row["day"]), int(row["obs_day"])),
                     text=str(row["description"]),
                     severity=float(row["severity"]),
                     app=sid,
@@ -381,10 +420,36 @@ def load_challenge_folder(folder: Path) -> tuple[list[Record], list[EntityMetada
                 )
             )
 
+    # Context events (ISS-17): changes/releases and business events are not risk signals, but they are plausible
+    # alternative explanations. They are attached to the service catalogue, released on their observed day, and
+    # surfaced only as explanatory counter-evidence (never used to score or gate).
+    ent_by_id = {e.id: e for e in entities}
+    for fname, id_col, kind_col, kind in (("changes_releases.csv", "change_id", "change_type", "change"),
+                                          ("business_events.csv", "event_id", "event_type", "business_event")):
+        if not (folder / fname).exists():
+            continue
+        cdf = pd.read_csv(folder / fname)
+        if cdf.empty or "service_id" not in cdf.columns or "event_ts" not in cdf.columns:
+            continue
+        cdf["_day"] = _to_day(cdf["event_ts"])
+        cdf["_obs"] = _obs_col(cdf)
+        for _, row in cdf.iterrows():
+            ent = ent_by_id.get(str(row["service_id"]))
+            if ent is None:
+                continue
+            label = str(row.get(kind_col) or kind)
+            if kind == "change" and pd.notna(row.get("risk_level")):
+                label += f", {row['risk_level']} risk"
+            ent.extra.setdefault("context_events", []).append({
+                "id": str(row[id_col]), "kind": kind, "label": label,
+                "day": max(int(row["_day"]), int(row["_obs"])), "text": str(row.get("description") or "")[:200],
+            })
+
     # Deduplicate and sort
     records.sort(key=lambda r: (r.day, r.ts, r.id))
     meta = {
         "raw_telemetry_rows": len(tel_df),
         "extracted_signal_records": len(records),
+        "baseline_days": B,
     }
     return records, entities, meta

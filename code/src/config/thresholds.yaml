@@ -37,3 +37,8 @@ novelty:
   # Minimum cluster size for Louvain / modularity novel pattern discovery
   min_community_size: 3
   min_confidence: 0.25
+
+adapter:
+  # Days at the start of a challenge folder used to learn "normal for this hour and weekday".
+  # Deviation signals are only emitted after this warm-up (capped at half the dataset span).
+  baseline_days: 33

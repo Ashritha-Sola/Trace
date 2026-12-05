@@ -14,8 +14,8 @@ Enterprise operational and technology risks rarely announce themselves as a sing
 
 ## Known Risks & Limitations
 1. **Cold-Start / Sparse Metadata**: Records lacking all entity keys (`app`, `control`, `process`, `failure_mode`) cannot be structurally hybrid-linked; they are penalized for incompleteness and surfaced for manual scoping rather than auto-merged.
-2. **Threshold Sensitivity**: Optimal rolling window length and emerging/ambiguous cutoffs depend on organization signal cadence; the included evaluation harness (`evaluate.py --tune`) should be run whenever onboarding new business units.
-3. **Offline Embedding Mode**: When running on Python 3.14 without PyTorch/sentence-transformers wheels, semantic matching uses deterministic word + character n-gram TF-IDF; building the Docker image on Python 3.12 with `INSTALL_ML=true` enables full `all-MiniLM-L6-v2` transformer embeddings offline.
+2. **Threshold Sensitivity**: Optimal rolling window length and emerging/ambiguous cutoffs depend on organization signal cadence; the included evaluation harness (`evaluate.py --tune`) should be run on a business unit's own labelled history when onboarding it, never on held-out evaluation data.
+3. **Offline Embedding Mode**: By default (no PyTorch/sentence-transformers installed), semantic matching uses deterministic word + character n-gram TF-IDF; building the Docker image on Python 3.12 with `INSTALL_ML=true` enables full `all-MiniLM-L6-v2` transformer embeddings offline.
 
 ## Next Steps
 1. Seed official hackathon scenario packs via `python pyseed.py <dataset>` and validate detection windows with `python evaluate.py`.
