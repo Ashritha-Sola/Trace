@@ -1,0 +1,182 @@
+/* Risk Radar design tokens.
+   Three colour directions share one semantic token contract; components only ever use semantic tokens.
+   Default (no data-theme / data-theme="ledger") is the selected direction. */
+
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 500; font-style: normal; font-display: swap; src: url("../fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-style: normal; font-display: swap; src: url("../fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); }
+
+:root {
+  /* Typography */
+  --font-sans: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", "Cascadia Mono", Consolas, monospace;
+  --fs-overline: 11px;  --lh-overline: 16px;
+  --fs-meta: 12px;      --lh-meta: 16px;
+  --fs-dense: 13px;     --lh-dense: 18px;
+  --fs-body: 14px;      --lh-body: 20px;
+  --fs-lead: 16px;      --lh-lead: 24px;
+  --fs-h3: 18px;        --lh-h3: 24px;
+  --fs-h2: 22px;        --lh-h2: 28px;
+  --fs-h1: 28px;        --lh-h1: 34px;
+  --fs-figure: 32px;    --lh-figure: 36px;
+  --fw-regular: 400; --fw-medium: 500; --fw-semibold: 600;
+  --tracking-overline: 0.07em;
+
+  /* Space (4px grid) */
+  --sp-1: 2px; --sp-2: 4px; --sp-3: 6px; --sp-4: 8px; --sp-5: 12px; --sp-6: 16px;
+  --sp-7: 20px; --sp-8: 24px; --sp-9: 32px; --sp-10: 40px; --sp-11: 48px;
+
+  /* Shape & motion */
+  --radius-xs: 3px; --radius-sm: 4px; --radius-md: 6px; --radius-lg: 8px; --radius-pill: 999px;
+  --dur-fast: 120ms; --dur-base: 180ms; --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Layout */
+  --nav-w: 216px; --nav-w-collapsed: 60px; --contextbar-h: 52px;
+  --list-w: 380px; --inspector-w: 340px; --content-max: 1680px;
+  --row-h: 36px; --row-h-dense: 30px; --control-h: 32px; --control-h-sm: 26px;
+}
+
+/* â”€â”€ Direction A Â· Ledger (selected): warm paper canvas, ink-navy chrome, teal interaction â”€â”€ */
+:root, [data-theme="ledger"] {
+  color-scheme: light;
+  --canvas: #f5f3ee;
+  --surface: #ffffff;
+  --surface-2: #faf9f6;
+  --surface-sunken: #eeebe4;
+  --border: #e3dfd6;
+  --border-strong: #cdc6b8;
+  --divider: #ece8e0;
+
+  --text: #19202e;
+  --text-2: #464e5e;
+  --text-3: #636976;
+  --text-inverse: #ffffff;
+
+  --chrome: #15203a;
+  --chrome-2: #1d2a47;
+  --chrome-border: #2a3756;
+  --chrome-text: #b9c3d6;
+  --chrome-text-strong: #ffffff;
+
+  --accent: #0d6e69;
+  --accent-hover: #0a5955;
+  --accent-soft: #dcefec;
+  --accent-text: #0a5955;
+  --focus: #0d6e69;
+
+  /* Semantic risk scale (reserved: never used for decoration) */
+  --risk-emerging: #b8322a;      --risk-emerging-bg: #fbeae7;   --risk-emerging-text: #9b261f;
+  --risk-ambiguous: #c27d0e;     --risk-ambiguous-bg: #fcf1dc;  --risk-ambiguous-text: #7f4f00;
+  --risk-novel: #6a4fbf;         --risk-novel-bg: #efebfa;      --risk-novel-text: #523a9e;
+  --risk-suppressed: #8a909b;    --risk-suppressed-bg: #eef0f2; --risk-suppressed-text: #535a66;
+  --risk-normal: #2f7a4f;        --risk-normal-bg: #e5f2ea;     --risk-normal-text: #22603d;
+
+  /* Graph encodings */
+  --graph-canvas: #faf9f6;
+  --graph-grid: #ece8e0;
+  --graph-node: #ffffff;
+  --graph-node-border: #9aa1ad;
+  --graph-node-text: #19202e;
+  --edge-reference: #b4b9c2;
+  --edge-observed: #3d4658;
+  --edge-derived: #6f7889;
+  --edge-inferred: #7b6bb8;
+  --graph-selection: #0d6e69;
+
+  --shadow-1: 0 1px 2px rgba(25, 32, 46, 0.06);
+  --shadow-2: 0 2px 6px rgba(25, 32, 46, 0.08), 0 1px 2px rgba(25, 32, 46, 0.05);
+  --shadow-3: 0 12px 32px rgba(25, 32, 46, 0.14), 0 2px 6px rgba(25, 32, 46, 0.06);
+  --scrim: rgba(21, 32, 58, 0.42);
+}
+
+/* â”€â”€ Direction B Â· Slate: cool grey canvas, graphite chrome, cobalt interaction â”€â”€ */
+[data-theme="slate"] {
+  color-scheme: light;
+  --canvas: #f2f4f7;
+  --surface: #ffffff;
+  --surface-2: #f8f9fb;
+  --surface-sunken: #e8ebf0;
+  --border: #dde1e8;
+  --border-strong: #c4cad4;
+  --divider: #e6e9ee;
+  --text: #161b26;
+  --text-2: #444c5c;
+  --text-3: #5f6776;
+  --text-inverse: #ffffff;
+  --chrome: #1e2530;
+  --chrome-2: #29313d;
+  --chrome-border: #363f4c;
+  --chrome-text: #b3bccb;
+  --chrome-text-strong: #ffffff;
+  --accent: #2756d1;
+  --accent-hover: #1e45ad;
+  --accent-soft: #e2e9fb;
+  --accent-text: #1e45ad;
+  --focus: #2756d1;
+  --risk-emerging: #c2352b;      --risk-emerging-bg: #fcebe9;   --risk-emerging-text: #a0271f;
+  --risk-ambiguous: #c47f0f;     --risk-ambiguous-bg: #fdf2dd;  --risk-ambiguous-text: #7f4f00;
+  --risk-novel: #7650c4;         --risk-novel-bg: #f0ebfb;      --risk-novel-text: #5b3ca3;
+  --risk-suppressed: #8b929e;    --risk-suppressed-bg: #eef0f3; --risk-suppressed-text: #535b68;
+  --risk-normal: #2e7a52;        --risk-normal-bg: #e4f2ea;     --risk-normal-text: #215f3e;
+  --graph-canvas: #f8f9fb;
+  --graph-grid: #e6e9ee;
+  --graph-node: #ffffff;
+  --graph-node-border: #98a0ad;
+  --graph-node-text: #161b26;
+  --edge-reference: #b6bcc6;
+  --edge-observed: #3c4454;
+  --edge-derived: #6c7484;
+  --edge-inferred: #7d68c0;
+  --graph-selection: #2756d1;
+  --shadow-1: 0 1px 2px rgba(22, 27, 38, 0.06);
+  --shadow-2: 0 2px 6px rgba(22, 27, 38, 0.08), 0 1px 2px rgba(22, 27, 38, 0.05);
+  --shadow-3: 0 12px 32px rgba(22, 27, 38, 0.14), 0 2px 6px rgba(22, 27, 38, 0.06);
+  --scrim: rgba(30, 37, 48, 0.42);
+}
+
+/* â”€â”€ Direction C Â· Nocturne: dark operations-room mode â”€â”€ */
+[data-theme="nocturne"] {
+  color-scheme: dark;
+  --canvas: #0f1318;
+  --surface: #161b22;
+  --surface-2: #1a2029;
+  --surface-sunken: #0b0e12;
+  --border: #28303b;
+  --border-strong: #38414e;
+  --divider: #222932;
+  --text: #e7ebf1;
+  --text-2: #b0b8c5;
+  --text-3: #8c95a3;
+  --text-inverse: #0f1318;
+  --chrome: #0a0d11;
+  --chrome-2: #131820;
+  --chrome-border: #222932;
+  --chrome-text: #8f99a8;
+  --chrome-text-strong: #ffffff;
+  --accent: #3cb6aa;
+  --accent-hover: #5ccabf;
+  --accent-soft: #15302e;
+  --accent-text: #6fd3c8;
+  --focus: #5ccabf;
+  --risk-emerging: #f0645a;      --risk-emerging-bg: #3a1a19;   --risk-emerging-text: #ff958c;
+  --risk-ambiguous: #e3a43a;     --risk-ambiguous-bg: #35280f;  --risk-ambiguous-text: #f2c36e;
+  --risk-novel: #a28cf0;         --risk-novel-bg: #261f3d;      --risk-novel-text: #c2b3ff;
+  --risk-suppressed: #7d8796;    --risk-suppressed-bg: #1e242c; --risk-suppressed-text: #a3acba;
+  --risk-normal: #4fbf7f;        --risk-normal-bg: #14301f;     --risk-normal-text: #7fd8a3;
+  --graph-canvas: #12161c;
+  --graph-grid: #1c222a;
+  --graph-node: #1c222b;
+  --graph-node-border: #4b5563;
+  --graph-node-text: #e7ebf1;
+  --edge-reference: #3e4754;
+  --edge-observed: #9aa4b3;
+  --edge-derived: #7d8797;
+  --edge-inferred: #9c88ea;
+  --graph-selection: #5ccabf;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 2px 8px rgba(0, 0, 0, 0.45);
+  --shadow-3: 0 16px 40px rgba(0, 0, 0, 0.55);
+  --scrim: rgba(0, 0, 0, 0.6);
+}

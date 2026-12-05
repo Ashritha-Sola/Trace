@@ -1,0 +1,11 @@
+service_id,name,type,criticality,primary_objective_id
+SVC-CARD-GW,Card gateway,application,critical,OBJ-AUTH
+SVC-PROC-ADP,Processor adapter,application,critical,OBJ-AUTH
+SVC-CARD-AUTH,Card authorization,process,critical,OBJ-AUTH
+SVC-TOK-VLT,Token Vault Service,application,high,OBJ-PROTECT
+SVC-FRAUD-ENG,Fraud Scoring Engine,application,high,OBJ-FRAUD
+SVC-ACH-CLR,ACH Clearing Engine,application,high,OBJ-SETTLE
+SVC-MOB-API,Mobile Wallet API,application,medium,OBJ-AVAIL
+SVC-WEB-CHK,Web Checkout,application,medium,OBJ-AVAIL
+SVC-TREAS-RPT,Treasury Reporting,application,low,OBJ-DETECT
+SVC-PORTAL-UI,Merchant Portal UI,application,low,OBJ-AVAIL

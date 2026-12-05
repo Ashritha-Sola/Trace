@@ -1,0 +1,17 @@
+test_id,control_id,service_id,result,event_ts,observed_ts,notes
+CTLT-0001,CTL-02,SVC-PROC-ADP,passed,2025-05-06T10:00:00Z,2025-05-06T12:00:00Z,Scheduled control effectiveness verification for Acquirer Circuit Breaker passed
+CTLT-0002,CTL-03,SVC-CARD-AUTH,passed,2025-07-05T10:00:00Z,2025-07-05T12:00:00Z,Scheduled control effectiveness verification for Authorization Latency SLO Monitor passed
+CTLT-0003,CTL-04,SVC-TOK-VLT,passed,2025-09-03T10:00:00Z,2025-09-03T12:00:00Z,Scheduled control effectiveness verification for Token Cache Pool Watchdog passed
+CTLT-0004,CTL-05,SVC-FRAUD-ENG,passed,2025-11-02T10:00:00Z,2025-11-02T12:00:00Z,Scheduled control effectiveness verification for Velocity & Anomaly Rule Set passed
+CTLT-0005,CTL-06,SVC-ACH-CLR,passed,2025-12-17T10:00:00Z,2025-12-17T12:00:00Z,Scheduled control effectiveness verification for Daily Ledger Reconciliation Check passed
+CTLT-0006,CTL-07,SVC-MOB-API,passed,2026-01-11T10:00:00Z,2026-01-11T12:00:00Z,Scheduled control effectiveness verification for Mobile API Auto-Scaler passed
+CTLT-0007,CTL-08,SVC-WEB-CHK,passed,2026-01-23T10:00:00Z,2026-01-23T12:00:00Z,Scheduled control effectiveness verification for Checkout Rate Limiter passed
+CTLT-0008,CTL-09,SVC-TREAS-RPT,passed,2026-02-02T10:00:00Z,2026-02-02T12:00:00Z,Scheduled control effectiveness verification for Telemetry Agent Heartbeat passed
+CTLT-0009,CTL-01,SVC-CARD-GW,passed,2026-02-08T11:00:00Z,2026-02-08T13:00:00Z,Routine periodic test on ISO8583 Framing & Retry Guard passed
+CTLT-0010,CTL-01,SVC-CARD-GW,failed,2026-02-15T11:00:00Z,2026-02-15T15:00:00Z,Retry guard threshold exception observed under peak concurrency on SVC-CARD-GW
+CTLT-0011,CTL-01,SVC-CARD-GW,passed,2026-02-20T11:00:00Z,2026-02-20T14:00:00Z,Re-test passed during off-peak window following pool flush on SVC-CARD-GW
+CTLT-0012,CTL-01,SVC-CARD-GW,failed,2026-02-26T11:00:00Z,2026-02-26T15:00:00Z,Retry guard threshold exception observed under peak concurrency on SVC-CARD-GW
+CTLT-0013,CTL-05,SVC-FRAUD-ENG,passed,2026-03-04T11:00:00Z,2026-03-04T13:00:00Z,Routine periodic test on Velocity & Anomaly Rule Set passed
+CTLT-0014,CTL-06,SVC-ACH-CLR,passed,2026-03-12T11:00:00Z,2026-03-12T13:00:00Z,Routine periodic test on Daily Ledger Reconciliation Check passed
+CTLT-0015,CTL-07,SVC-MOB-API,passed,2026-03-20T11:00:00Z,2026-03-20T13:00:00Z,Routine periodic test on Mobile API Auto-Scaler passed
+CTLT-0016,CTL-08,SVC-WEB-CHK,passed,2026-03-26T11:00:00Z,2026-03-26T13:00:00Z,Routine periodic test on Checkout Rate Limiter passed

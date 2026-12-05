@@ -1,0 +1,27 @@
+incident_id,service_id,control_id,severity,status,event_ts,observed_ts,duration_min,description
+INC-0001,SVC-TREAS-RPT,CTL-07,2,resolved,2026-01-09T08:00:00Z,2026-01-09T08:25:00Z,35,Transient worker restart and queue drain on SVC-TREAS-RPT
+INC-0002,SVC-MOB-API,CTL-07,2,resolved,2026-01-17T19:00:00Z,2026-01-17T19:25:00Z,41,Transient worker restart and queue drain on SVC-MOB-API
+INC-0003,SVC-WEB-CHK,CTL-07,3,resolved,2026-01-20T10:00:00Z,2026-01-20T10:25:00Z,13,Transient worker restart and queue drain on SVC-WEB-CHK
+INC-0004,SVC-PORTAL-UI,CTL-10,2,resolved,2026-01-24T03:00:00Z,2026-01-24T03:25:00Z,15,Transient worker restart and queue drain on SVC-PORTAL-UI
+INC-0005,SVC-WEB-CHK,CTL-07,3,resolved,2026-01-31T11:00:00Z,2026-01-31T11:25:00Z,23,Transient worker restart and queue drain on SVC-WEB-CHK
+INC-0006,SVC-PORTAL-UI,CTL-10,2,resolved,2026-02-08T18:00:00Z,2026-02-08T18:25:00Z,33,Transient worker restart and queue drain on SVC-PORTAL-UI
+INC-0007,SVC-ACH-CLR,CTL-07,3,resolved,2026-02-09T17:00:00Z,2026-02-09T17:25:00Z,31,Transient worker restart and queue drain on SVC-ACH-CLR
+INC-0008,SVC-PORTAL-UI,CTL-10,3,resolved,2026-02-15T06:00:00Z,2026-02-15T06:25:00Z,20,Transient worker restart and queue drain on SVC-PORTAL-UI
+INC-0009,SVC-TREAS-RPT,CTL-07,2,resolved,2026-02-16T19:00:00Z,2026-02-16T19:25:00Z,25,Transient worker restart and queue drain on SVC-TREAS-RPT
+INC-0010,SVC-WEB-CHK,CTL-07,2,resolved,2026-02-17T16:00:00Z,2026-02-17T16:25:00Z,40,Transient worker restart and queue drain on SVC-WEB-CHK
+INC-0011,SVC-ACH-CLR,CTL-07,3,resolved,2026-02-24T02:00:00Z,2026-02-24T02:25:00Z,23,Transient worker restart and queue drain on SVC-ACH-CLR
+INC-0012,SVC-MOB-API,CTL-07,3,resolved,2026-03-04T13:00:00Z,2026-03-04T13:25:00Z,34,Transient worker restart and queue drain on SVC-MOB-API
+INC-0013,SVC-TREAS-RPT,CTL-07,3,resolved,2026-03-06T14:00:00Z,2026-03-06T14:25:00Z,33,Transient worker restart and queue drain on SVC-TREAS-RPT
+INC-0014,SVC-ACH-CLR,CTL-07,2,resolved,2026-03-07T03:00:00Z,2026-03-07T03:25:00Z,16,Transient worker restart and queue drain on SVC-ACH-CLR
+INC-0015,SVC-MOB-API,CTL-07,2,resolved,2026-03-14T07:00:00Z,2026-03-14T07:25:00Z,22,Transient worker restart and queue drain on SVC-MOB-API
+INC-0016,SVC-PORTAL-UI,CTL-10,2,resolved,2026-03-17T10:00:00Z,2026-03-17T10:25:00Z,24,Transient worker restart and queue drain on SVC-PORTAL-UI
+INC-0017,SVC-TREAS-RPT,CTL-07,2,resolved,2026-03-19T20:00:00Z,2026-03-19T20:25:00Z,35,Transient worker restart and queue drain on SVC-TREAS-RPT
+INC-0018,SVC-MOB-API,CTL-07,3,resolved,2026-03-20T15:00:00Z,2026-03-20T15:25:00Z,26,Transient worker restart and queue drain on SVC-MOB-API
+INC-0019,SVC-MOB-API,CTL-07,2,resolved,2026-03-25T20:00:00Z,2026-03-25T20:25:00Z,36,Transient worker restart and queue drain on SVC-MOB-API
+INC-0020,SVC-PORTAL-UI,CTL-10,2,resolved,2026-03-29T16:00:00Z,2026-03-29T16:25:00Z,42,Transient worker restart and queue drain on SVC-PORTAL-UI
+INC-0021,SVC-ACH-CLR,CTL-06,5,resolved,2026-01-22T14:00:00Z,2026-01-22T14:15:00Z,65,Isolated batch file mount failure on ACH Clearing Engine resolved via standby mount
+INC-0022,SVC-CARD-GW,CTL-01,2,open,2026-02-08T14:20:00Z,2026-02-08T14:50:00Z,55,Intermittent ISO8583 socket pool saturation during peak authorization window
+INC-0023,SVC-PROC-ADP,CTL-02,3,investigating,2026-02-13T14:20:00Z,2026-02-13T14:50:00Z,70,Upstream retry burst causing connection backlog on processor link
+INC-0024,SVC-CARD-GW,CTL-01,2,mitigated,2026-02-19T14:20:00Z,2026-02-19T14:50:00Z,55,Temporary connection pool flush reduced queue depth temporarily
+INC-0025,SVC-CARD-GW,CTL-01,4,open,2026-02-26T14:20:00Z,2026-02-26T14:50:00Z,85,Recurring card authorization contention and issuer soft-decline escalation
+INC-0026,SVC-CARD-AUTH,CTL-03,4,open,2026-03-04T14:20:00Z,2026-03-04T14:50:00Z,85,Card authorization latency SLO degradation impacting legitimate payment approvals

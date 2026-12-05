@@ -1,0 +1,871 @@
+impact_id,service_id,objective_id,category,severity,event_ts,observed_ts,description
+IMP-00001,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-01-01T11:06:00Z,2026-01-03T11:06:00Z,Support contact for slow checkout confirmation screen
+IMP-00002,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,3,2026-01-01T08:01:00Z,2026-01-03T08:01:00Z,Customer reported legitimate card declined at checkout
+IMP-00003,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-01-01T13:49:00Z,2026-01-03T13:49:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00004,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-01-01T19:48:00Z,2026-01-02T19:48:00Z,Customer reported legitimate card declined at checkout
+IMP-00005,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-01-01T09:14:00Z,2026-01-02T09:14:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00006,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-01-01T20:04:00Z,2026-01-02T20:04:00Z,Customer reported legitimate card declined at checkout
+IMP-00007,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-01-02T13:50:00Z,2026-01-05T13:50:00Z,Support contact for slow checkout confirmation screen
+IMP-00008,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-01-02T21:29:00Z,2026-01-03T21:29:00Z,Support contact for slow checkout confirmation screen
+IMP-00009,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-01-02T17:40:00Z,2026-01-05T17:40:00Z,Customer reported legitimate card declined at checkout
+IMP-00010,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-01-02T13:53:00Z,2026-01-05T13:53:00Z,Support contact for slow checkout confirmation screen
+IMP-00011,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-01-02T20:07:00Z,2026-01-05T20:07:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00012,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-01-02T17:00:00Z,2026-01-05T17:00:00Z,Customer reported legitimate card declined at checkout
+IMP-00013,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-01-02T18:23:00Z,2026-01-05T18:23:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00014,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-01-02T12:22:00Z,2026-01-05T12:22:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00015,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-01-02T10:31:00Z,2026-01-03T10:31:00Z,Support contact for slow checkout confirmation screen
+IMP-00016,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-01-02T18:06:00Z,2026-01-03T18:06:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00017,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-01-03T09:14:00Z,2026-01-05T09:14:00Z,Support contact for slow checkout confirmation screen
+IMP-00018,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-01-03T08:28:00Z,2026-01-04T08:28:00Z,Support contact for slow checkout confirmation screen
+IMP-00019,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-01-03T13:39:00Z,2026-01-06T13:39:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00020,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-01-03T13:01:00Z,2026-01-04T13:01:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00021,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-01-03T18:04:00Z,2026-01-04T18:04:00Z,Support contact for slow checkout confirmation screen
+IMP-00022,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-01-03T16:59:00Z,2026-01-04T16:59:00Z,Support contact for slow checkout confirmation screen
+IMP-00023,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-01-03T12:06:00Z,2026-01-06T12:06:00Z,Customer reported legitimate card declined at checkout
+IMP-00024,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-01-03T16:16:00Z,2026-01-06T16:16:00Z,Customer reported legitimate card declined at checkout
+IMP-00025,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-01-03T16:05:00Z,2026-01-05T16:05:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00026,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,3,2026-01-04T14:12:00Z,2026-01-07T14:12:00Z,Customer reported legitimate card declined at checkout
+IMP-00027,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-01-04T13:11:00Z,2026-01-05T13:11:00Z,Support contact for slow checkout confirmation screen
+IMP-00028,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-01-04T17:16:00Z,2026-01-07T17:16:00Z,Support contact for slow checkout confirmation screen
+IMP-00029,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-01-04T19:59:00Z,2026-01-05T19:59:00Z,Customer reported legitimate card declined at checkout
+IMP-00030,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-01-04T09:23:00Z,2026-01-06T09:23:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00031,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-01-04T15:42:00Z,2026-01-07T15:42:00Z,Customer reported legitimate card declined at checkout
+IMP-00032,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-01-04T11:39:00Z,2026-01-07T11:39:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00033,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,3,2026-01-04T18:44:00Z,2026-01-06T18:44:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00034,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-01-05T14:17:00Z,2026-01-08T14:17:00Z,Support contact for slow checkout confirmation screen
+IMP-00035,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-01-05T11:41:00Z,2026-01-08T11:41:00Z,Customer reported legitimate card declined at checkout
+IMP-00036,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-01-05T17:24:00Z,2026-01-07T17:24:00Z,Customer reported legitimate card declined at checkout
+IMP-00037,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-01-05T08:13:00Z,2026-01-07T08:13:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00038,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-01-05T17:33:00Z,2026-01-06T17:33:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00039,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-01-05T10:54:00Z,2026-01-07T10:54:00Z,Customer reported legitimate card declined at checkout
+IMP-00040,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-01-05T12:01:00Z,2026-01-06T12:01:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00041,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,3,2026-01-05T13:37:00Z,2026-01-08T13:37:00Z,Support contact for slow checkout confirmation screen
+IMP-00042,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,3,2026-01-05T16:52:00Z,2026-01-07T16:52:00Z,Support contact for slow checkout confirmation screen
+IMP-00043,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-01-05T17:04:00Z,2026-01-07T17:04:00Z,Support contact for slow checkout confirmation screen
+IMP-00044,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-01-06T13:19:00Z,2026-01-09T13:19:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00045,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,3,2026-01-06T18:42:00Z,2026-01-08T18:42:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00046,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-01-06T15:39:00Z,2026-01-09T15:39:00Z,Customer reported legitimate card declined at checkout
+IMP-00047,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-01-06T20:08:00Z,2026-01-07T20:08:00Z,Support contact for slow checkout confirmation screen
+IMP-00048,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,3,2026-01-06T18:51:00Z,2026-01-07T18:51:00Z,Customer reported legitimate card declined at checkout
+IMP-00049,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-01-06T14:35:00Z,2026-01-08T14:35:00Z,Customer reported legitimate card declined at checkout
+IMP-00050,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-01-06T11:05:00Z,2026-01-07T11:05:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00051,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-01-07T18:38:00Z,2026-01-08T18:38:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00052,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-01-07T17:13:00Z,2026-01-10T17:13:00Z,Support contact for slow checkout confirmation screen
+IMP-00053,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-01-07T19:29:00Z,2026-01-08T19:29:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00054,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-01-07T12:34:00Z,2026-01-10T12:34:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00055,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-01-07T20:08:00Z,2026-01-08T20:08:00Z,Customer reported legitimate card declined at checkout
+IMP-00056,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,3,2026-01-07T15:52:00Z,2026-01-09T15:52:00Z,Customer reported legitimate card declined at checkout
+IMP-00057,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-01-07T15:40:00Z,2026-01-09T15:40:00Z,Support contact for slow checkout confirmation screen
+IMP-00058,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-01-08T11:37:00Z,2026-01-11T11:37:00Z,Support contact for slow checkout confirmation screen
+IMP-00059,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-01-08T12:56:00Z,2026-01-09T12:56:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00060,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-01-08T12:20:00Z,2026-01-09T12:20:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00061,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-01-08T19:18:00Z,2026-01-10T19:18:00Z,Support contact for slow checkout confirmation screen
+IMP-00062,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-01-08T11:42:00Z,2026-01-09T11:42:00Z,Support contact for slow checkout confirmation screen
+IMP-00063,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-01-08T18:36:00Z,2026-01-09T18:36:00Z,Customer reported legitimate card declined at checkout
+IMP-00064,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-01-08T16:30:00Z,2026-01-11T16:30:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00065,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-01-08T18:52:00Z,2026-01-09T18:52:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00066,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,3,2026-01-09T18:50:00Z,2026-01-12T18:50:00Z,Customer reported legitimate card declined at checkout
+IMP-00067,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-01-09T09:06:00Z,2026-01-12T09:06:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00068,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-01-09T10:13:00Z,2026-01-12T10:13:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00069,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-01-09T16:31:00Z,2026-01-12T16:31:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00070,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-01-09T20:28:00Z,2026-01-12T20:28:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00071,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-01-09T16:04:00Z,2026-01-11T16:04:00Z,Support contact for slow checkout confirmation screen
+IMP-00072,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-01-09T11:53:00Z,2026-01-10T11:53:00Z,Support contact for slow checkout confirmation screen
+IMP-00073,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-01-09T16:32:00Z,2026-01-11T16:32:00Z,Support contact for slow checkout confirmation screen
+IMP-00074,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-01-10T14:13:00Z,2026-01-12T14:13:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00075,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-01-10T19:48:00Z,2026-01-13T19:48:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00076,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,3,2026-01-10T16:57:00Z,2026-01-13T16:57:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00077,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,3,2026-01-10T09:54:00Z,2026-01-12T09:54:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00078,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-01-10T08:15:00Z,2026-01-12T08:15:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00079,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-01-10T14:34:00Z,2026-01-13T14:34:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00080,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-01-10T18:56:00Z,2026-01-11T18:56:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00081,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-01-10T09:00:00Z,2026-01-12T09:00:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00082,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-01-11T13:46:00Z,2026-01-14T13:46:00Z,Support contact for slow checkout confirmation screen
+IMP-00083,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,3,2026-01-11T14:45:00Z,2026-01-12T14:45:00Z,Customer reported legitimate card declined at checkout
+IMP-00084,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-01-11T16:42:00Z,2026-01-14T16:42:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00085,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,3,2026-01-11T09:51:00Z,2026-01-13T09:51:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00086,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-01-11T09:27:00Z,2026-01-12T09:27:00Z,Support contact for slow checkout confirmation screen
+IMP-00087,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-01-11T19:46:00Z,2026-01-13T19:46:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00088,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,3,2026-01-11T13:11:00Z,2026-01-13T13:11:00Z,Customer reported legitimate card declined at checkout
+IMP-00089,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-01-11T21:07:00Z,2026-01-13T21:07:00Z,Support contact for slow checkout confirmation screen
+IMP-00090,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-01-11T08:50:00Z,2026-01-14T08:50:00Z,Customer reported legitimate card declined at checkout
+IMP-00091,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-01-12T13:53:00Z,2026-01-13T13:53:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00092,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-01-12T17:17:00Z,2026-01-14T17:17:00Z,Support contact for slow checkout confirmation screen
+IMP-00093,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-01-12T12:42:00Z,2026-01-14T12:42:00Z,Customer reported legitimate card declined at checkout
+IMP-00094,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-01-12T15:26:00Z,2026-01-14T15:26:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00095,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,3,2026-01-12T11:00:00Z,2026-01-15T11:00:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00096,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-01-12T21:23:00Z,2026-01-14T21:23:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00097,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-01-12T19:56:00Z,2026-01-13T19:56:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00098,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-01-12T20:28:00Z,2026-01-15T20:28:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00099,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-01-13T12:11:00Z,2026-01-16T12:11:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00100,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-01-13T17:09:00Z,2026-01-16T17:09:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00101,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,3,2026-01-13T12:13:00Z,2026-01-16T12:13:00Z,Customer reported legitimate card declined at checkout
+IMP-00102,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-01-13T09:05:00Z,2026-01-16T09:05:00Z,Support contact for slow checkout confirmation screen
+IMP-00103,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-01-13T20:04:00Z,2026-01-16T20:04:00Z,Customer reported legitimate card declined at checkout
+IMP-00104,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-01-13T20:21:00Z,2026-01-15T20:21:00Z,Support contact for slow checkout confirmation screen
+IMP-00105,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-01-13T20:41:00Z,2026-01-14T20:41:00Z,Support contact for slow checkout confirmation screen
+IMP-00106,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-01-13T20:04:00Z,2026-01-16T20:04:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00107,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,3,2026-01-13T20:04:00Z,2026-01-14T20:04:00Z,Customer reported legitimate card declined at checkout
+IMP-00108,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-01-13T21:58:00Z,2026-01-14T21:58:00Z,Customer reported legitimate card declined at checkout
+IMP-00109,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,3,2026-01-14T12:38:00Z,2026-01-15T12:38:00Z,Customer reported legitimate card declined at checkout
+IMP-00110,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-01-14T08:24:00Z,2026-01-15T08:24:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00111,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-01-14T11:07:00Z,2026-01-15T11:07:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00112,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-01-14T12:24:00Z,2026-01-17T12:24:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00113,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,3,2026-01-14T19:07:00Z,2026-01-16T19:07:00Z,Support contact for slow checkout confirmation screen
+IMP-00114,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-01-14T16:48:00Z,2026-01-17T16:48:00Z,Customer reported legitimate card declined at checkout
+IMP-00115,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-01-14T19:19:00Z,2026-01-17T19:19:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00116,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,3,2026-01-14T11:58:00Z,2026-01-16T11:58:00Z,Customer reported legitimate card declined at checkout
+IMP-00117,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-01-14T21:13:00Z,2026-01-16T21:13:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00118,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,3,2026-01-15T13:12:00Z,2026-01-18T13:12:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00119,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-01-15T11:52:00Z,2026-01-17T11:52:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00120,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-01-15T11:08:00Z,2026-01-18T11:08:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00121,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-01-15T14:31:00Z,2026-01-17T14:31:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00122,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-01-15T18:34:00Z,2026-01-18T18:34:00Z,Support contact for slow checkout confirmation screen
+IMP-00123,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-01-15T15:02:00Z,2026-01-17T15:02:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00124,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-01-15T11:52:00Z,2026-01-17T11:52:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00125,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-01-15T10:27:00Z,2026-01-17T10:27:00Z,Customer reported legitimate card declined at checkout
+IMP-00126,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-01-16T14:22:00Z,2026-01-18T14:22:00Z,Customer reported legitimate card declined at checkout
+IMP-00127,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-01-16T21:08:00Z,2026-01-19T21:08:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00128,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-01-16T11:47:00Z,2026-01-18T11:47:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00129,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-01-16T15:47:00Z,2026-01-18T15:47:00Z,Customer reported legitimate card declined at checkout
+IMP-00130,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-01-16T13:33:00Z,2026-01-17T13:33:00Z,Support contact for slow checkout confirmation screen
+IMP-00131,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-01-16T13:13:00Z,2026-01-19T13:13:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00132,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-01-16T20:34:00Z,2026-01-17T20:34:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00133,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-01-16T20:09:00Z,2026-01-17T20:09:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00134,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-01-16T11:01:00Z,2026-01-17T11:01:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00135,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-01-17T14:07:00Z,2026-01-18T14:07:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00136,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-01-17T18:42:00Z,2026-01-20T18:42:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00137,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-01-17T11:35:00Z,2026-01-18T11:35:00Z,Support contact for slow checkout confirmation screen
+IMP-00138,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,3,2026-01-17T20:17:00Z,2026-01-19T20:17:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00139,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-01-17T13:11:00Z,2026-01-19T13:11:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00140,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-01-17T12:45:00Z,2026-01-20T12:45:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00141,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-01-17T16:47:00Z,2026-01-19T16:47:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00142,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-01-18T14:47:00Z,2026-01-19T14:47:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00143,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-01-18T13:58:00Z,2026-01-20T13:58:00Z,Support contact for slow checkout confirmation screen
+IMP-00144,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-01-18T14:42:00Z,2026-01-19T14:42:00Z,Customer reported legitimate card declined at checkout
+IMP-00145,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-01-18T13:18:00Z,2026-01-19T13:18:00Z,Customer reported legitimate card declined at checkout
+IMP-00146,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-01-18T16:42:00Z,2026-01-19T16:42:00Z,Customer reported legitimate card declined at checkout
+IMP-00147,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-01-18T10:44:00Z,2026-01-20T10:44:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00148,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-01-18T14:03:00Z,2026-01-19T14:03:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00149,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-01-18T14:29:00Z,2026-01-19T14:29:00Z,Support contact for slow checkout confirmation screen
+IMP-00150,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-01-19T20:25:00Z,2026-01-22T20:25:00Z,Support contact for slow checkout confirmation screen
+IMP-00151,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-01-19T21:44:00Z,2026-01-20T21:44:00Z,Support contact for slow checkout confirmation screen
+IMP-00152,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,3,2026-01-19T13:10:00Z,2026-01-22T13:10:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00153,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-01-19T14:40:00Z,2026-01-20T14:40:00Z,Customer reported legitimate card declined at checkout
+IMP-00154,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-01-19T15:44:00Z,2026-01-20T15:44:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00155,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-01-19T20:14:00Z,2026-01-20T20:14:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00156,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-01-19T20:22:00Z,2026-01-20T20:22:00Z,Support contact for slow checkout confirmation screen
+IMP-00157,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,3,2026-01-19T18:40:00Z,2026-01-21T18:40:00Z,Support contact for slow checkout confirmation screen
+IMP-00158,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-01-20T09:32:00Z,2026-01-21T09:32:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00159,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,3,2026-01-20T16:47:00Z,2026-01-23T16:47:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00160,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-01-20T10:39:00Z,2026-01-23T10:39:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00161,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,3,2026-01-20T18:22:00Z,2026-01-23T18:22:00Z,Customer reported legitimate card declined at checkout
+IMP-00162,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,3,2026-01-20T16:37:00Z,2026-01-22T16:37:00Z,Support contact for slow checkout confirmation screen
+IMP-00163,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-01-20T18:05:00Z,2026-01-21T18:05:00Z,Support contact for slow checkout confirmation screen
+IMP-00164,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-01-21T11:08:00Z,2026-01-24T11:08:00Z,Support contact for slow checkout confirmation screen
+IMP-00165,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-01-21T17:37:00Z,2026-01-23T17:37:00Z,Customer reported legitimate card declined at checkout
+IMP-00166,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,3,2026-01-21T17:16:00Z,2026-01-22T17:16:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00167,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-01-21T09:59:00Z,2026-01-23T09:59:00Z,Customer reported legitimate card declined at checkout
+IMP-00168,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-01-21T12:00:00Z,2026-01-22T12:00:00Z,Customer reported legitimate card declined at checkout
+IMP-00169,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-01-21T15:39:00Z,2026-01-22T15:39:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00170,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-01-21T13:54:00Z,2026-01-24T13:54:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00171,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-01-22T19:59:00Z,2026-01-24T19:59:00Z,Customer reported legitimate card declined at checkout
+IMP-00172,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-01-22T14:15:00Z,2026-01-24T14:15:00Z,Support contact for slow checkout confirmation screen
+IMP-00173,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,3,2026-01-22T10:08:00Z,2026-01-25T10:08:00Z,Customer reported legitimate card declined at checkout
+IMP-00174,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-01-22T09:11:00Z,2026-01-23T09:11:00Z,Support contact for slow checkout confirmation screen
+IMP-00175,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-01-22T13:10:00Z,2026-01-24T13:10:00Z,Customer reported legitimate card declined at checkout
+IMP-00176,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-01-22T17:59:00Z,2026-01-25T17:59:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00177,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-01-23T17:28:00Z,2026-01-25T17:28:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00178,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-01-23T13:03:00Z,2026-01-24T13:03:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00179,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,3,2026-01-23T11:36:00Z,2026-01-24T11:36:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00180,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-01-23T16:18:00Z,2026-01-25T16:18:00Z,Support contact for slow checkout confirmation screen
+IMP-00181,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-01-23T18:23:00Z,2026-01-25T18:23:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00182,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-01-23T08:38:00Z,2026-01-26T08:38:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00183,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-01-23T10:20:00Z,2026-01-24T10:20:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00184,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-01-23T09:41:00Z,2026-01-24T09:41:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00185,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-01-23T15:02:00Z,2026-01-24T15:02:00Z,Support contact for slow checkout confirmation screen
+IMP-00186,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,3,2026-01-23T14:20:00Z,2026-01-25T14:20:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00187,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-01-24T21:19:00Z,2026-01-26T21:19:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00188,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-01-24T18:46:00Z,2026-01-25T18:46:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00189,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-01-24T11:07:00Z,2026-01-27T11:07:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00190,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,3,2026-01-24T21:41:00Z,2026-01-27T21:41:00Z,Customer reported legitimate card declined at checkout
+IMP-00191,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-01-24T20:08:00Z,2026-01-27T20:08:00Z,Support contact for slow checkout confirmation screen
+IMP-00192,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-01-24T16:46:00Z,2026-01-25T16:46:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00193,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-01-25T13:26:00Z,2026-01-28T13:26:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00194,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-01-25T18:32:00Z,2026-01-28T18:32:00Z,Support contact for slow checkout confirmation screen
+IMP-00195,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,3,2026-01-25T10:31:00Z,2026-01-27T10:31:00Z,Support contact for slow checkout confirmation screen
+IMP-00196,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-01-25T16:04:00Z,2026-01-27T16:04:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00197,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-01-25T13:46:00Z,2026-01-26T13:46:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00198,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-01-25T19:26:00Z,2026-01-26T19:26:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00199,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-01-25T08:48:00Z,2026-01-28T08:48:00Z,Support contact for slow checkout confirmation screen
+IMP-00200,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-01-25T10:11:00Z,2026-01-26T10:11:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00201,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-01-25T18:40:00Z,2026-01-27T18:40:00Z,Customer reported legitimate card declined at checkout
+IMP-00202,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-01-25T15:59:00Z,2026-01-27T15:59:00Z,Support contact for slow checkout confirmation screen
+IMP-00203,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-01-26T12:33:00Z,2026-01-29T12:33:00Z,Customer reported legitimate card declined at checkout
+IMP-00204,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-01-26T16:17:00Z,2026-01-27T16:17:00Z,Support contact for slow checkout confirmation screen
+IMP-00205,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-01-26T10:50:00Z,2026-01-27T10:50:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00206,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-01-26T21:20:00Z,2026-01-28T21:20:00Z,Support contact for slow checkout confirmation screen
+IMP-00207,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-01-26T08:40:00Z,2026-01-27T08:40:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00208,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,3,2026-01-26T20:03:00Z,2026-01-29T20:03:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00209,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-01-26T13:48:00Z,2026-01-28T13:48:00Z,Support contact for slow checkout confirmation screen
+IMP-00210,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,3,2026-01-26T09:03:00Z,2026-01-29T09:03:00Z,Support contact for slow checkout confirmation screen
+IMP-00211,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,3,2026-01-27T10:42:00Z,2026-01-29T10:42:00Z,Support contact for slow checkout confirmation screen
+IMP-00212,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-01-27T18:15:00Z,2026-01-28T18:15:00Z,Customer reported legitimate card declined at checkout
+IMP-00213,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-01-27T19:18:00Z,2026-01-30T19:18:00Z,Customer reported legitimate card declined at checkout
+IMP-00214,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-01-27T20:36:00Z,2026-01-29T20:36:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00215,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-01-27T20:19:00Z,2026-01-30T20:19:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00216,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-01-27T11:37:00Z,2026-01-28T11:37:00Z,Support contact for slow checkout confirmation screen
+IMP-00217,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-01-28T16:00:00Z,2026-01-29T16:00:00Z,Customer reported legitimate card declined at checkout
+IMP-00218,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-01-28T19:26:00Z,2026-01-29T19:26:00Z,Customer reported legitimate card declined at checkout
+IMP-00219,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-01-28T11:54:00Z,2026-01-31T11:54:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00220,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-01-28T10:56:00Z,2026-01-29T10:56:00Z,Customer reported legitimate card declined at checkout
+IMP-00221,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,3,2026-01-28T14:42:00Z,2026-01-29T14:42:00Z,Customer reported legitimate card declined at checkout
+IMP-00222,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-01-28T08:35:00Z,2026-01-29T08:35:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00223,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,3,2026-01-28T12:30:00Z,2026-01-29T12:30:00Z,Support contact for slow checkout confirmation screen
+IMP-00224,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-01-28T10:07:00Z,2026-01-30T10:07:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00225,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-01-29T17:14:00Z,2026-01-31T17:14:00Z,Support contact for slow checkout confirmation screen
+IMP-00226,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,3,2026-01-29T12:07:00Z,2026-02-01T12:07:00Z,Customer reported legitimate card declined at checkout
+IMP-00227,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-01-29T14:35:00Z,2026-01-31T14:35:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00228,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-01-29T19:16:00Z,2026-01-30T19:16:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00229,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-01-29T16:36:00Z,2026-01-30T16:36:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00230,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,3,2026-01-29T16:02:00Z,2026-02-01T16:02:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00231,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-01-29T20:03:00Z,2026-01-31T20:03:00Z,Customer reported legitimate card declined at checkout
+IMP-00232,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-01-29T21:35:00Z,2026-01-31T21:35:00Z,Support contact for slow checkout confirmation screen
+IMP-00233,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,3,2026-01-29T16:04:00Z,2026-01-30T16:04:00Z,Support contact for slow checkout confirmation screen
+IMP-00234,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-01-30T17:03:00Z,2026-02-01T17:03:00Z,Customer reported legitimate card declined at checkout
+IMP-00235,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-01-30T11:46:00Z,2026-01-31T11:46:00Z,Customer reported legitimate card declined at checkout
+IMP-00236,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,3,2026-01-30T20:06:00Z,2026-02-01T20:06:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00237,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-01-30T18:16:00Z,2026-01-31T18:16:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00238,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-01-30T08:22:00Z,2026-01-31T08:22:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00239,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-01-30T17:20:00Z,2026-02-01T17:20:00Z,Customer reported legitimate card declined at checkout
+IMP-00240,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,3,2026-01-30T18:48:00Z,2026-02-01T18:48:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00241,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-01-30T09:21:00Z,2026-02-01T09:21:00Z,Customer reported legitimate card declined at checkout
+IMP-00242,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-01-31T13:49:00Z,2026-02-02T13:49:00Z,Support contact for slow checkout confirmation screen
+IMP-00243,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-01-31T15:27:00Z,2026-02-01T15:27:00Z,Support contact for slow checkout confirmation screen
+IMP-00244,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-01-31T15:44:00Z,2026-02-01T15:44:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00245,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,3,2026-01-31T08:50:00Z,2026-02-03T08:50:00Z,Customer reported legitimate card declined at checkout
+IMP-00246,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-01-31T08:07:00Z,2026-02-03T08:07:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00247,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-01-31T20:17:00Z,2026-02-02T20:17:00Z,Support contact for slow checkout confirmation screen
+IMP-00248,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-02-01T16:26:00Z,2026-02-04T16:26:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00249,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-02-01T11:08:00Z,2026-02-04T11:08:00Z,Support contact for slow checkout confirmation screen
+IMP-00250,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,3,2026-02-01T15:20:00Z,2026-02-04T15:20:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00251,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,3,2026-02-01T19:41:00Z,2026-02-03T19:41:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00252,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-02-01T08:01:00Z,2026-02-02T08:01:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00253,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-02-01T13:30:00Z,2026-02-02T13:30:00Z,Support contact for slow checkout confirmation screen
+IMP-00254,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-02-01T15:24:00Z,2026-02-04T15:24:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00255,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-02-01T21:17:00Z,2026-02-03T21:17:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00256,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-02-01T16:10:00Z,2026-02-02T16:10:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00257,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-02-02T12:24:00Z,2026-02-03T12:24:00Z,Support contact for slow checkout confirmation screen
+IMP-00258,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-02-02T20:29:00Z,2026-02-03T20:29:00Z,Support contact for slow checkout confirmation screen
+IMP-00259,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,3,2026-02-02T13:42:00Z,2026-02-03T13:42:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00260,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,3,2026-02-02T19:38:00Z,2026-02-05T19:38:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00261,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-02-02T16:06:00Z,2026-02-04T16:06:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00262,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-02-02T18:51:00Z,2026-02-04T18:51:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00263,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,3,2026-02-03T09:50:00Z,2026-02-06T09:50:00Z,Support contact for slow checkout confirmation screen
+IMP-00264,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-02-03T16:26:00Z,2026-02-04T16:26:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00265,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-02-03T15:40:00Z,2026-02-04T15:40:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00266,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-02-03T08:16:00Z,2026-02-04T08:16:00Z,Support contact for slow checkout confirmation screen
+IMP-00267,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,3,2026-02-03T18:15:00Z,2026-02-06T18:15:00Z,Support contact for slow checkout confirmation screen
+IMP-00268,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,3,2026-02-03T16:01:00Z,2026-02-06T16:01:00Z,Support contact for slow checkout confirmation screen
+IMP-00269,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-02-03T16:59:00Z,2026-02-05T16:59:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00270,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-02-03T19:09:00Z,2026-02-04T19:09:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00271,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-02-04T14:45:00Z,2026-02-07T14:45:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00272,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-02-04T09:14:00Z,2026-02-06T09:14:00Z,Customer reported legitimate card declined at checkout
+IMP-00273,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-02-04T10:11:00Z,2026-02-07T10:11:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00274,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-02-04T16:54:00Z,2026-02-05T16:54:00Z,Support contact for slow checkout confirmation screen
+IMP-00275,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-02-04T11:02:00Z,2026-02-07T11:02:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00276,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-02-04T13:23:00Z,2026-02-07T13:23:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00277,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-02-04T19:16:00Z,2026-02-07T19:16:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00278,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-02-04T18:45:00Z,2026-02-05T18:45:00Z,Customer reported legitimate card declined at checkout
+IMP-00279,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,3,2026-02-05T13:13:00Z,2026-02-06T13:13:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00280,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-02-05T10:37:00Z,2026-02-06T10:37:00Z,Support contact for slow checkout confirmation screen
+IMP-00281,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-02-05T13:29:00Z,2026-02-07T13:29:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00282,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-02-05T16:40:00Z,2026-02-08T16:40:00Z,Customer reported legitimate card declined at checkout
+IMP-00283,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-02-05T11:34:00Z,2026-02-07T11:34:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00284,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-02-05T10:02:00Z,2026-02-08T10:02:00Z,Customer reported legitimate card declined at checkout
+IMP-00285,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-02-05T21:36:00Z,2026-02-08T21:36:00Z,Support contact for slow checkout confirmation screen
+IMP-00286,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-02-05T21:39:00Z,2026-02-08T21:39:00Z,Support contact for slow checkout confirmation screen
+IMP-00287,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-02-05T12:04:00Z,2026-02-07T12:04:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00288,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-02-05T13:48:00Z,2026-02-08T13:48:00Z,Customer reported legitimate card declined at checkout
+IMP-00289,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-02-06T13:02:00Z,2026-02-07T13:02:00Z,Support contact for slow checkout confirmation screen
+IMP-00290,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-02-06T17:27:00Z,2026-02-07T17:27:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00291,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,3,2026-02-06T18:39:00Z,2026-02-07T18:39:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00292,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-02-06T19:29:00Z,2026-02-08T19:29:00Z,Support contact for slow checkout confirmation screen
+IMP-00293,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-02-06T17:03:00Z,2026-02-08T17:03:00Z,Support contact for slow checkout confirmation screen
+IMP-00294,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-02-06T16:32:00Z,2026-02-09T16:32:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00295,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,3,2026-02-06T10:32:00Z,2026-02-07T10:32:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00296,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-02-06T16:16:00Z,2026-02-09T16:16:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00297,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-02-06T20:17:00Z,2026-02-07T20:17:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00298,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-02-06T21:40:00Z,2026-02-07T21:40:00Z,Customer reported legitimate card declined at checkout
+IMP-00299,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-02-07T08:31:00Z,2026-02-09T08:31:00Z,Support contact for slow checkout confirmation screen
+IMP-00300,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-02-07T16:53:00Z,2026-02-10T16:53:00Z,Customer reported legitimate card declined at checkout
+IMP-00301,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,3,2026-02-07T14:12:00Z,2026-02-09T14:12:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00302,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,3,2026-02-07T08:38:00Z,2026-02-08T08:38:00Z,Support contact for slow checkout confirmation screen
+IMP-00303,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-02-07T14:28:00Z,2026-02-09T14:28:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00304,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-02-07T09:30:00Z,2026-02-09T09:30:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00305,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-02-07T14:35:00Z,2026-02-08T14:35:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00306,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-02-07T11:15:00Z,2026-02-08T11:15:00Z,Customer reported legitimate card declined at checkout
+IMP-00307,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-02-07T15:54:00Z,2026-02-08T15:54:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00308,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,3,2026-02-07T13:47:00Z,2026-02-09T13:47:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00309,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-02-08T20:38:00Z,2026-02-11T20:38:00Z,Support contact for slow checkout confirmation screen
+IMP-00310,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-02-08T17:02:00Z,2026-02-09T17:02:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00311,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-02-08T20:55:00Z,2026-02-11T20:55:00Z,Customer reported legitimate card declined at checkout
+IMP-00312,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-02-08T17:01:00Z,2026-02-11T17:01:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00313,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-02-08T12:01:00Z,2026-02-10T12:01:00Z,Customer reported legitimate card declined at checkout
+IMP-00314,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,3,2026-02-08T10:15:00Z,2026-02-10T10:15:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00315,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,3,2026-02-08T13:37:00Z,2026-02-10T13:37:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00316,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-02-08T11:30:00Z,2026-02-09T11:30:00Z,Support contact for slow checkout confirmation screen
+IMP-00317,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-02-09T09:54:00Z,2026-02-11T09:54:00Z,Support contact for slow checkout confirmation screen
+IMP-00318,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-02-09T10:30:00Z,2026-02-11T10:30:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00319,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-02-09T21:53:00Z,2026-02-11T21:53:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00320,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-02-09T08:00:00Z,2026-02-12T08:00:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00321,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-02-09T16:40:00Z,2026-02-12T16:40:00Z,Support contact for slow checkout confirmation screen
+IMP-00322,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-02-09T09:44:00Z,2026-02-10T09:44:00Z,Support contact for slow checkout confirmation screen
+IMP-00323,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-02-09T20:16:00Z,2026-02-12T20:16:00Z,Customer reported legitimate card declined at checkout
+IMP-00324,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-02-09T14:03:00Z,2026-02-11T14:03:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00325,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-02-09T19:38:00Z,2026-02-10T19:38:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00326,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-02-10T11:54:00Z,2026-02-12T11:54:00Z,Customer reported legitimate card declined at checkout
+IMP-00327,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-02-10T17:00:00Z,2026-02-13T17:00:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00328,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-02-10T12:19:00Z,2026-02-13T12:19:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00329,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-02-10T10:45:00Z,2026-02-12T10:45:00Z,Customer reported legitimate card declined at checkout
+IMP-00330,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-02-10T14:52:00Z,2026-02-11T14:52:00Z,Support contact for slow checkout confirmation screen
+IMP-00331,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-02-10T15:36:00Z,2026-02-11T15:36:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00332,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,3,2026-02-10T11:20:00Z,2026-02-13T11:20:00Z,Support contact for slow checkout confirmation screen
+IMP-00333,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-02-10T14:39:00Z,2026-02-13T14:39:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00334,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-02-10T20:22:00Z,2026-02-13T20:22:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00335,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-02-10T15:04:00Z,2026-02-12T15:04:00Z,Customer reported legitimate card declined at checkout
+IMP-00336,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-02-11T15:14:00Z,2026-02-13T15:14:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00337,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-02-11T18:59:00Z,2026-02-13T18:59:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00338,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-02-11T19:07:00Z,2026-02-14T19:07:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00339,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,3,2026-02-11T18:26:00Z,2026-02-13T18:26:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00340,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-02-11T12:41:00Z,2026-02-14T12:41:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00341,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-02-11T19:55:00Z,2026-02-12T19:55:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00342,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,3,2026-02-12T18:32:00Z,2026-02-13T18:32:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00343,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-02-12T11:24:00Z,2026-02-15T11:24:00Z,Support contact for slow checkout confirmation screen
+IMP-00344,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-02-12T20:09:00Z,2026-02-14T20:09:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00345,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-02-12T14:50:00Z,2026-02-15T14:50:00Z,Customer reported legitimate card declined at checkout
+IMP-00346,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-02-12T21:51:00Z,2026-02-14T21:51:00Z,Support contact for slow checkout confirmation screen
+IMP-00347,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-02-12T09:08:00Z,2026-02-15T09:08:00Z,Support contact for slow checkout confirmation screen
+IMP-00348,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-02-12T18:24:00Z,2026-02-14T18:24:00Z,Support contact for slow checkout confirmation screen
+IMP-00349,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-02-12T21:51:00Z,2026-02-15T21:51:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00350,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-02-12T10:21:00Z,2026-02-14T10:21:00Z,Customer reported legitimate card declined at checkout
+IMP-00351,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-02-12T13:58:00Z,2026-02-13T13:58:00Z,Customer reported legitimate card declined at checkout
+IMP-00352,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,3,2026-02-13T08:04:00Z,2026-02-14T08:04:00Z,Support contact for slow checkout confirmation screen
+IMP-00353,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-02-13T13:32:00Z,2026-02-16T13:32:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00354,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,3,2026-02-13T18:38:00Z,2026-02-14T18:38:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00355,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-02-13T19:57:00Z,2026-02-14T19:57:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00356,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-02-13T12:39:00Z,2026-02-15T12:39:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00357,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-02-13T21:29:00Z,2026-02-16T21:29:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00358,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-02-13T15:34:00Z,2026-02-16T15:34:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00359,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-02-13T21:44:00Z,2026-02-14T21:44:00Z,Customer reported legitimate card declined at checkout
+IMP-00360,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-02-14T21:11:00Z,2026-02-16T21:11:00Z,Support contact for slow checkout confirmation screen
+IMP-00361,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-02-14T14:14:00Z,2026-02-15T14:14:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00362,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-02-14T14:25:00Z,2026-02-16T14:25:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00363,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-02-14T10:53:00Z,2026-02-17T10:53:00Z,Customer reported legitimate card declined at checkout
+IMP-00364,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-02-14T20:04:00Z,2026-02-16T20:04:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00365,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-02-14T10:10:00Z,2026-02-15T10:10:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00366,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-02-14T11:26:00Z,2026-02-15T11:26:00Z,Support contact for slow checkout confirmation screen
+IMP-00367,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-02-14T16:09:00Z,2026-02-16T16:09:00Z,Customer reported legitimate card declined at checkout
+IMP-00368,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-02-15T12:00:00Z,2026-02-18T12:00:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00369,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-02-15T18:57:00Z,2026-02-18T18:57:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00370,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-02-15T17:08:00Z,2026-02-17T17:08:00Z,Customer reported legitimate card declined at checkout
+IMP-00371,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,3,2026-02-15T11:13:00Z,2026-02-16T11:13:00Z,Support contact for slow checkout confirmation screen
+IMP-00372,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-02-15T14:18:00Z,2026-02-17T14:18:00Z,Support contact for slow checkout confirmation screen
+IMP-00373,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-02-15T09:38:00Z,2026-02-18T09:38:00Z,Customer reported legitimate card declined at checkout
+IMP-00374,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-02-15T15:46:00Z,2026-02-17T15:46:00Z,Support contact for slow checkout confirmation screen
+IMP-00375,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-02-16T08:23:00Z,2026-02-19T08:23:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00376,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-02-16T09:10:00Z,2026-02-18T09:10:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00377,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-02-16T10:13:00Z,2026-02-18T10:13:00Z,Customer reported legitimate card declined at checkout
+IMP-00378,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-02-16T18:45:00Z,2026-02-18T18:45:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00379,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-02-16T08:58:00Z,2026-02-18T08:58:00Z,Support contact for slow checkout confirmation screen
+IMP-00380,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-02-16T09:25:00Z,2026-02-17T09:25:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00381,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,3,2026-02-16T16:36:00Z,2026-02-17T16:36:00Z,Support contact for slow checkout confirmation screen
+IMP-00382,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-02-16T18:00:00Z,2026-02-19T18:00:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00383,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,3,2026-02-16T12:25:00Z,2026-02-17T12:25:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00384,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-02-17T10:28:00Z,2026-02-18T10:28:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00385,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-02-17T11:40:00Z,2026-02-20T11:40:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00386,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-02-17T21:39:00Z,2026-02-20T21:39:00Z,Customer reported legitimate card declined at checkout
+IMP-00387,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-02-17T15:36:00Z,2026-02-19T15:36:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00388,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-02-17T14:32:00Z,2026-02-20T14:32:00Z,Support contact for slow checkout confirmation screen
+IMP-00389,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-02-17T10:30:00Z,2026-02-19T10:30:00Z,Support contact for slow checkout confirmation screen
+IMP-00390,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-02-17T15:54:00Z,2026-02-19T15:54:00Z,Support contact for slow checkout confirmation screen
+IMP-00391,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-02-17T09:39:00Z,2026-02-19T09:39:00Z,Support contact for slow checkout confirmation screen
+IMP-00392,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-02-18T15:18:00Z,2026-02-21T15:18:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00393,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-02-18T11:59:00Z,2026-02-19T11:59:00Z,Customer reported legitimate card declined at checkout
+IMP-00394,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-02-18T21:38:00Z,2026-02-19T21:38:00Z,Customer reported legitimate card declined at checkout
+IMP-00395,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-02-18T11:06:00Z,2026-02-20T11:06:00Z,Customer reported legitimate card declined at checkout
+IMP-00396,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-02-18T13:40:00Z,2026-02-21T13:40:00Z,Customer reported legitimate card declined at checkout
+IMP-00397,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-02-18T09:46:00Z,2026-02-19T09:46:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00398,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-02-18T08:44:00Z,2026-02-21T08:44:00Z,Customer reported legitimate card declined at checkout
+IMP-00399,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-02-19T12:37:00Z,2026-02-20T12:37:00Z,Support contact for slow checkout confirmation screen
+IMP-00400,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-02-19T16:53:00Z,2026-02-20T16:53:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00401,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,3,2026-02-19T14:07:00Z,2026-02-22T14:07:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00402,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-02-19T16:59:00Z,2026-02-22T16:59:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00403,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-02-19T11:03:00Z,2026-02-22T11:03:00Z,Support contact for slow checkout confirmation screen
+IMP-00404,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-02-19T14:05:00Z,2026-02-22T14:05:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00405,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-02-19T21:58:00Z,2026-02-21T21:58:00Z,Customer reported legitimate card declined at checkout
+IMP-00406,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-02-19T10:31:00Z,2026-02-20T10:31:00Z,Customer reported legitimate card declined at checkout
+IMP-00407,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-02-20T14:37:00Z,2026-02-23T14:37:00Z,Customer reported legitimate card declined at checkout
+IMP-00408,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-02-20T21:05:00Z,2026-02-22T21:05:00Z,Support contact for slow checkout confirmation screen
+IMP-00409,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-02-20T18:04:00Z,2026-02-22T18:04:00Z,Customer reported legitimate card declined at checkout
+IMP-00410,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-02-20T15:26:00Z,2026-02-22T15:26:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00411,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-02-20T17:18:00Z,2026-02-22T17:18:00Z,Support contact for slow checkout confirmation screen
+IMP-00412,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,3,2026-02-20T11:07:00Z,2026-02-21T11:07:00Z,Customer reported legitimate card declined at checkout
+IMP-00413,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-02-20T15:50:00Z,2026-02-21T15:50:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00414,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-02-20T12:46:00Z,2026-02-21T12:46:00Z,Customer reported legitimate card declined at checkout
+IMP-00415,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-02-21T19:10:00Z,2026-02-23T19:10:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00416,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,3,2026-02-21T10:44:00Z,2026-02-23T10:44:00Z,Customer reported legitimate card declined at checkout
+IMP-00417,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-02-21T08:02:00Z,2026-02-22T08:02:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00418,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-02-21T16:52:00Z,2026-02-22T16:52:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00419,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,3,2026-02-21T10:48:00Z,2026-02-24T10:48:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00420,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-02-21T13:26:00Z,2026-02-23T13:26:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00421,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,3,2026-02-21T12:48:00Z,2026-02-22T12:48:00Z,Customer reported legitimate card declined at checkout
+IMP-00422,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-02-21T20:25:00Z,2026-02-24T20:25:00Z,Customer reported legitimate card declined at checkout
+IMP-00423,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-02-21T21:31:00Z,2026-02-22T21:31:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00424,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-02-21T12:38:00Z,2026-02-23T12:38:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00425,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,3,2026-02-21T10:48:00Z,2026-02-25T10:48:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00426,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,3,2026-02-21T10:03:00Z,2026-02-25T10:03:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00427,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-02-22T10:29:00Z,2026-02-24T10:29:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00428,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-02-22T12:26:00Z,2026-02-24T12:26:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00429,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,3,2026-02-22T20:41:00Z,2026-02-25T20:41:00Z,Customer reported legitimate card declined at checkout
+IMP-00430,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-02-22T19:25:00Z,2026-02-24T19:25:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00431,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-02-22T16:16:00Z,2026-02-25T16:16:00Z,Customer reported legitimate card declined at checkout
+IMP-00432,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-02-22T09:40:00Z,2026-02-25T09:40:00Z,Support contact for slow checkout confirmation screen
+IMP-00433,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,3,2026-02-22T14:54:00Z,2026-02-25T14:54:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00434,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,3,2026-02-22T13:56:00Z,2026-02-25T13:56:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00435,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,3,2026-02-23T09:01:00Z,2026-02-26T09:01:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00436,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-02-23T08:36:00Z,2026-02-25T08:36:00Z,Customer reported legitimate card declined at checkout
+IMP-00437,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-02-23T21:50:00Z,2026-02-26T21:50:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00438,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-02-23T12:24:00Z,2026-02-25T12:24:00Z,Support contact for slow checkout confirmation screen
+IMP-00439,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,3,2026-02-23T20:15:00Z,2026-02-25T20:15:00Z,Customer reported legitimate card declined at checkout
+IMP-00440,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,3,2026-02-23T08:52:00Z,2026-02-25T08:52:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00441,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-02-23T09:43:00Z,2026-02-26T09:43:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00442,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-02-23T14:47:00Z,2026-02-25T14:47:00Z,Support contact for slow checkout confirmation screen
+IMP-00443,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,3,2026-02-23T14:29:00Z,2026-02-26T14:29:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00444,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-02-23T11:16:00Z,2026-02-24T11:16:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00445,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,3,2026-02-23T16:32:00Z,2026-02-27T16:32:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00446,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,3,2026-02-23T16:27:00Z,2026-02-26T16:27:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00447,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,3,2026-02-23T18:03:00Z,2026-02-27T18:03:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00448,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,3,2026-02-23T13:05:00Z,2026-02-27T13:05:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00449,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-02-24T14:59:00Z,2026-02-27T14:59:00Z,Support contact for slow checkout confirmation screen
+IMP-00450,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,3,2026-02-24T21:18:00Z,2026-02-25T21:18:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00451,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-02-24T10:21:00Z,2026-02-27T10:21:00Z,Support contact for slow checkout confirmation screen
+IMP-00452,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-02-24T11:53:00Z,2026-02-26T11:53:00Z,Support contact for slow checkout confirmation screen
+IMP-00453,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-02-24T08:18:00Z,2026-02-27T08:18:00Z,Customer reported legitimate card declined at checkout
+IMP-00454,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-02-24T21:46:00Z,2026-02-25T21:46:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00455,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-02-24T19:35:00Z,2026-02-26T19:35:00Z,Customer reported legitimate card declined at checkout
+IMP-00456,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-02-24T17:14:00Z,2026-02-26T17:14:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00457,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-02-24T11:20:00Z,2026-02-26T11:20:00Z,Customer reported legitimate card declined at checkout
+IMP-00458,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-02-24T08:45:00Z,2026-02-27T08:45:00Z,Customer reported legitimate card declined at checkout
+IMP-00459,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,3,2026-02-24T14:00:00Z,2026-02-28T14:00:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00460,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-02-25T15:16:00Z,2026-02-26T15:16:00Z,Customer reported legitimate card declined at checkout
+IMP-00461,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-02-25T16:03:00Z,2026-02-28T16:03:00Z,Customer reported legitimate card declined at checkout
+IMP-00462,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-02-25T14:54:00Z,2026-02-27T14:54:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00463,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-02-25T10:42:00Z,2026-02-28T10:42:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00464,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-02-25T14:57:00Z,2026-02-28T14:57:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00465,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-02-25T17:25:00Z,2026-02-27T17:25:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00466,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-02-25T14:04:00Z,2026-02-26T14:04:00Z,Customer reported legitimate card declined at checkout
+IMP-00467,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-02-25T15:14:00Z,2026-02-27T15:14:00Z,Customer reported legitimate card declined at checkout
+IMP-00468,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,3,2026-02-25T11:03:00Z,2026-03-01T11:03:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00469,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,3,2026-02-25T17:04:00Z,2026-02-28T17:04:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00470,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,3,2026-02-25T11:40:00Z,2026-02-27T11:40:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00471,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-02-26T14:28:00Z,2026-02-27T14:28:00Z,Support contact for slow checkout confirmation screen
+IMP-00472,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-02-26T12:29:00Z,2026-02-27T12:29:00Z,Support contact for slow checkout confirmation screen
+IMP-00473,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-02-26T19:11:00Z,2026-03-01T19:11:00Z,Support contact for slow checkout confirmation screen
+IMP-00474,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-02-26T21:38:00Z,2026-03-01T21:38:00Z,Customer reported legitimate card declined at checkout
+IMP-00475,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-02-26T09:04:00Z,2026-03-01T09:04:00Z,Customer reported legitimate card declined at checkout
+IMP-00476,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,3,2026-02-26T08:53:00Z,2026-03-01T08:53:00Z,Support contact for slow checkout confirmation screen
+IMP-00477,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-02-26T20:08:00Z,2026-02-27T20:08:00Z,Support contact for slow checkout confirmation screen
+IMP-00478,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,3,2026-02-26T16:14:00Z,2026-02-28T16:14:00Z,Support contact for slow checkout confirmation screen
+IMP-00479,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-02-26T19:44:00Z,2026-02-27T19:44:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00480,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,3,2026-02-26T12:50:00Z,2026-03-02T12:50:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00481,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,3,2026-02-26T13:13:00Z,2026-03-01T13:13:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00482,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-02-27T12:59:00Z,2026-03-01T12:59:00Z,Customer reported legitimate card declined at checkout
+IMP-00483,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,3,2026-02-27T16:22:00Z,2026-03-01T16:22:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00484,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,3,2026-02-27T14:32:00Z,2026-03-02T14:32:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00485,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,3,2026-02-27T14:24:00Z,2026-03-01T14:24:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00486,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,3,2026-02-27T20:04:00Z,2026-02-28T20:04:00Z,Customer reported legitimate card declined at checkout
+IMP-00487,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-02-27T10:38:00Z,2026-02-28T10:38:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00488,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-02-27T14:45:00Z,2026-03-01T14:45:00Z,Support contact for slow checkout confirmation screen
+IMP-00489,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,3,2026-02-27T17:57:00Z,2026-03-02T17:57:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00490,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,3,2026-02-27T14:21:00Z,2026-03-02T14:21:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00491,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,3,2026-02-28T08:07:00Z,2026-03-03T08:07:00Z,Support contact for slow checkout confirmation screen
+IMP-00492,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-02-28T21:25:00Z,2026-03-02T21:25:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00493,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-02-28T11:01:00Z,2026-03-02T11:01:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00494,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-02-28T20:59:00Z,2026-03-02T20:59:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00495,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-02-28T09:25:00Z,2026-03-01T09:25:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00496,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-02-28T11:47:00Z,2026-03-03T11:47:00Z,Support contact for slow checkout confirmation screen
+IMP-00497,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-02-28T16:59:00Z,2026-03-01T16:59:00Z,Customer reported legitimate card declined at checkout
+IMP-00498,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,3,2026-02-28T11:00:00Z,2026-03-03T11:00:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00499,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-02-28T10:15:00Z,2026-03-01T10:15:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00500,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-02-28T21:50:00Z,2026-03-01T21:50:00Z,Customer reported legitimate card declined at checkout
+IMP-00501,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,3,2026-02-28T13:33:00Z,2026-03-03T13:33:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00502,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,3,2026-02-28T15:34:00Z,2026-03-02T15:34:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00503,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,3,2026-02-28T15:17:00Z,2026-03-03T15:17:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00504,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,3,2026-02-28T20:12:00Z,2026-03-02T20:12:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00505,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,3,2026-03-01T08:20:00Z,2026-03-03T08:20:00Z,Customer reported legitimate card declined at checkout
+IMP-00506,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-03-01T18:37:00Z,2026-03-02T18:37:00Z,Customer reported legitimate card declined at checkout
+IMP-00507,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-03-01T16:32:00Z,2026-03-04T16:32:00Z,Customer reported legitimate card declined at checkout
+IMP-00508,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-03-01T15:18:00Z,2026-03-04T15:18:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00509,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-03-01T19:18:00Z,2026-03-02T19:18:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00510,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-03-01T19:25:00Z,2026-03-03T19:25:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00511,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,3,2026-03-01T19:05:00Z,2026-03-03T19:05:00Z,Support contact for slow checkout confirmation screen
+IMP-00512,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,3,2026-03-01T10:09:00Z,2026-03-02T10:09:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00513,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-03-01T09:02:00Z,2026-03-02T09:02:00Z,Customer reported legitimate card declined at checkout
+IMP-00514,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,3,2026-03-01T19:08:00Z,2026-03-03T19:08:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00515,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,3,2026-03-01T18:26:00Z,2026-03-03T18:26:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00516,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,3,2026-03-01T18:56:00Z,2026-03-05T18:56:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00517,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-03-02T20:08:00Z,2026-03-04T20:08:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00518,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-03-02T20:23:00Z,2026-03-05T20:23:00Z,Support contact for slow checkout confirmation screen
+IMP-00519,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-03-02T21:00:00Z,2026-03-04T21:00:00Z,Support contact for slow checkout confirmation screen
+IMP-00520,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-03-02T15:38:00Z,2026-03-05T15:38:00Z,Customer reported legitimate card declined at checkout
+IMP-00521,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,3,2026-03-02T19:16:00Z,2026-03-04T19:16:00Z,Support contact for slow checkout confirmation screen
+IMP-00522,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-03-02T10:32:00Z,2026-03-04T10:32:00Z,Customer reported legitimate card declined at checkout
+IMP-00523,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,3,2026-03-02T13:49:00Z,2026-03-05T13:49:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00524,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,3,2026-03-02T18:26:00Z,2026-03-06T18:26:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00525,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,3,2026-03-02T13:37:00Z,2026-03-05T13:37:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00526,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,3,2026-03-02T14:16:00Z,2026-03-05T14:16:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00527,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-03-03T12:05:00Z,2026-03-05T12:05:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00528,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-03-03T21:48:00Z,2026-03-05T21:48:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00529,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-03-03T21:29:00Z,2026-03-04T21:29:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00530,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,3,2026-03-03T08:24:00Z,2026-03-06T08:24:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00531,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-03-03T17:47:00Z,2026-03-05T17:47:00Z,Customer reported legitimate card declined at checkout
+IMP-00532,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,3,2026-03-03T12:42:00Z,2026-03-04T12:42:00Z,Support contact for slow checkout confirmation screen
+IMP-00533,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-03-03T11:14:00Z,2026-03-04T11:14:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00534,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,3,2026-03-03T10:53:00Z,2026-03-04T10:53:00Z,Support contact for slow checkout confirmation screen
+IMP-00535,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-03-03T11:23:00Z,2026-03-05T11:23:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00536,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,3,2026-03-03T11:29:00Z,2026-03-05T11:29:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00537,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,3,2026-03-03T16:10:00Z,2026-03-07T16:10:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00538,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,3,2026-03-03T12:03:00Z,2026-03-05T12:03:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00539,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,3,2026-03-03T18:56:00Z,2026-03-05T18:56:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00540,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,3,2026-03-03T14:54:00Z,2026-03-07T14:54:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00541,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-03-04T21:39:00Z,2026-03-07T21:39:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00542,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-03-04T18:27:00Z,2026-03-07T18:27:00Z,Customer reported legitimate card declined at checkout
+IMP-00543,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-03-04T20:37:00Z,2026-03-07T20:37:00Z,Customer reported legitimate card declined at checkout
+IMP-00544,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-03-04T17:07:00Z,2026-03-06T17:07:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00545,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,3,2026-03-04T15:39:00Z,2026-03-05T15:39:00Z,Support contact for slow checkout confirmation screen
+IMP-00546,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-03-04T14:13:00Z,2026-03-07T14:13:00Z,Customer reported legitimate card declined at checkout
+IMP-00547,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,3,2026-03-04T13:41:00Z,2026-03-07T13:41:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00548,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,3,2026-03-04T18:30:00Z,2026-03-08T18:30:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00549,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,3,2026-03-04T20:01:00Z,2026-03-07T20:01:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00550,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,3,2026-03-04T16:08:00Z,2026-03-08T16:08:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00551,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-03-05T17:39:00Z,2026-03-08T17:39:00Z,Customer reported legitimate card declined at checkout
+IMP-00552,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-03-05T15:28:00Z,2026-03-06T15:28:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00553,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,3,2026-03-05T09:59:00Z,2026-03-07T09:59:00Z,Support contact for slow checkout confirmation screen
+IMP-00554,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,3,2026-03-05T16:07:00Z,2026-03-06T16:07:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00555,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-03-05T10:12:00Z,2026-03-07T10:12:00Z,Support contact for slow checkout confirmation screen
+IMP-00556,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-03-05T10:38:00Z,2026-03-08T10:38:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00557,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-03-05T16:41:00Z,2026-03-07T16:41:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00558,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-05T13:11:00Z,2026-03-07T13:11:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00559,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-05T14:05:00Z,2026-03-08T14:05:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00560,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-05T19:35:00Z,2026-03-07T19:35:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00561,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-03-06T16:15:00Z,2026-03-07T16:15:00Z,Customer reported legitimate card declined at checkout
+IMP-00562,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-03-06T17:59:00Z,2026-03-08T17:59:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00563,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,3,2026-03-06T12:39:00Z,2026-03-08T12:39:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00564,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-03-06T10:30:00Z,2026-03-07T10:30:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00565,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-03-06T10:19:00Z,2026-03-07T10:19:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00566,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-03-06T08:31:00Z,2026-03-08T08:31:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00567,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-03-06T21:31:00Z,2026-03-07T21:31:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00568,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-03-06T13:57:00Z,2026-03-07T13:57:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00569,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-03-06T17:09:00Z,2026-03-08T17:09:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00570,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-03-06T16:19:00Z,2026-03-09T16:19:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00571,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-06T09:58:00Z,2026-03-08T09:58:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00572,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-06T20:52:00Z,2026-03-08T20:52:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00573,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-06T18:11:00Z,2026-03-09T18:11:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00574,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-06T11:42:00Z,2026-03-08T11:42:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00575,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-06T13:51:00Z,2026-03-10T13:51:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00576,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-06T19:45:00Z,2026-03-09T19:45:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00577,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-03-07T20:33:00Z,2026-03-09T20:33:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00578,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,3,2026-03-07T21:39:00Z,2026-03-09T21:39:00Z,Customer reported legitimate card declined at checkout
+IMP-00579,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-03-07T19:27:00Z,2026-03-09T19:27:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00580,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,3,2026-03-07T09:14:00Z,2026-03-10T09:14:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00581,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,3,2026-03-07T15:13:00Z,2026-03-09T15:13:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00582,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-03-07T14:10:00Z,2026-03-10T14:10:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00583,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-07T18:53:00Z,2026-03-11T18:53:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00584,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-07T13:43:00Z,2026-03-09T13:43:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00585,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-07T13:52:00Z,2026-03-09T13:52:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00586,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-07T12:05:00Z,2026-03-09T12:05:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00587,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-07T14:14:00Z,2026-03-11T14:14:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00588,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-07T14:18:00Z,2026-03-10T14:18:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00589,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-03-08T16:44:00Z,2026-03-11T16:44:00Z,Customer reported legitimate card declined at checkout
+IMP-00590,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-03-08T20:19:00Z,2026-03-09T20:19:00Z,Support contact for slow checkout confirmation screen
+IMP-00591,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-03-08T18:29:00Z,2026-03-11T18:29:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00592,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-03-08T11:46:00Z,2026-03-10T11:46:00Z,Support contact for slow checkout confirmation screen
+IMP-00593,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-03-08T10:53:00Z,2026-03-09T10:53:00Z,Support contact for slow checkout confirmation screen
+IMP-00594,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-03-08T14:28:00Z,2026-03-11T14:28:00Z,Support contact for slow checkout confirmation screen
+IMP-00595,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-03-08T13:17:00Z,2026-03-11T13:17:00Z,Support contact for slow checkout confirmation screen
+IMP-00596,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-03-08T09:43:00Z,2026-03-10T09:43:00Z,Support contact for slow checkout confirmation screen
+IMP-00597,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-03-08T15:46:00Z,2026-03-11T15:46:00Z,Customer reported legitimate card declined at checkout
+IMP-00598,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-08T15:01:00Z,2026-03-11T15:01:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00599,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-08T18:14:00Z,2026-03-12T18:14:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00600,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-03-09T12:56:00Z,2026-03-12T12:56:00Z,Support contact for slow checkout confirmation screen
+IMP-00601,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-03-09T16:01:00Z,2026-03-11T16:01:00Z,Support contact for slow checkout confirmation screen
+IMP-00602,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-03-09T20:36:00Z,2026-03-11T20:36:00Z,Customer reported legitimate card declined at checkout
+IMP-00603,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-03-09T09:54:00Z,2026-03-10T09:54:00Z,Support contact for slow checkout confirmation screen
+IMP-00604,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-03-09T13:35:00Z,2026-03-11T13:35:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00605,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-03-09T12:52:00Z,2026-03-11T12:52:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00606,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-09T17:43:00Z,2026-03-13T17:43:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00607,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-09T14:08:00Z,2026-03-13T14:08:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00608,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-09T19:52:00Z,2026-03-11T19:52:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00609,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-09T19:23:00Z,2026-03-12T19:23:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00610,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-09T14:27:00Z,2026-03-13T14:27:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00611,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-09T14:29:00Z,2026-03-13T14:29:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00612,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-03-10T13:33:00Z,2026-03-11T13:33:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00613,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-03-10T10:29:00Z,2026-03-13T10:29:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00614,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-03-10T16:51:00Z,2026-03-12T16:51:00Z,Support contact for slow checkout confirmation screen
+IMP-00615,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-03-10T09:34:00Z,2026-03-13T09:34:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00616,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-03-10T15:23:00Z,2026-03-12T15:23:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00617,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-03-10T19:14:00Z,2026-03-12T19:14:00Z,Support contact for slow checkout confirmation screen
+IMP-00618,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,3,2026-03-10T09:24:00Z,2026-03-11T09:24:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00619,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-03-10T08:10:00Z,2026-03-12T08:10:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00620,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-03-10T21:59:00Z,2026-03-11T21:59:00Z,Support contact for slow checkout confirmation screen
+IMP-00621,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-03-10T15:24:00Z,2026-03-12T15:24:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00622,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-10T13:20:00Z,2026-03-12T13:20:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00623,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-10T12:47:00Z,2026-03-14T12:47:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00624,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-10T20:31:00Z,2026-03-14T20:31:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00625,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-10T16:50:00Z,2026-03-14T16:50:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00626,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,3,2026-03-11T09:57:00Z,2026-03-12T09:57:00Z,Customer reported legitimate card declined at checkout
+IMP-00627,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-03-11T15:04:00Z,2026-03-13T15:04:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00628,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-03-11T13:54:00Z,2026-03-14T13:54:00Z,Support contact for slow checkout confirmation screen
+IMP-00629,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-03-11T14:42:00Z,2026-03-13T14:42:00Z,Customer reported legitimate card declined at checkout
+IMP-00630,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,3,2026-03-11T12:15:00Z,2026-03-13T12:15:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00631,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-03-11T12:30:00Z,2026-03-14T12:30:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00632,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-03-11T13:50:00Z,2026-03-13T13:50:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00633,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-03-11T14:00:00Z,2026-03-14T14:00:00Z,Support contact for slow checkout confirmation screen
+IMP-00634,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-11T16:31:00Z,2026-03-14T16:31:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00635,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-11T15:36:00Z,2026-03-14T15:36:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00636,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-11T09:30:00Z,2026-03-13T09:30:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00637,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-11T13:42:00Z,2026-03-15T13:42:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00638,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-11T15:59:00Z,2026-03-14T15:59:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00639,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-03-12T16:01:00Z,2026-03-14T16:01:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00640,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-03-12T20:26:00Z,2026-03-13T20:26:00Z,Customer reported legitimate card declined at checkout
+IMP-00641,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,3,2026-03-12T09:40:00Z,2026-03-14T09:40:00Z,Customer reported legitimate card declined at checkout
+IMP-00642,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-03-12T13:18:00Z,2026-03-14T13:18:00Z,Customer reported legitimate card declined at checkout
+IMP-00643,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-03-12T12:25:00Z,2026-03-15T12:25:00Z,Support contact for slow checkout confirmation screen
+IMP-00644,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-03-12T15:11:00Z,2026-03-15T15:11:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00645,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-03-12T13:12:00Z,2026-03-13T13:12:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00646,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-03-12T12:37:00Z,2026-03-14T12:37:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00647,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-03-12T11:59:00Z,2026-03-15T11:59:00Z,Customer reported legitimate card declined at checkout
+IMP-00648,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-03-12T10:57:00Z,2026-03-13T10:57:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00649,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-12T14:59:00Z,2026-03-14T14:59:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00650,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-12T13:37:00Z,2026-03-16T13:37:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00651,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-12T12:30:00Z,2026-03-14T12:30:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00652,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,3,2026-03-13T20:35:00Z,2026-03-15T20:35:00Z,Customer reported legitimate card declined at checkout
+IMP-00653,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,3,2026-03-13T11:42:00Z,2026-03-16T11:42:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00654,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-03-13T20:34:00Z,2026-03-16T20:34:00Z,Customer reported legitimate card declined at checkout
+IMP-00655,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-03-13T17:33:00Z,2026-03-16T17:33:00Z,Support contact for slow checkout confirmation screen
+IMP-00656,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-03-13T08:33:00Z,2026-03-15T08:33:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00657,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-03-13T18:55:00Z,2026-03-14T18:55:00Z,Support contact for slow checkout confirmation screen
+IMP-00658,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-03-13T09:42:00Z,2026-03-14T09:42:00Z,Support contact for slow checkout confirmation screen
+IMP-00659,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-03-13T14:16:00Z,2026-03-14T14:16:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00660,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-03-13T16:06:00Z,2026-03-16T16:06:00Z,Support contact for slow checkout confirmation screen
+IMP-00661,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-13T13:16:00Z,2026-03-15T13:16:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00662,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-13T10:13:00Z,2026-03-15T10:13:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00663,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-13T19:24:00Z,2026-03-16T19:24:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00664,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-13T12:29:00Z,2026-03-15T12:29:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00665,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-03-14T20:01:00Z,2026-03-16T20:01:00Z,Support contact for slow checkout confirmation screen
+IMP-00666,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-03-14T08:21:00Z,2026-03-17T08:21:00Z,Support contact for slow checkout confirmation screen
+IMP-00667,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,3,2026-03-14T17:22:00Z,2026-03-15T17:22:00Z,Support contact for slow checkout confirmation screen
+IMP-00668,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-03-14T09:08:00Z,2026-03-15T09:08:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00669,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-03-14T11:21:00Z,2026-03-15T11:21:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00670,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,3,2026-03-14T19:07:00Z,2026-03-16T19:07:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00671,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-03-14T13:15:00Z,2026-03-16T13:15:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00672,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-03-14T15:37:00Z,2026-03-17T15:37:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00673,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-03-14T08:34:00Z,2026-03-17T08:34:00Z,Support contact for slow checkout confirmation screen
+IMP-00674,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-14T09:43:00Z,2026-03-17T09:43:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00675,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-14T14:55:00Z,2026-03-18T14:55:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00676,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-14T14:55:00Z,2026-03-18T14:55:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00677,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-14T11:18:00Z,2026-03-16T11:18:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00678,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-03-15T19:14:00Z,2026-03-16T19:14:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00679,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,3,2026-03-15T20:07:00Z,2026-03-18T20:07:00Z,Support contact for slow checkout confirmation screen
+IMP-00680,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-03-15T11:45:00Z,2026-03-16T11:45:00Z,Support contact for slow checkout confirmation screen
+IMP-00681,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-03-15T12:59:00Z,2026-03-17T12:59:00Z,Customer reported legitimate card declined at checkout
+IMP-00682,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,3,2026-03-15T17:30:00Z,2026-03-17T17:30:00Z,Support contact for slow checkout confirmation screen
+IMP-00683,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-03-15T08:13:00Z,2026-03-17T08:13:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00684,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-03-15T20:14:00Z,2026-03-16T20:14:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00685,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-15T19:00:00Z,2026-03-18T19:00:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00686,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-15T10:38:00Z,2026-03-17T10:38:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00687,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-03-16T13:25:00Z,2026-03-17T13:25:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00688,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-03-16T08:49:00Z,2026-03-18T08:49:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00689,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-03-16T19:11:00Z,2026-03-19T19:11:00Z,Support contact for slow checkout confirmation screen
+IMP-00690,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-03-16T17:00:00Z,2026-03-19T17:00:00Z,Support contact for slow checkout confirmation screen
+IMP-00691,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-03-16T11:54:00Z,2026-03-19T11:54:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00692,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-03-16T09:41:00Z,2026-03-17T09:41:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00693,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-03-16T10:56:00Z,2026-03-17T10:56:00Z,Customer reported legitimate card declined at checkout
+IMP-00694,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-16T15:34:00Z,2026-03-18T15:34:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00695,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-16T13:05:00Z,2026-03-20T13:05:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00696,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-16T09:01:00Z,2026-03-19T09:01:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00697,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-16T09:09:00Z,2026-03-20T09:09:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00698,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-16T20:42:00Z,2026-03-18T20:42:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00699,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-03-17T11:08:00Z,2026-03-20T11:08:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00700,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-03-17T19:10:00Z,2026-03-19T19:10:00Z,Support contact for slow checkout confirmation screen
+IMP-00701,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-03-17T19:11:00Z,2026-03-18T19:11:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00702,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-03-17T17:09:00Z,2026-03-20T17:09:00Z,Customer reported legitimate card declined at checkout
+IMP-00703,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-03-17T18:58:00Z,2026-03-20T18:58:00Z,Support contact for slow checkout confirmation screen
+IMP-00704,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-03-17T13:20:00Z,2026-03-18T13:20:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00705,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-03-17T21:09:00Z,2026-03-19T21:09:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00706,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-03-17T14:41:00Z,2026-03-19T14:41:00Z,Customer reported legitimate card declined at checkout
+IMP-00707,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-03-17T15:44:00Z,2026-03-18T15:44:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00708,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-17T14:16:00Z,2026-03-21T14:16:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00709,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-17T16:45:00Z,2026-03-20T16:45:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00710,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-03-18T21:12:00Z,2026-03-21T21:12:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00711,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-03-18T11:56:00Z,2026-03-21T11:56:00Z,Customer reported legitimate card declined at checkout
+IMP-00712,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-03-18T14:00:00Z,2026-03-19T14:00:00Z,Customer reported legitimate card declined at checkout
+IMP-00713,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,3,2026-03-18T16:05:00Z,2026-03-21T16:05:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00714,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-03-18T20:12:00Z,2026-03-20T20:12:00Z,Customer reported legitimate card declined at checkout
+IMP-00715,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-03-18T09:01:00Z,2026-03-21T09:01:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00716,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-03-18T18:35:00Z,2026-03-19T18:35:00Z,Customer reported legitimate card declined at checkout
+IMP-00717,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-18T18:39:00Z,2026-03-20T18:39:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00718,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-18T19:45:00Z,2026-03-21T19:45:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00719,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-18T11:42:00Z,2026-03-20T11:42:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00720,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-18T09:00:00Z,2026-03-22T09:00:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00721,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-03-19T21:20:00Z,2026-03-22T21:20:00Z,Support contact for slow checkout confirmation screen
+IMP-00722,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-03-19T19:12:00Z,2026-03-20T19:12:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00723,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-03-19T15:05:00Z,2026-03-20T15:05:00Z,Customer reported legitimate card declined at checkout
+IMP-00724,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-03-19T17:53:00Z,2026-03-21T17:53:00Z,Support contact for slow checkout confirmation screen
+IMP-00725,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-03-19T14:05:00Z,2026-03-22T14:05:00Z,Customer reported legitimate card declined at checkout
+IMP-00726,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-03-19T15:45:00Z,2026-03-21T15:45:00Z,Customer reported legitimate card declined at checkout
+IMP-00727,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-03-19T19:10:00Z,2026-03-20T19:10:00Z,Support contact for slow checkout confirmation screen
+IMP-00728,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-19T19:32:00Z,2026-03-22T19:32:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00729,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-19T16:24:00Z,2026-03-22T16:24:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00730,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-19T10:53:00Z,2026-03-21T10:53:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00731,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-19T16:41:00Z,2026-03-21T16:41:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00732,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-03-20T17:45:00Z,2026-03-22T17:45:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00733,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,3,2026-03-20T08:25:00Z,2026-03-22T08:25:00Z,Support contact for slow checkout confirmation screen
+IMP-00734,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-03-20T15:45:00Z,2026-03-21T15:45:00Z,Customer reported legitimate card declined at checkout
+IMP-00735,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-03-20T11:13:00Z,2026-03-23T11:13:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00736,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-03-20T15:28:00Z,2026-03-21T15:28:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00737,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-03-20T11:47:00Z,2026-03-21T11:47:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00738,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-03-20T15:20:00Z,2026-03-21T15:20:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00739,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-03-20T12:48:00Z,2026-03-21T12:48:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00740,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,3,2026-03-20T20:49:00Z,2026-03-22T20:49:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00741,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-20T20:19:00Z,2026-03-22T20:19:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00742,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-20T10:18:00Z,2026-03-22T10:18:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00743,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-20T10:59:00Z,2026-03-23T10:59:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00744,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-20T09:49:00Z,2026-03-24T09:49:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00745,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-03-21T15:36:00Z,2026-03-24T15:36:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00746,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-03-21T20:55:00Z,2026-03-22T20:55:00Z,Support contact for slow checkout confirmation screen
+IMP-00747,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-03-21T13:12:00Z,2026-03-22T13:12:00Z,Support contact for slow checkout confirmation screen
+IMP-00748,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-03-21T10:04:00Z,2026-03-24T10:04:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00749,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-03-21T12:08:00Z,2026-03-23T12:08:00Z,Support contact for slow checkout confirmation screen
+IMP-00750,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-03-21T12:29:00Z,2026-03-23T12:29:00Z,Customer reported legitimate card declined at checkout
+IMP-00751,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-03-21T13:46:00Z,2026-03-24T13:46:00Z,Customer reported legitimate card declined at checkout
+IMP-00752,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-21T15:52:00Z,2026-03-23T15:52:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00753,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-21T18:44:00Z,2026-03-24T18:44:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00754,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-21T12:59:00Z,2026-03-23T12:59:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00755,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-21T10:49:00Z,2026-03-25T10:49:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00756,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-03-22T20:49:00Z,2026-03-24T20:49:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00757,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-03-22T08:45:00Z,2026-03-23T08:45:00Z,Support contact for slow checkout confirmation screen
+IMP-00758,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-03-22T11:42:00Z,2026-03-25T11:42:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00759,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-03-22T16:30:00Z,2026-03-25T16:30:00Z,Support contact for slow checkout confirmation screen
+IMP-00760,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,3,2026-03-22T18:57:00Z,2026-03-23T18:57:00Z,Support contact for slow checkout confirmation screen
+IMP-00761,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-03-22T17:44:00Z,2026-03-24T17:44:00Z,Support contact for slow checkout confirmation screen
+IMP-00762,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-03-22T17:13:00Z,2026-03-23T17:13:00Z,Support contact for slow checkout confirmation screen
+IMP-00763,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-22T15:19:00Z,2026-03-26T15:19:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00764,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-22T14:51:00Z,2026-03-26T14:51:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00765,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-22T17:28:00Z,2026-03-26T17:28:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00766,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-03-23T19:54:00Z,2026-03-24T19:54:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00767,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-03-23T11:12:00Z,2026-03-26T11:12:00Z,Customer reported legitimate card declined at checkout
+IMP-00768,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-03-23T18:08:00Z,2026-03-24T18:08:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00769,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-03-23T17:34:00Z,2026-03-26T17:34:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00770,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-03-23T14:34:00Z,2026-03-25T14:34:00Z,Support contact for slow checkout confirmation screen
+IMP-00771,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-03-23T11:56:00Z,2026-03-24T11:56:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00772,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-03-23T10:54:00Z,2026-03-26T10:54:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00773,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-03-23T15:05:00Z,2026-03-26T15:05:00Z,Support contact for slow checkout confirmation screen
+IMP-00774,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-23T20:59:00Z,2026-03-25T20:59:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00775,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-23T13:44:00Z,2026-03-25T13:44:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00776,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-23T14:55:00Z,2026-03-26T14:55:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00777,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-03-24T15:43:00Z,2026-03-25T15:43:00Z,Customer reported legitimate card declined at checkout
+IMP-00778,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-03-24T11:38:00Z,2026-03-27T11:38:00Z,Support contact for slow checkout confirmation screen
+IMP-00779,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-03-24T21:52:00Z,2026-03-25T21:52:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00780,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-03-24T08:11:00Z,2026-03-26T08:11:00Z,Support contact for slow checkout confirmation screen
+IMP-00781,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,3,2026-03-24T15:19:00Z,2026-03-25T15:19:00Z,Support contact for slow checkout confirmation screen
+IMP-00782,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-03-24T08:40:00Z,2026-03-26T08:40:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00783,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-03-24T08:25:00Z,2026-03-27T08:25:00Z,Support contact for slow checkout confirmation screen
+IMP-00784,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-24T11:23:00Z,2026-03-27T11:23:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00785,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-24T14:11:00Z,2026-03-28T14:11:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00786,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,3,2026-03-25T20:41:00Z,2026-03-26T20:41:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00787,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-03-25T21:09:00Z,2026-03-26T21:09:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00788,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-03-25T09:48:00Z,2026-03-26T09:48:00Z,Support contact for slow checkout confirmation screen
+IMP-00789,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,3,2026-03-25T21:42:00Z,2026-03-28T21:42:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00790,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-03-25T11:17:00Z,2026-03-27T11:17:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00791,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-03-25T10:12:00Z,2026-03-27T10:12:00Z,Customer reported legitimate card declined at checkout
+IMP-00792,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-03-25T14:23:00Z,2026-03-28T14:23:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00793,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-25T19:38:00Z,2026-03-28T19:38:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00794,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-25T19:16:00Z,2026-03-27T19:16:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00795,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-25T10:27:00Z,2026-03-28T10:27:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00796,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-25T12:21:00Z,2026-03-27T12:21:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00797,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-03-26T11:57:00Z,2026-03-29T11:57:00Z,Support contact for slow checkout confirmation screen
+IMP-00798,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-03-26T10:56:00Z,2026-03-29T10:56:00Z,Support contact for slow checkout confirmation screen
+IMP-00799,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,3,2026-03-26T21:05:00Z,2026-03-27T21:05:00Z,Customer reported legitimate card declined at checkout
+IMP-00800,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,3,2026-03-26T10:03:00Z,2026-03-28T10:03:00Z,Customer reported legitimate card declined at checkout
+IMP-00801,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,3,2026-03-26T11:17:00Z,2026-03-27T11:17:00Z,Customer reported legitimate card declined at checkout
+IMP-00802,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-03-26T14:54:00Z,2026-03-27T14:54:00Z,Support contact for slow checkout confirmation screen
+IMP-00803,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-03-26T15:41:00Z,2026-03-29T15:41:00Z,Customer reported legitimate card declined at checkout
+IMP-00804,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-03-26T08:07:00Z,2026-03-28T08:07:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00805,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-26T14:25:00Z,2026-03-29T14:25:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00806,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-26T18:02:00Z,2026-03-28T18:02:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00807,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-26T17:28:00Z,2026-03-30T17:28:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00808,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-26T15:43:00Z,2026-03-28T15:43:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00809,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-26T14:54:00Z,2026-03-30T14:54:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00810,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-03-27T20:45:00Z,2026-03-30T20:45:00Z,Customer reported legitimate card declined at checkout
+IMP-00811,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-03-27T08:23:00Z,2026-03-30T08:23:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00812,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-03-27T11:28:00Z,2026-03-30T11:28:00Z,Customer reported legitimate card declined at checkout
+IMP-00813,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-03-27T16:38:00Z,2026-03-30T16:38:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00814,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-03-27T10:25:00Z,2026-03-28T10:25:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00815,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,3,2026-03-27T10:29:00Z,2026-03-28T10:29:00Z,Support contact for slow checkout confirmation screen
+IMP-00816,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-03-27T18:22:00Z,2026-03-30T18:22:00Z,Customer reported legitimate card declined at checkout
+IMP-00817,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-03-27T13:01:00Z,2026-03-30T13:01:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00818,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-03-27T17:19:00Z,2026-03-30T17:19:00Z,Customer reported legitimate card declined at checkout
+IMP-00819,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-27T09:42:00Z,2026-03-31T09:42:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00820,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-27T13:06:00Z,2026-03-31T13:06:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00821,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-27T13:01:00Z,2026-03-31T13:01:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00822,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-27T10:39:00Z,2026-03-30T10:39:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00823,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-27T16:00:00Z,2026-03-31T16:00:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00824,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-03-28T17:32:00Z,2026-03-31T17:32:00Z,Customer reported legitimate card declined at checkout
+IMP-00825,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-03-28T15:54:00Z,2026-03-29T15:54:00Z,Customer reported legitimate card declined at checkout
+IMP-00826,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-03-28T11:16:00Z,2026-03-31T11:16:00Z,Support contact for slow checkout confirmation screen
+IMP-00827,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-03-28T11:13:00Z,2026-03-30T11:13:00Z,Customer reported legitimate card declined at checkout
+IMP-00828,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-03-28T19:50:00Z,2026-03-31T19:50:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00829,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-03-28T09:26:00Z,2026-03-29T09:26:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00830,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-03-28T18:42:00Z,2026-03-30T18:42:00Z,Customer reported legitimate card declined at checkout
+IMP-00831,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-03-28T16:51:00Z,2026-03-30T16:51:00Z,Customer reported legitimate card declined at checkout
+IMP-00832,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-03-28T10:20:00Z,2026-03-31T10:20:00Z,Customer reported legitimate card declined at checkout
+IMP-00833,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-28T15:43:00Z,2026-03-31T15:43:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00834,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-28T14:04:00Z,2026-03-30T14:04:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00835,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-03-29T21:37:00Z,2026-03-30T21:37:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00836,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,3,2026-03-29T20:30:00Z,2026-03-30T20:30:00Z,Customer reported legitimate card declined at checkout
+IMP-00837,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-03-29T11:39:00Z,2026-03-30T11:39:00Z,Support contact for slow checkout confirmation screen
+IMP-00838,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-03-29T08:41:00Z,2026-03-30T08:41:00Z,Customer reported legitimate card declined at checkout
+IMP-00839,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-03-29T17:15:00Z,2026-04-01T17:15:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00840,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-03-29T12:36:00Z,2026-03-30T12:36:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00841,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-03-29T10:36:00Z,2026-03-31T10:36:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00842,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,3,2026-03-29T14:00:00Z,2026-03-31T14:00:00Z,Customer reported legitimate card declined at checkout
+IMP-00843,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,3,2026-03-29T16:46:00Z,2026-03-31T16:46:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00844,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-29T19:02:00Z,2026-03-31T19:02:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00845,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-29T14:49:00Z,2026-03-31T14:49:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00846,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,1,2026-03-30T21:32:00Z,2026-03-31T21:32:00Z,Customer reported legitimate card declined at checkout
+IMP-00847,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,3,2026-03-30T20:32:00Z,2026-04-01T20:32:00Z,Customer reported legitimate card declined at checkout
+IMP-00848,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-03-30T12:20:00Z,2026-04-02T12:20:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00849,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-03-30T15:02:00Z,2026-04-01T15:02:00Z,Support contact for slow checkout confirmation screen
+IMP-00850,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-03-30T21:56:00Z,2026-04-02T21:56:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00851,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-03-30T14:07:00Z,2026-04-01T14:07:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00852,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,2,2026-03-30T17:47:00Z,2026-04-02T17:47:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00853,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-03-30T10:54:00Z,2026-04-02T10:54:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00854,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-30T20:53:00Z,2026-04-02T20:53:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00855,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-30T19:04:00Z,2026-04-02T19:04:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00856,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-03-31T15:50:00Z,2026-04-02T15:50:00Z,Customer reported legitimate card declined at checkout
+IMP-00857,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,1,2026-03-31T19:28:00Z,2026-04-02T19:28:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00858,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-03-31T14:02:00Z,2026-04-03T14:02:00Z,Support contact for slow checkout confirmation screen
+IMP-00859,SVC-MOB-API,OBJ-AVAIL,wallet_retry_abandonment,2,2026-03-31T19:50:00Z,2026-04-02T19:50:00Z,Mobile wallet payment abandoned after retry prompt
+IMP-00860,SVC-ACH-CLR,OBJ-SETTLE,statement_delay_ticket,1,2026-03-31T20:45:00Z,2026-04-03T20:45:00Z,Merchant inquiry on daily settlement posting delay
+IMP-00861,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-03-31T19:50:00Z,2026-04-02T19:50:00Z,Customer reported legitimate card declined at checkout
+IMP-00862,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,2,2026-03-31T08:56:00Z,2026-04-03T08:56:00Z,Support contact for slow checkout confirmation screen
+IMP-00863,SVC-CARD-GW,OBJ-AUTH,soft_decline_complaint,2,2026-03-31T10:47:00Z,2026-04-03T10:47:00Z,Customer reported legitimate card declined at checkout
+IMP-00864,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-03-31T14:48:00Z,2026-04-03T14:48:00Z,Support contact for slow checkout confirmation screen
+IMP-00865,SVC-WEB-CHK,OBJ-AVAIL,checkout_timeout_support,1,2026-03-31T10:23:00Z,2026-04-02T10:23:00Z,Support contact for slow checkout confirmation screen
+IMP-00866,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-31T16:27:00Z,2026-04-02T16:27:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00867,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-31T12:26:00Z,2026-04-02T12:26:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00868,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-31T10:42:00Z,2026-04-04T10:42:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00869,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-31T16:42:00Z,2026-04-02T16:42:00Z,Merchant escalated legitimate card payment failure and retry abandonment
+IMP-00870,SVC-CARD-GW,OBJ-AUTH,legitimate_card_decline_chargeback,4,2026-03-31T17:08:00Z,2026-04-02T17:08:00Z,Merchant escalated legitimate card payment failure and retry abandonment

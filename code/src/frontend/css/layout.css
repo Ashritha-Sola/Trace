@@ -1,0 +1,98 @@
+/* Application layout foundations: shell (nav rail + context bar + workspace) and workspace templates. */
+
+.app {
+  display: grid;
+  grid-template-columns: var(--nav-w) minmax(0, 1fr);
+  grid-template-rows: var(--contextbar-h) minmax(0, 1fr);
+  grid-template-areas: "nav bar" "nav main";
+  height: 100vh;
+  min-height: 0;
+}
+.app[data-nav="collapsed"] { grid-template-columns: var(--nav-w-collapsed) minmax(0, 1fr); }
+
+/* ── Navigation rail ── */
+.nav {
+  grid-area: nav; display: flex; flex-direction: column; min-height: 0;
+  background: var(--chrome); color: var(--chrome-text); border-right: 1px solid var(--chrome-border);
+}
+.nav__brand { display: flex; align-items: center; gap: var(--sp-5); height: var(--contextbar-h); padding: 0 var(--sp-6); border-bottom: 1px solid var(--chrome-border); }
+.nav__mark { width: 24px; height: 24px; flex: none; color: var(--chrome-text-strong); }
+.nav__name { color: var(--chrome-text-strong); font-weight: var(--fw-semibold); font-size: var(--fs-body); letter-spacing: -0.005em; }
+.nav__name { line-height: 16px; white-space: nowrap; }
+.nav__name small { display: block; font-size: var(--fs-meta); font-weight: var(--fw-regular); color: var(--chrome-text); }
+.nav__section { padding: var(--sp-6) var(--sp-4) var(--sp-2); }
+.nav__heading { padding: 0 var(--sp-4) var(--sp-3); font-size: 10.5px; font-weight: var(--fw-semibold); letter-spacing: var(--tracking-overline); text-transform: uppercase; color: var(--chrome-text); opacity: 0.7; }
+.nav__item {
+  display: flex; align-items: center; gap: var(--sp-5); width: 100%; height: 34px; padding: 0 var(--sp-4);
+  border: 0; border-radius: var(--radius-sm); background: none; color: var(--chrome-text);
+  font-size: var(--fs-dense); font-weight: var(--fw-medium); text-align: left; text-decoration: none;
+}
+.nav__item svg { width: 18px; height: 18px; flex: none; opacity: 0.85; }
+.nav__item:hover { background: var(--chrome-2); color: var(--chrome-text-strong); text-decoration: none; }
+.nav__item[aria-current="page"] { background: var(--chrome-2); color: var(--chrome-text-strong); box-shadow: inset 2px 0 0 var(--accent); }
+.nav__item[aria-current="page"] svg { opacity: 1; }
+.nav__badge { margin-left: auto; min-width: 20px; height: 18px; padding: 0 6px; border-radius: var(--radius-pill); background: var(--risk-emerging); color: #fff; font-size: 11px; font-weight: var(--fw-semibold); display: inline-flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; }
+.nav__footer { margin-top: auto; padding: var(--sp-5) var(--sp-6); border-top: 1px solid var(--chrome-border); font-size: var(--fs-meta); }
+.app[data-nav="collapsed"] .nav__name, .app[data-nav="collapsed"] .nav__heading, .app[data-nav="collapsed"] .nav__label,
+.app[data-nav="collapsed"] .nav__badge, .app[data-nav="collapsed"] .nav__footer > :not(.nav__toggle) { display: none; }
+.app[data-nav="collapsed"] .nav__item { justify-content: center; padding: 0; }
+
+/* ── Global context bar: dataset · processing horizon · viewed day ── */
+.contextbar {
+  grid-area: bar; display: flex; align-items: center; gap: var(--sp-6); min-width: 0;
+  padding: 0 var(--sp-8); background: var(--surface); border-bottom: 1px solid var(--border);
+}
+.contextbar__group { display: flex; align-items: center; gap: var(--sp-4); min-width: 0; flex: none; white-space: nowrap; }
+.contextbar__group--shrink { flex: 0 1 auto; }
+.contextbar__sep { width: 1px; height: 24px; background: var(--divider); }
+.contextbar__label { font-size: var(--fs-overline); font-weight: var(--fw-semibold); letter-spacing: var(--tracking-overline); text-transform: uppercase; color: var(--text-3); }
+.contextbar__value { font-size: var(--fs-dense); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; }
+.contextbar__spacer { flex: 1; }
+.daystepper { display: inline-flex; align-items: center; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); overflow: hidden; background: var(--surface); }
+.daystepper button { width: 28px; height: 28px; border: 0; background: none; color: var(--text-2); display: inline-flex; align-items: center; justify-content: center; }
+.daystepper button:hover { background: var(--surface-sunken); color: var(--text); }
+.daystepper button svg { width: 14px; height: 14px; }
+.daystepper output { min-width: 92px; white-space: nowrap; padding: 0 var(--sp-4); text-align: center; font-size: var(--fs-dense); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; border-inline: 1px solid var(--divider); line-height: 28px; }
+.horizon { position: relative; width: 140px; height: 6px; border-radius: var(--radius-pill); background: var(--surface-sunken); }
+.horizon__processed { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--border-strong); }
+.horizon__viewed { position: absolute; top: -4px; width: 2px; height: 14px; margin-left: -1px; background: var(--accent); border-radius: 1px; }
+
+/* ── Workspace area ── */
+.main { grid-area: main; min-width: 0; min-height: 0; overflow: auto; }
+.page { max-width: var(--content-max); margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-11); }
+.page-header { display: flex; align-items: flex-end; gap: var(--sp-6); margin-bottom: var(--sp-8); }
+.page-header__titles { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
+.page-header__actions { margin-left: auto; display: flex; gap: var(--sp-4); }
+.breadcrumb { display: flex; align-items: center; gap: var(--sp-3); font-size: var(--fs-meta); color: var(--text-3); }
+.breadcrumb svg { width: 12px; height: 12px; }
+
+/* Workspace templates (used from Stage 3 on) */
+.ws-grid { display: grid; gap: var(--sp-6); grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.span-3 { grid-column: span 3; } .span-4 { grid-column: span 4; } .span-5 { grid-column: span 5; } .span-6 { grid-column: span 6; }
+.span-7 { grid-column: span 7; } .span-8 { grid-column: span 8; } .span-12 { grid-column: span 12; }
+
+/* Master–detail–inspector: Risk Inbox / Investigation */
+.ws-split { display: grid; grid-template-columns: var(--list-w) minmax(0, 1fr) var(--inspector-w); height: 100%; min-height: 0; }
+.ws-split > * { min-height: 0; overflow: auto; }
+.ws-split__list { border-right: 1px solid var(--border); background: var(--surface); }
+.ws-split__inspector { border-left: 1px solid var(--border); background: var(--surface); }
+
+/* Canvas + floating inspector: Knowledge Graph */
+.ws-canvas { position: relative; height: 100%; min-height: 0; background: var(--graph-canvas); }
+.ws-canvas__toolbar { position: absolute; top: var(--sp-6); left: var(--sp-6); right: var(--sp-6); display: flex; gap: var(--sp-4); pointer-events: none; z-index: 2; }
+.ws-canvas__toolbar > * { pointer-events: auto; }
+.ws-canvas__inspector { position: absolute; top: var(--sp-6); right: var(--sp-6); bottom: var(--sp-6); width: var(--inspector-w); z-index: 3; overflow: auto; box-shadow: var(--shadow-3); }
+
+/* Responsive: 1366 keeps all three regions by collapsing the nav and narrowing the list */
+@media (max-width: 1439px) {
+  :root { --list-w: 320px; --inspector-w: 300px; }
+  .app:not([data-nav="expanded"]) { grid-template-columns: var(--nav-w-collapsed) minmax(0, 1fr); }
+  .app:not([data-nav="expanded"]) .nav__name, .app:not([data-nav="expanded"]) .nav__heading,
+  .app:not([data-nav="expanded"]) .nav__label, .app:not([data-nav="expanded"]) .nav__badge,
+  .app:not([data-nav="expanded"]) .nav__footer > :not(.nav__toggle) { display: none; }
+  .app:not([data-nav="expanded"]) .nav__item { justify-content: center; padding: 0; }
+  .page { padding: var(--sp-7) var(--sp-7) var(--sp-10); }
+}
+@media (min-width: 1880px) {
+  :root { --list-w: 420px; --inspector-w: 380px; }
+}

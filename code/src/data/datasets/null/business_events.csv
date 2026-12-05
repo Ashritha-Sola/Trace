@@ -1,0 +1,7 @@
+event_id,service_id,event_type,event_ts,observed_ts,description
+BIZ-001,SVC-WEB-CHK,quarter_start_traffic,2026-01-05T08:00:00Z,2026-01-05T08:30:00Z,Standard start-of-month payment volume shift
+BIZ-002,SVC-ACH-CLR,month_end_settlement,2026-01-29T08:00:00Z,2026-01-29T08:30:00Z,Month-end batch clearing window
+BIZ-003,SVC-MOB-API,promotional_campaign,2026-02-11T08:00:00Z,2026-02-11T08:30:00Z,Three-day digital wallet cashback marketing promotion
+BIZ-004,SVC-WEB-CHK,promotional_campaign,2026-02-12T08:00:00Z,2026-02-12T08:30:00Z,Merchant partner flash promotion lifting web checkout volume
+BIZ-005,SVC-ACH-CLR,month_end_settlement,2026-02-28T08:00:00Z,2026-02-28T08:30:00Z,Second month-end clearing peak
+BIZ-006,SVC-CARD-GW,card_network_maintenance,2026-03-14T08:00:00Z,2026-03-14T08:30:00Z,Scheduled downstream card scheme settlement maintenance window

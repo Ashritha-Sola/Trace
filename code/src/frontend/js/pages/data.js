@@ -1,0 +1,180 @@
+// Data Explorer: source records visible as of the viewed day, and dataset management.
+import { actions, endpoints } from "../api.js";
+import { $, html, mount, raw } from "../ui/dom.js";
+import { icon } from "../ui/icons.js";
+import { bytes, int, score } from "../ui/format.js";
+import { chip, emptyState, errorState, severityBars, skeletonRows } from "../ui/components.js";
+import { confirmDialog, toast } from "../ui/overlay.js";
+import { debounce, entityIndex, pageHeader } from "./common.js";
+import { openRecord } from "./shared.js";
+
+const LIMIT = 50;
+const LINKS = ["app", "process", "control", "objective", "bu", "failure_mode", "risk_theme"];
+let facetCache = { key: "", types: [] };
+
+function filtersFrom(params) {
+  return { q: params.get("q") || "", entity: params.get("entity") || "", type: params.get("type") || "", page: Number(params.get("page") || 0) };
+}
+
+async function typeFacets(ctx) {
+  const key = `${ctx.viewed}:${ctx.payload.total_records}:${ctx.horizon}`;
+  if (facetCache.key !== key) {
+    const res = await endpoints.records({ day: ctx.viewed, limit: 500 });
+    const counts = {};
+    res.records.forEach((r) => { counts[r.type] = (counts[r.type] || 0) + 1; });
+    facetCache = { key, types: Object.entries(counts).sort((a, b) => b[1] - a[1]), sampled: res.total > res.records.length };
+  }
+  return facetCache;
+}
+
+function recordsView(ctx, f, idx) {
+  const ents = [...idx.values()].sort((a, b) => (a.label || a.id).localeCompare(b.label || b.id));
+  return html`<div class="panel">
+    <div class="filterbar">
+      <div class="input-group grow">${raw(icon("search"))}<input class="input" id="rec-q" type="search" placeholder="Search text, record ID or application" value="${f.q}" data-search aria-label="Search records"></div>
+      <select class="select" id="rec-type" aria-label="Signal type"><option value="">All types</option></select>
+      <select class="select" id="rec-entity" aria-label="Entity"><option value="">All entities</option>${ents.map((n) => html`<option value="${n.id}" ${n.id === f.entity ? raw("selected") : ""}>${n.label || n.id}</option>`)}</select>
+      <button class="btn btn--ghost btn--sm" id="rec-clear" ${f.q || f.type || f.entity ? "" : raw("disabled")}>Clear</button>
+    </div>
+    <div id="rec-table">${skeletonRows(10)}</div>
+  </div>`;
+}
+
+function recordsTable(ctx, res, f) {
+  if (!res.records.length) return emptyState({ title: "No records match", body: `Searching records visible as of Day ${ctx.viewed}.`, iconName: "search" });
+  const from = f.page * LIMIT;
+  return html`<div class="table-wrap"><table class="table table--records">
+    <thead><tr><th>Day</th><th>Record</th><th>Type</th><th>Severity</th><th>Linked entities</th><th>Observation</th><th>Quality</th></tr></thead>
+    <tbody>${res.records.map((r) => html`<tr tabindex="0" data-record="${r.id}">
+      <td class="t-num">${r.day}</td>
+      <td class="t-mono nowrap">${r.id}</td>
+      <td>${chip(r.type)}</td>
+      <td><span class="row gap-3">${severityBars(r.severity)}<span class="t-num t-3">${score(r.severity)}</span></span></td>
+      <td><div class="cell-ents">${LINKS.filter((k) => r[k]).map((k) => html`<span class="chip chip--mono">${r[k]}</span>`)}</div></td>
+      <td class="cell-text">${r.text}</td>
+      <td class="nowrap">${r.delayed ? html`<span class="flag" title="Observed later than it occurred">Delayed</span>` : ""}${r.completeness < 1 ? html`<span class="flag" title="Completeness ${score(r.completeness)}">Partial ${score(r.completeness)}</span>` : ""}${r.contradicts ? html`<span class="flag" title="Contradicts ${r.contradicts}">Contradicts</span>` : ""}</td>
+    </tr>`)}</tbody></table></div>
+    <div class="pager"><span class="t-meta t-num">${int(from + 1)}–${int(from + res.records.length)} of ${int(res.total)} records visible as of Day ${ctx.viewed}</span>
+      <button class="btn btn--secondary btn--sm ml-auto" data-page="${f.page - 1}" ${f.page ? "" : raw("disabled")}>${raw(icon("prev"))}Previous</button>
+      <button class="btn btn--secondary btn--sm" data-page="${f.page + 1}" ${from + res.records.length < res.total ? "" : raw("disabled")}>Next${raw(icon("next"))}</button></div>`;
+}
+
+function datasetCard(d) {
+  return html`<article class="ds-card${d.active ? " ds-card--active" : ""}${d.compatible ? "" : " ds-card--bad"}">
+    <header class="row gap-3"><span class="ds-card__icon">${raw(icon(d.kind === "file" || d.kind === "zip" ? "data" : "dataset"))}</span>
+      <div class="stack grow"><h3 class="t-title truncate">${d.name}</h3><span class="t-meta t-mono truncate">${d.path}</span></div>
+      ${d.active ? html`<span class="chip chip--active">Active</span>` : ""}</header>
+    <dl class="kv kv--compact">
+      <dt>Format</dt><dd>${d.kind.replace(/_/g, " ")} · ${d.file_count} file${d.file_count === 1 ? "" : "s"}</dd>
+      <dt>Size</dt><dd class="t-num">${bytes(d.size_bytes)}</dd>
+      <dt>Modified</dt><dd class="t-num">${(d.modified || "").slice(0, 16).replace("T", " ")}</dd>
+      ${d.last_loaded ? html`<dt>Last load</dt><dd class="t-num">${int(d.last_loaded.records_loaded)} records · ${int(d.last_loaded.entities_loaded)} entities · ${d.last_loaded.max_day} days</dd>` : ""}
+      <dt>Labels</dt><dd>${d.evaluation_labels_available ? "Evaluation labels present (Evaluation Lab only)" : "None"}</dd>
+    </dl>
+    ${d.issues?.length ? html`<ul class="issues">${d.issues.map((i) => html`<li>${raw(icon("alert"))}${i}</li>`)}</ul>` : ""}
+    <footer class="row gap-3">
+      <button class="btn btn--secondary btn--sm" data-load="${d.id}" data-run="false" ${d.compatible ? "" : raw("disabled")}>Load</button>
+      <button class="btn btn--primary btn--sm" data-load="${d.id}" data-run="true" ${d.compatible ? "" : raw("disabled")}>${raw(icon("play"))}Load &amp; replay all days</button>
+    </footer>
+  </article>`;
+}
+
+async function renderDatasets(root, ctx) {
+  const host = $("#ds-host", root);
+  try {
+    const res = await endpoints.datasets();
+    mount(host, html`<div class="banner banner--info mb-6">${raw(icon("info"))}<span>Loading a dataset replaces the active one: records, graph, assessments and reviewer decisions are reset and the replay restarts. Evaluation labels are kept apart and only used by the Evaluation Lab.</span></div>
+      <div class="ds-grid">${res.datasets.map(datasetCard)}
+        <label class="ds-card ds-card--upload" tabindex="0"><input type="file" id="ds-upload" accept=".csv,.json,.jsonl,.ndjson,.txt,.zip" hidden>
+          ${raw(icon("dataset"))}<span class="t-title">Upload a dataset</span><span class="t-meta">CSV, JSON, JSONL or ZIP. It is loaded and replayed in full.</span></label>
+      </div>`);
+  } catch (err) {
+    mount(host, errorState({ title: "Could not list datasets", body: err.message, retry: true }));
+  }
+}
+
+export default {
+  async render(root, ctx) {
+    const tab = ctx.params.get("tab") === "datasets" || !ctx.maxDay ? "datasets" : "records";
+    const f = filtersFrom(ctx.params);
+    const idx = entityIndex(ctx.payload);
+    mount(root, html`<div class="page">
+      ${pageHeader({ overline: tab === "records" ? `Visible as of Day ${ctx.viewed}` : `Active · ${ctx.payload.dataset_name || "none"}`, title: "Data Explorer", subtitle: "Every source record behind the assessments, and the datasets the engine can replay." })}
+      <div class="tabs mb-6" role="tablist"><a role="tab" class="tab-link" href="${ctx.href("data")}" aria-selected="${String(tab === "records")}">Records</a><a role="tab" class="tab-link" href="${ctx.href("data", null, { tab: "datasets" })}" aria-selected="${String(tab === "datasets")}">Datasets</a></div>
+      ${tab === "records" ? recordsView(ctx, f, idx) : html`<div id="ds-host">${skeletonRows(6)}</div>`}
+    </div>`);
+
+    const setParams = (patch) => {
+      Object.assign(f, patch);
+      const params = { q: f.q, entity: f.entity, type: f.type, page: f.page || undefined };
+      history.replaceState(null, "", ctx.href("data", null, params));
+      loadRecords();
+    };
+
+    let seq = 0;
+    const loadRecords = async () => {
+      const my = ++seq;
+      const host = $("#rec-table", root);
+      if (!host) return;
+      host.setAttribute("aria-busy", "true");
+      try {
+        const res = await endpoints.records({ day: ctx.viewed, search: f.q || undefined, entity_id: f.entity || undefined, artifact_type: f.type || undefined, offset: f.page * LIMIT, limit: LIMIT });
+        if (my === seq) mount(host, recordsTable(ctx, res, f));
+      } catch (err) {
+        if (my === seq) mount(host, errorState({ title: "Could not load records", body: err.message, retry: true }));
+      }
+      host.removeAttribute("aria-busy");
+      $("#rec-clear", root)?.toggleAttribute("disabled", !(f.q || f.type || f.entity));
+    };
+
+    if (tab === "records") {
+      loadRecords();
+      typeFacets(ctx).then((fc) => {
+        const sel = $("#rec-type", root);
+        if (!sel) return;
+        sel.insertAdjacentHTML("beforeend", String(html`${fc.types.map(([t, n]) => html`<option value="${t}" ${t === f.type ? raw("selected") : ""}>${t.replace(/_/g, " ")} (${fc.sampled ? "≥" : ""}${n})</option>`)}`));
+      }).catch(() => {});
+    } else renderDatasets(root, ctx);
+
+    const search = debounce((v) => setParams({ q: v, page: 0 }), 250);
+    root.addEventListener("input", (e) => { if (e.target.id === "rec-q") search(e.target.value.trim()); });
+    root.addEventListener("change", async (e) => {
+      if (e.target.id === "rec-type") setParams({ type: e.target.value, page: 0 });
+      if (e.target.id === "rec-entity") setParams({ entity: e.target.value, page: 0 });
+      if (e.target.id === "ds-upload" && e.target.files[0]) {
+        const file = e.target.files[0];
+        const ok = await confirmDialog({ title: `Load “${file.name}”?`, body: html`<p>The active dataset (<b>${ctx.payload.dataset_name}</b>) is replaced and all ${bytes(file.size)} are replayed. Reviewer decisions for the current dataset are cleared.</p>`, confirm: "Upload and replay" });
+        if (!ok) { e.target.value = ""; return; }
+        toast(`Uploading ${file.name}…`);
+        try { const r = await actions.upload(file, true); toast(`${r.message} ${int(r.records_loaded)} records.`, { tone: "success" }); await ctx.reload({ followHorizon: true }); }
+        catch (err) { toast(`Upload failed: ${err.message}`, { tone: "error", timeout: 8000 }); }
+      }
+    });
+    root.addEventListener("click", async (e) => {
+      if (e.target.closest("#rec-clear")) { const q = $("#rec-q", root); q.value = ""; $("#rec-type", root).value = ""; $("#rec-entity", root).value = ""; return setParams({ q: "", type: "", entity: "", page: 0 }); }
+      const pg = e.target.closest("[data-page]");
+      if (pg) return setParams({ page: Number(pg.dataset.page) });
+      const row = e.target.closest("tr[data-record]");
+      if (row) return openRecord(row.dataset.record, ctx);
+      const ld = e.target.closest("[data-load]");
+      if (ld) {
+        const runAll = ld.dataset.run === "true";
+        const ok = await confirmDialog({ title: `Load ${ld.dataset.load}?`, body: html`<p>This replaces <b>${ctx.payload.dataset_name || "the active dataset"}</b>. Records, graph, assessments and reviewer decisions are reset${runAll ? " and every day is replayed" : "; the replay clock starts at Day 0"}.</p>`, confirm: runAll ? "Load and replay" : "Load dataset" });
+        if (!ok) return;
+        root.querySelectorAll("[data-load]").forEach((b) => { b.disabled = true; });
+        ld.innerHTML = '<span class="spinner"></span>Loading…';
+        try {
+          const r = await actions.selectDataset(ld.dataset.load, runAll);
+          toast(`${r.message} ${int(r.records_loaded)} records · ${r.max_day} days.`, { tone: "success" });
+          await ctx.reload({ followHorizon: true });
+        } catch (err) {
+          const issues = err.detail?.issues ? ` ${err.detail.issues.join("; ")}` : "";
+          toast(`Could not load: ${err.message}${issues}`, { tone: "error", timeout: 8000 });
+          renderDatasets(root, ctx);
+        }
+      }
+    });
+    root.addEventListener("keydown", (e) => { const row = e.target.closest("tr[data-record]"); if (row && e.key === "Enter") openRecord(row.dataset.record, ctx); });
+    return null;
+  },
+};

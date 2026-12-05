@@ -1,0 +1,49 @@
+{
+  "version": "shifted",
+  "risk_present": true,
+  "intended_scenario": "Connection-pool & retry contention degrading card authorization reliability",
+  "business_objective": "OBJ-AUTH",
+  "risk_service": "SVC-PROC-ADP",
+  "coupled_service": "SVC-CARD-GW",
+  "risk_start_day": 49,
+  "reasonable_detection_window": {
+    "earliest_day": 53,
+    "latest_day": 77
+  },
+  "supporting_domains": [
+    "service_telemetry",
+    "authorization_aggregates",
+    "incidents",
+    "control_tests",
+    "issues",
+    "customer_impact",
+    "security_fraud_alerts"
+  ],
+  "expected_non_alert_decoys": [
+    {
+      "id": "DECOY-INC-ACH",
+      "day": 21,
+      "service": "SVC-ACH-CLR",
+      "reason": "Isolated resolved mount incident"
+    },
+    {
+      "id": "DECOY-BIZ-PROMO",
+      "days": [
+        41,
+        42,
+        43
+      ],
+      "services": [
+        "SVC-MOB-API",
+        "SVC-WEB-CHK"
+      ],
+      "reason": "Volume spike explained by promotional campaign"
+    },
+    {
+      "id": "DECOY-GAP-TREAS",
+      "day": 52,
+      "service": "SVC-TREAS-RPT",
+      "reason": "12-hour telemetry collection gap"
+    }
+  ]
+}

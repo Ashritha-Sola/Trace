@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" font-family="IBM Plex Sans, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#3d4658"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#0d6e69"/></marker>
+    <style>
+      .t{font-size:15px;font-weight:600;fill:#19202e}.s{font-size:12px;fill:#464e5e}.h{font-size:11px;font-weight:600;letter-spacing:.08em;fill:#636976}
+      .box{fill:#fff;stroke:#cdc6b8;stroke-width:1.2}.core{fill:#fff;stroke:#15203a;stroke-width:1.6}.ui{fill:#15203a}
+      .e{stroke:#3d4658;stroke-width:1.6;fill:none;marker-end:url(#a)}.g{stroke:#0d6e69;stroke-width:1.6;fill:none;marker-end:url(#b);stroke-dasharray:6 4}
+      .lane{fill:#eeebe4}
+    </style>
+  </defs>
+  <rect width="1280" height="760" fill="#f5f3ee"/>
+  <text x="40" y="44" font-size="22" font-weight="600" fill="#19202e">Risk Radar · UC04 Temporal Emergence — architecture &amp; data flow</text>
+  <text x="40" y="68" class="s">One container: FastAPI service (Python 3.12) serving the API and the static analyst UI. Everything runs offline; LLM narration is optional.</text>
+
+  <!-- lanes -->
+  <rect x="30" y="92" width="210" height="560" rx="10" class="lane"/><text x="46" y="116" class="h">SOURCES</text>
+  <rect x="260" y="92" width="660" height="560" rx="10" class="lane"/><text x="276" y="116" class="h">INTELLIGENCE ENGINE (backend/app)</text>
+  <rect x="940" y="92" width="310" height="560" rx="10" class="lane"/><text x="956" y="116" class="h">API &amp; ANALYST UI</text>
+
+  <!-- sources -->
+  <rect x="48" y="134" width="174" height="92" rx="8" class="box"/><text x="62" y="160" class="t">Challenge datasets</text><text x="62" y="180" class="s">CSV folders (incidents,</text><text x="62" y="196" class="s">KRIs, controls, changes…)</text><text x="62" y="212" class="s">discovered under data/</text>
+  <rect x="48" y="242" width="174" height="76" rx="8" class="box"/><text x="62" y="268" class="t">Uploads</text><text x="62" y="288" class="s">CSV · JSON · JSONL · ZIP</text><text x="62" y="304" class="s">POST /api/seed/upload</text>
+  <rect x="48" y="334" width="174" height="76" rx="8" class="box"/><text x="62" y="360" class="t">Entity catalogue</text><text x="62" y="380" class="s">apps, controls, processes,</text><text x="62" y="396" class="s">objectives (reference)</text>
+  <rect x="48" y="540" width="174" height="92" rx="8" class="box" stroke-dasharray="5 4"/><text x="62" y="566" class="t">Ground-truth labels</text><text x="62" y="586" class="s">evaluation only —</text><text x="62" y="602" class="s">never read by detection</text>
+
+  <!-- engine -->
+  <rect x="280" y="134" width="190" height="92" rx="8" class="core"/><text x="294" y="160" class="t">Ingestion &amp; adapter</text><text x="294" y="180" class="s">normalise → canonical</text><text x="294" y="196" class="s">Record, day index,</text><text x="294" y="212" class="s">dataset discovery</text>
+  <rect x="500" y="134" width="190" height="92" rx="8" class="core"/><text x="514" y="160" class="t">Replay engine</text><text x="514" y="180" class="s">simulated day clock;</text><text x="514" y="196" class="s">only data ≤ day d is</text><text x="514" y="212" class="s">visible (no leakage)</text>
+  <rect x="720" y="134" width="182" height="92" rx="8" class="core"/><text x="734" y="160" class="t">Knowledge graph</text><text x="734" y="180" class="s">NetworkX, typed nodes,</text><text x="734" y="196" class="s">edge provenance: ref ·</text><text x="734" y="212" class="s">observed · derived · inferred</text>
+  <rect x="720" y="252" width="182" height="76" rx="8" class="core"/><text x="734" y="278" class="t">Semantic linking</text><text x="734" y="298" class="s">n-gram / TF-IDF (MiniLM opt.)</text><text x="734" y="314" class="s">+ structural overlap gate</text>
+  <rect x="500" y="252" width="190" height="112" rx="8" class="core"/><text x="514" y="278" class="t">Temporal reasoning</text><text x="514" y="298" class="s">rolling window: volume,</text><text x="514" y="314" class="s">diversity, severity trend,</text><text x="514" y="330" class="s">persistence, acceleration −</text><text x="514" y="346" class="s">contradiction/delay penalties</text>
+  <rect x="280" y="252" width="190" height="112" rx="8" class="core"/><text x="294" y="278" class="t">Hypotheses</text><text x="294" y="298" class="s">emerging · ambiguous ·</text><text x="294" y="314" class="s">novel pattern · not raised;</text><text x="294" y="330" class="s">lineage ids across days,</text><text x="294" y="346" class="s">blast radius, objectives</text>
+  <rect x="280" y="390" width="300" height="76" rx="8" class="core"/><text x="294" y="416" class="t">Grounded narrator + Citation Guard</text><text x="294" y="436" class="s">every cited record id verified against the</text><text x="294" y="452" class="s">evidence store; optional LLM, offline fallback</text>
+  <rect x="600" y="390" width="302" height="76" rx="8" class="core"/><text x="614" y="416" class="t">Human review (two-clock)</text><text x="614" y="436" class="s">assessment day vs decision day; retrospective</text><text x="614" y="452" class="s">labelled; never changes scores</text>
+  <rect x="280" y="492" width="622" height="60" rx="8" class="core"/><text x="294" y="518" class="t">SHA-256 hash-chained audit log</text><text x="294" y="538" class="s">seeds, replay steps, graph updates, reasoning outputs and reviewer actions — verifiable end to end</text>
+  <rect x="280" y="572" width="622" height="60" rx="8" class="box" stroke-dasharray="5 4"/><text x="294" y="598" class="t">Evaluation harness (isolated)</text><text x="294" y="618" class="s">separate full replay scored against labelled detection windows; results only in the Evaluation Lab</text>
+
+  <!-- API/UI -->
+  <rect x="958" y="134" width="274" height="92" rx="8" class="core"/><text x="972" y="160" class="t">FastAPI service</text><text x="972" y="180" class="s">/api/state · day/{d} · insights ·</text><text x="972" y="196" class="s">hypotheses/{id}/history · records ·</text><text x="972" y="212" class="s">entities · reviews · audit · eval · qa</text>
+  <rect x="958" y="252" width="274" height="380" rx="8" class="ui"/>
+  <text x="974" y="280" font-size="15" font-weight="600" fill="#fff">Analyst UI (vanilla JS + Cytoscape)</text>
+  <g font-size="12.5" fill="#b9c3d6">
+    <text x="974" y="310">Overview — posture as of the viewed day</text>
+    <text x="974" y="336">Risk Inbox — prioritised triage queue</text>
+    <text x="974" y="362">Investigation — evidence, challenge,</text><text x="974" y="378">trajectory, Ask, review decision</text>
+    <text x="974" y="404">Knowledge Graph — semantic zoom:</text><text x="974" y="420">layers → entities → evidence</text>
+    <text x="974" y="446">Temporal — hypothesis lifespans</text>
+    <text x="974" y="472">Data Explorer — records &amp; datasets</text>
+    <text x="974" y="498">Decisions &amp; Audit — journal, chain verify</text>
+    <text x="974" y="524">Evaluation Lab — ground truth, isolated</text>
+  </g>
+  <text x="974" y="560" font-size="11.5" fill="#48c1b5">Global context: dataset · processed horizon ·</text>
+  <text x="974" y="576" font-size="11.5" fill="#48c1b5">viewed day (read-only history, no re-run)</text>
+
+  <!-- flows -->
+  <path class="e" d="M222 180H280"/><path class="e" d="M222 280H250V200H280"/><path class="e" d="M222 372H250V206"/>
+  <path class="e" d="M470 180H500"/><path class="e" d="M690 180H720"/><path class="e" d="M811 252V226"/>
+  <path class="e" d="M720 290H690"/><path class="e" d="M600 226V252"/><path class="e" d="M500 308H470"/>
+  <path class="e" d="M375 364V390"/><path class="e" d="M580 428H600"/>
+  <path class="e" d="M902 180H958"/>
+  <path class="e" d="M1095 226V252"/>
+  <path class="g" d="M958 200H930V428H902"/>
+  <path class="e" d="M751 466V492"/>
+  <path class="e" d="M222 586H280" stroke-dasharray="5 4"/>
+  <text x="40" y="690" class="s">Solid arrows: data flow. Dashed teal: reviewer decisions from the UI back to the engine (recorded and audited, never altering scores or thresholds).</text>
+  <text x="40" y="710" class="s">Dashed boxes: ground-truth labels and the evaluation harness are isolated from the detection path; the analyst workspaces never see labels.</text>
+</svg>
