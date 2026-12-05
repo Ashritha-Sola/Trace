@@ -1,0 +1,9 @@
+[project]
+name = "risk-radar-uc04"
+version = "1.0.0"
+description = "UC04 Temporal Emergence: AI- and Knowledge Graph-based emerging risk detection system."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

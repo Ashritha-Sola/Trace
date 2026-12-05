@@ -8,3 +8,13 @@ dist/
 build/
 target/
 .DS_Store
+
+# Risk Radar additions
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.state/
+# Generated datasets (reproducible via: python generate_datasets.py)
+data/datasets/
+.~lock.*
+.idea/
