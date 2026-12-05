@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import os
 import re
 from typing import Sequence
 
@@ -10,34 +11,14 @@ import numpy as np
 from sklearn.feature_extraction.text import HashingVectorizer, TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
+from .config import load_failure_modes, load_yaml, CONFIG_DIR
 from .schemas import Record
 
 
 logger = logging.getLogger(__name__)
 
-DEFAULT_FAILURE_MODES: dict[str, str] = {
-    "Card Authorization & Gateway Degradation": (
-        "card gateway authorization issuer decline timeout iso8583 processor adapter 3ds pan tokenize acquirer"
-    ),
-    "Payment Settlement & Reconciliation Failure": (
-        "payment settlement reconciliation mismatch failed transaction clearing ledger break ach wire batch"
-    ),
-    "Processor Adapter & Routing Resilience Risk": (
-        "processor adapter routing failover external gateway sla breach partner webhook circuit breaker"
-    ),
-    "Access & Identity Control Breakdown": (
-        "unauthorized access privilege escalation authentication login token bypass permission failure"
-    ),
-    "Data Integrity & Pipeline Drift": (
-        "data corruption schema drift missing batch feed pipeline delay stale record checksum"
-    ),
-    "Availability & Latency Degradation": (
-        "timeout latency outage thread pool exhaustion memory leak queue backlog service unavailable"
-    ),
-    "Change & Release Governance Gap": (
-        "deployment rollback config change unapproved release patch regression build defect"
-    ),
-}
+# Taxonomy comes from config/failure_modes.yaml (plus dataset risk themes, see set_taxonomy).
+DEFAULT_FAILURE_MODES: dict[str, str] = load_failure_modes()
 
 
 class SemanticEngine:
@@ -49,6 +30,10 @@ class SemanticEngine:
         self._backend = "hashing-ngram"
         self._text_vec_cache: dict[str, np.ndarray] = {}
         self._failure_mode_vecs: np.ndarray | None = None
+        self.taxonomy: dict[str, str] = dict(DEFAULT_FAILURE_MODES)
+        self.min_label_similarity = float(
+            load_yaml(CONFIG_DIR / "failure_modes.yaml").get("min_label_similarity", 0.12)
+        )
         self._word_hv = HashingVectorizer(
             n_features=1024,
             lowercase=True,
@@ -76,6 +61,11 @@ class SemanticEngine:
             try:
                 self._st_model = SentenceTransformer(self.model_name, local_files_only=True)
             except Exception:
+                # Offline by default (ISS-26): download only when explicitly allowed, never stall startup.
+                if (
+                    os.getenv("TRACE_ALLOW_MODEL_DOWNLOAD", "") or os.getenv("RISK_RADAR_ALLOW_MODEL_DOWNLOAD", "")
+                ).lower() not in {"1", "true", "yes"}:
+                    raise
                 self._st_model = SentenceTransformer(self.model_name)
             self._backend = f"sentence-transformers:{self.model_name}"
             logger.info("Loaded SentenceTransformer model: %s", self.model_name)
@@ -86,6 +76,14 @@ class SemanticEngine:
     @property
     def backend_name(self) -> str:
         return self._backend
+
+    def set_taxonomy(self, extra: dict[str, str] | None = None) -> None:
+        """Configured failure modes plus dataset-specific risk themes {label: description}."""
+        self.taxonomy = dict(DEFAULT_FAILURE_MODES)
+        for label, desc in (extra or {}).items():
+            if label and label not in self.taxonomy:
+                self.taxonomy[label] = f"{label} {desc}".strip()
+        self._failure_mode_vecs = None
 
     def clear_cache(self) -> None:
         self._text_vec_cache.clear()
@@ -220,16 +218,18 @@ class SemanticEngine:
 
         sample = sorted(records[:500], key=lambda r: (-r.severity, r.day))[:25]
         combined_text = " ".join(dict.fromkeys(self._record_semantic_text(r) for r in sample))
-        labels = list(DEFAULT_FAILURE_MODES.keys())
+        labels = list(self.taxonomy.keys())
+        if not labels:
+            return "Emerging Risk", 0.0
 
         if self._failure_mode_vecs is None:
-            self._failure_mode_vecs = self.embed_texts([DEFAULT_FAILURE_MODES[lbl] for lbl in labels])
+            self._failure_mode_vecs = self.embed_texts([self.taxonomy[lbl] for lbl in labels])
         query_vec = self.embed_texts([combined_text])
         sims = cosine_similarity(query_vec, self._failure_mode_vecs)[0]
 
         best_idx = int(np.argmax(sims))
         best_score = float(sims[best_idx])
-        if best_score >= 0.12:
+        if best_score >= self.min_label_similarity:
             return labels[best_idx], round(best_score, 3)
 
         apps = sorted({r.app for r in sample if r.app})

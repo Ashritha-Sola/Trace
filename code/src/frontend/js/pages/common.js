@@ -21,7 +21,8 @@ export function notStarted(ctx) {
   return html`<div class="page"><div class="state state--hero">
     ${raw(icon("play"))}
     <div class="state__title">No days processed yet</div>
-    <div class="state__body">${ctx.maxDay ? html`The active dataset spans ${ctx.maxDay} days. Use <b>Step</b> or <b>Run to Day ${ctx.maxDay}</b> in the bar above to start the replay — every view reflects only what was known on the day you are viewing.` : html`No dataset is loaded. Load one from the <a href="${ctx.href("data", null, { tab: "datasets" })}">Data Explorer</a>.`}</div>
+    <div class="state__body">${ctx.maxDay ? html`The active dataset spans ${ctx.maxDay} days. Use <b>Step</b> or <b>Run to Day ${ctx.maxDay}</b> in the bar above to start the replay — every view reflects only what was known on the day you are viewing.` : html`No dataset is loaded yet. Upload a CSV / ZIP dataset or pick a built-in dataset in <a href="${ctx.href("data", null, { tab: "datasets" })}">Data Explorer → Datasets</a>.`}</div>
+    ${!ctx.maxDay ? html`<div class="mt-4"><a class="btn btn--primary" href="${ctx.href("data", null, { tab: "datasets" })}">${raw(icon("dataset"))}Upload CSV / Select Dataset</a></div>` : ""}
   </div></div>`;
 }
 
@@ -50,6 +51,16 @@ export function exposure(insights) {
     m.get(o).push(i);
   }));
   return m;
+}
+
+/**
+ * Assessment to open in the Investigation workspace. A path id may be an assessment id (INS-…) or a
+ * hypothesis lineage id (HYP-…, as shown on the page and shared between analysts); ?hyp= is also accepted.
+ * Returns null when a requested id is not assessed on the viewed day.
+ */
+export function resolveInsight(insights, id, hyp) {
+  if (id) return insights.find((i) => i.id === id) || insights.find((i) => i.hypothesis_id === id) || null;
+  return (hyp && insights.find((i) => i.hypothesis_id === hyp)) || insights.find((i) => i.status !== "none") || insights[0] || null;
 }
 
 export function pluralize(n, one, many = `${one}s`) {

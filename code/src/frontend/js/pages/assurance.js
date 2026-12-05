@@ -78,7 +78,7 @@ export default {
         const res = await endpoints.audit(aud.limit, aud.type || undefined);
         if (!types) {
           types = [...new Set(res.entries.map((e) => e.event_type))].sort();
-          $("#aud-type", root).insertAdjacentHTML("beforeend", types.map((t) => `<option value="${t}">${t.replace(/_/g, " ").toLowerCase()}</option>`).join(""));
+          $("#aud-type", root).insertAdjacentHTML("beforeend", String(html`${types.map((t) => html`<option value="${t}">${t.replace(/_/g, " ").toLowerCase()}</option>`)}`));
           $("#aud-type", root).value = aud.type;
         }
         mount($("#aud-verify", root), verification(res.verification));

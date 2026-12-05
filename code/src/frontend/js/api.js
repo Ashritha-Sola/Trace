@@ -9,6 +9,10 @@ export class ApiError extends Error {
   }
 }
 
+// Called whenever the server answers 401 (session missing/expired) so the shell can show the sign-in screen.
+let onUnauthorized = null;
+export function setUnauthorizedHandler(fn) { onUnauthorized = fn; }
+
 export async function api(path, { method = "GET", body, timeoutMs = 60000, params } = {}) {
   const url = new URL(path, window.location.origin);
   Object.entries(params || {}).forEach(([k, v]) => v !== undefined && v !== null && url.searchParams.set(k, v));
@@ -20,14 +24,16 @@ export async function api(path, { method = "GET", body, timeoutMs = 60000, param
       headers: body ? { "Content-Type": "application/json" } : undefined,
       body: body ? JSON.stringify(body) : undefined,
       signal: ctrl.signal,
+      credentials: "same-origin",
     });
     const data = await res.json().catch(() => null);
+    if (res.status === 401 && !path.startsWith("/api/auth/")) onUnauthorized?.();
     if (!res.ok) throw new ApiError(res.status, data?.detail ?? res.statusText, path);
     return data;
   } catch (err) {
     if (err.name === "AbortError") throw new ApiError(0, "The server took too long to respond.", path);
     if (err instanceof ApiError) throw err;
-    throw new ApiError(0, "Cannot reach the Risk Radar service.", path);
+    throw new ApiError(0, "Cannot reach the Trace service.", path);
   } finally {
     clearTimeout(timer);
   }
@@ -48,6 +54,8 @@ export const endpoints = {
   audit: (limit, eventType) => api("/api/audit", { params: { limit, event_type: eventType } }),
   verifyAudit: () => api("/api/audit/verify"),
   evaluation: () => api("/api/eval", { timeoutMs: 300000 }),
+  authStatus: () => api("/api/auth/status"),
+  assistantConfig: () => api("/api/assistant/config"),
 };
 
 /** State-changing actions. Each one is explicit, user-initiated and confirmed in the UI where destructive. */
@@ -60,16 +68,28 @@ export const actions = {
   reset: () => api("/api/replay/reset", { method: "POST" }),
   selectDataset: (datasetId, runAll) => api("/api/datasets/select", { method: "POST", body: { dataset_id: datasetId, run_all: runAll }, timeoutMs: 300000 }),
   injectNoise: (day) => api("/api/noise/inject", { method: "POST", params: { day } }),
-  async upload(file, runAll = true) {
+  /** Upload one or more files (all CSVs of a challenge folder, a zip, or a single records file). */
+  async upload(files, runAll = true) {
+    const list = files instanceof File ? [files] : Array.from(files);
     const url = new URL("/api/seed/upload", window.location.origin);
     url.searchParams.set("clear_existing", "true");
     url.searchParams.set("run_all", String(runAll));
     const fd = new FormData();
-    fd.append("file", file);
+    list.forEach((f) => fd.append("files", f, f.name));
     let res;
-    try { res = await fetch(url, { method: "POST", body: fd }); } catch { throw new ApiError(0, "Cannot reach the Risk Radar service.", url.pathname); }
+    try { res = await fetch(url, { method: "POST", body: fd, credentials: "same-origin" }); } catch { throw new ApiError(0, "Cannot reach the Trace service.", url.pathname); }
     const data = await res.json().catch(() => null);
+    if (res.status === 401) onUnauthorized?.();
     if (!res.ok) throw new ApiError(res.status, data?.detail ?? res.statusText, url.pathname);
     return data;
   },
+  deleteDataset: (id) => api(`/api/datasets/${id.split("/").map(encodeURIComponent).join("/")}`, { method: "DELETE" }),
+  login: (username, password) => api("/api/auth/login", { method: "POST", body: { username, password } }),
+  register: (username, password) => api("/api/auth/register", { method: "POST", body: { username, password } }),
+  logout: () => api("/api/auth/logout", { method: "POST" }),
+  changePassword: (current_password, new_password) => api("/api/auth/password", { method: "POST", body: { current_password, new_password } }),
+  updateAssistant: (patch) => api("/api/assistant/config", { method: "PUT", body: patch }),
+  resetAssistant: () => api("/api/assistant/config", { method: "DELETE" }),
+  testAssistant: () => api("/api/assistant/test", { method: "POST", timeoutMs: 130000 }),
+  chat: (body) => api("/api/assistant/chat", { method: "POST", body, timeoutMs: 130000 }),
 };

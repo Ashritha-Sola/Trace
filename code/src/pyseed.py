@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""pyseed — High-throughput data seeder CLI for Risk Radar (UC04 Temporal Emergence).
+"""pyseed — High-throughput data seeder CLI for Trace (UC04 Temporal Emergence).
 
 Seeds CSV, JSON, JSONL, ZIP, directory, or challenges.txt files (up to 90K+ records)
-into Risk Radar, runs the Knowledge Graph + Temporal Emergence pipeline, and optionally
+into Trace, runs the Knowledge Graph + Temporal Emergence pipeline, and optionally
 pushes to a running FastAPI server.
 """
 
@@ -97,7 +97,7 @@ def seed_data(
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="pyseed",
-        description="Seed real or synthetic risk artifact datasets (up to 90K+ records) into Risk Radar.",
+        description="Seed real or synthetic risk artifact datasets (up to 90K+ records) into Trace.",
     )
     parser.add_argument(
         "source",
@@ -106,7 +106,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--ground-truth", type=Path, default=None, help="Optional separate ground-truth CSV/JSON file.")
     parser.add_argument("--name", type=str, default=None, help="Optional dataset display name (e.g. 'Card Payments').")
-    parser.add_argument("--server", type=str, default=None, help="Optional running Risk Radar API URL.")
+    parser.add_argument("--server", type=str, default=None, help="Optional running Trace API URL.")
     parser.add_argument("--append", action="store_true", help="Append to existing seeded records instead of clearing first.")
     parser.add_argument("--no-run", action="store_true", help="Seed records at Day 0 without advancing the replay clock.")
     parser.add_argument("--json", action="store_true", help="Print full JSON summary output.")

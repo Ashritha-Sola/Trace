@@ -1,4 +1,4 @@
-"""High-throughput data ingestion, schema normalization, and persistence for Risk Radar (90K+ records)."""
+"""High-throughput data ingestion, schema normalization, and persistence for Trace (90K+ records)."""
 
 from __future__ import annotations
 
@@ -178,7 +178,6 @@ def normalize_raw_rows(
         objective = get_f(row, "objective")
         failure_mode = get_f(row, "failure_mode")
         risk_theme = get_f(row, "risk_theme")
-        scenario_id = get_f(row, "scenario_id")
         status = get_f(row, "status")
         contradicts = get_f(row, "contradicts")
 
@@ -222,7 +221,6 @@ def normalize_raw_rows(
                 "objective": obj_s,
                 "failure_mode": fm_s,
                 "risk_theme": str(risk_theme).strip() if risk_theme is not None else None,
-                "scenario_id": str(scenario_id).strip() if scenario_id is not None else None,
                 "status": str(status).strip() if status is not None else None,
                 "contradicts": str(contradicts).strip() if contradicts is not None else None,
                 "completeness": completeness,
@@ -257,7 +255,6 @@ def normalize_raw_rows(
                 objective=item["objective"],
                 failure_mode=item["failure_mode"],
                 risk_theme=item["risk_theme"],
-                scenario_id=item["scenario_id"],
                 status=item["status"],
                 contradicts=item["contradicts"],
                 completeness=item["completeness"],

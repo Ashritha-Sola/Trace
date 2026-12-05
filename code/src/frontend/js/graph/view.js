@@ -274,7 +274,7 @@ export function createGraphView(container, { map, insights = [], viewed = 0, onS
     const tk = readTokens();
     cy.style([...buildStylesheet(tk), ...extraStyles(tk)]);
   };
-  window.addEventListener("rr:theme", onTheme);
+  window.addEventListener("trace:theme", onTheme);
 
   return {
     cy,
@@ -340,7 +340,7 @@ export function createGraphView(container, { map, insights = [], viewed = 0, onS
     },
     png() { return cy.png({ full: true, scale: 2, bg: readTokens()("--graph-canvas") }); },
     destroy() {
-      window.removeEventListener("rr:theme", onTheme);
+      window.removeEventListener("trace:theme", onTheme);
       cancelAnimationFrame(raf);
       hideTip();
       cy.destroy();

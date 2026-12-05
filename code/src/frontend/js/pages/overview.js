@@ -61,7 +61,7 @@ export default {
         overline: `Risk posture · ${asOf(ctx)}`,
         title: "Overview",
         subtitle: summary,
-        actions: html`<a class="btn btn--primary" href="${ctx.href("inbox")}">${raw(icon("inbox"))}Open Risk Inbox</a>`,
+        actions: html`<a class="btn btn--secondary" href="${ctx.href("data", null, { tab: "datasets" })}">${raw(icon("dataset"))}Upload CSV / Datasets</a><a class="btn btn--primary" href="${ctx.href("inbox")}">${raw(icon("inbox"))}Open Risk Inbox</a>`,
       })}
       <section class="panel kpi-row kpi-row--6" aria-label="Key indicators">
         ${kpi({ label: "Emerging", value: count("emerging"), tone: count("emerging") ? "emerging" : "", note: deltaNote("emerging_count") || "Above emerging threshold" })}

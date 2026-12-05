@@ -174,7 +174,7 @@ export default {
       if (t.closest("[data-export]")) {
         const a = document.createElement("a");
         a.href = st.view.png();
-        a.download = `risk-radar-graph-day-${st.day}.png`;
+        a.download = `trace-graph-day-${st.day}.png`;
         a.click();
         return;
       }

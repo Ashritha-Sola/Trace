@@ -4,8 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-import httpx
-
+from .assistant import AssistantService
 from .audit import AuditLogger
 from .config import AppSettings
 from .graph import KnowledgeGraph
@@ -16,9 +15,12 @@ from .schemas import Insight
 class ErrorGuidanceBot:
     """Grounded AI assistant that reads entity errors/insights and provides actionable investigation guidance."""
 
-    def __init__(self, settings: AppSettings, audit: AuditLogger | None = None) -> None:
+    def __init__(
+        self, settings: AppSettings, audit: AuditLogger | None = None, assistant: AssistantService | None = None
+    ) -> None:
         self.settings = settings
         self.audit = audit
+        self.assistant = assistant or AssistantService(settings)
 
     def explain(
         self,
@@ -66,7 +68,7 @@ class ErrorGuidanceBot:
                 allowed_ids.update(ins.entities)
 
             guidance = self._build_entity_guidance(entity_detail, related_ins, question)
-            if self.settings.llm_api_key:
+            if self.assistant.llm_available():
                 llm_summary = self._optional_llm_guidance(guidance["summary"], entity_detail, related_ins, question, allowed_ids)
                 if llm_summary:
                     checked = GroundedNarrator.verify_citations(llm_summary, allowed_ids, fallback=guidance["summary"])
@@ -77,7 +79,7 @@ class ErrorGuidanceBot:
         assert target_insight is not None
         allowed_ids = set(target_insight.evidence) | set(target_insight.entities) | set(target_insight.blast_radius)
         guidance = self._build_insight_guidance(target_insight, question)
-        if self.settings.llm_api_key:
+        if self.assistant.llm_available():
             llm_summary = self._optional_llm_guidance(guidance["summary"], None, [target_insight], question, allowed_ids)
             if llm_summary:
                 checked = GroundedNarrator.verify_citations(llm_summary, allowed_ids, fallback=guidance["summary"])
@@ -229,31 +231,93 @@ class ErrorGuidanceBot:
         question: str | None,
         allowed_ids: set[str],
     ) -> str | None:
-        prompt = (
-            "You are Risk Radar's Payment & Operational Risk Error Guidance Bot. "
-            "Explain the observed errors and guide the human analyst in 2-3 concise sentences. "
-            "CRITICAL: Cite only IDs from Allowed IDs in every sentence.\n"
+        cfg = self.assistant.effective()
+        context = (
             f"Question: {question or 'Explain the errors and recommended investigation steps.'}\n"
             f"Allowed IDs: {sorted(allowed_ids)}\n"
             f"Context Summary: {fallback_summary}\n"
             f"Entity Detail: {entity_detail['errors_by_type'] if entity_detail else 'N/A'}\n"
             f"Insights: {[{'id': i.id, 'status': i.status, 'risk': i.risk, 'open_questions': i.open_questions} for i in insights[:3]]}\n"
+            "Answer in 2-3 concise sentences and cite only IDs from Allowed IDs in every sentence."
         )
-        try:
-            url = self.settings.llm_base_url.rstrip("/") + "/chat/completions"
-            headers = {
-                "Authorization": f"Bearer {self.settings.llm_api_key}",
-                "Content-Type": "application/json",
-            }
-            payload = {
-                "model": self.settings.llm_model,
-                "messages": [{"role": "user", "content": prompt}],
-                "temperature": 0.1,
-                "max_tokens": 240,
-            }
-            with httpx.Client(timeout=12.0) as client:
-                resp = client.post(url, headers=headers, json=payload)
-                resp.raise_for_status()
-                return str(resp.json()["choices"][0]["message"]["content"]).strip()
-        except Exception:
-            return None
+        return self.assistant.complete(
+            [{"role": "user", "content": context}], system=str(cfg.get("system_prompt") or ""), cfg=cfg
+        )
+
+    # ---- multi-turn chat ----------------------------------------------------------------------
+    def chat(
+        self,
+        kg: KnowledgeGraph,
+        insights: list[Insight],
+        day: int,
+        messages: list[dict[str, str]],
+        insight_id: str | None = None,
+        entity_id: str | None = None,
+    ) -> dict[str, Any]:
+        """Grounded multi-turn chat. The deterministic guidance is always computed first: it is the
+        answer when no model is configured and the fallback whenever the Citation Guard rejects a reply."""
+        question = next((m["content"] for m in reversed(messages) if m.get("role") == "user"), "").strip()
+        base = self.explain(kg, insights, day, entity_id=entity_id, insight_id=insight_id, question=question or None)
+        result = {
+            "answer": base["summary"],
+            "guidance_steps": base.get("guidance_steps", []),
+            "citations": base.get("citations", []),
+            "mode": "deterministic",
+            "citation_verified": base.get("citation_verified", True),
+            "rejected_ids": [],
+        }
+        cfg = self.assistant.effective()
+        if not question or not self.assistant.llm_available(cfg) or not kg.records_by_id:
+            return result
+
+        focus = [i for i in insights if i.id == insight_id] if insight_id else []
+        ranked = focus or [i for i in insights if i.status != "none"][:5]
+        allowed: set[str] = set(base.get("citations", []))
+        lines: list[str] = []
+        for ins in ranked:
+            allowed.add(ins.id)
+            allowed.update(ins.evidence[:40])
+            allowed.update(ins.entities)
+            allowed.update(ins.blast_radius[:10])
+            lines.append(
+                f"- {ins.id} [{ins.status}, confidence {ins.confidence:.2f}] {ins.risk}; entities {ins.entities[:6]}; "
+                f"evidence {ins.evidence[:12]}; counter-evidence {ins.counter_evidence[:3]}; open questions {ins.open_questions[:3]}"
+            )
+            for t in ins.timeline[:8]:
+                lines.append(f"    Day {t.day} {t.record_id} ({t.type}, sev {t.severity:.1f}): {t.summary[:140]}")
+        if entity_id:
+            allowed.add(entity_id)
+        context = (
+            f"Evidence context as known on Day {day} (no later information exists):\n"
+            + ("\n".join(lines) if lines else "- No hypotheses above investigation thresholds.")
+            + f"\nDeterministic analysis: {base['summary']}\nAllowed IDs: {sorted(allowed)}"
+        )
+        turns = max(0, int(cfg.get("history_turns", 6)))
+        history = [
+            {"role": m["role"], "content": str(m["content"])[:4000]}
+            for m in messages[:-1][-turns * 2 :] if m.get("role") in {"user", "assistant"}
+        ] if turns else []
+        llm_msgs = [{"role": "user", "content": context}, {"role": "assistant", "content": "Understood. I will cite only Allowed IDs."}]
+        llm_msgs += history + [{"role": "user", "content": question[:4000]}]
+        reply = self.assistant.complete(llm_msgs, system=str(cfg.get("system_prompt") or ""), cfg=cfg)
+        if not reply:
+            result["llm_error"] = self.assistant.last_error
+            return result
+
+        checked = GroundedNarrator.verify_citations(
+            reply, allowed, fallback=base["summary"], mode=str(cfg.get("citation_mode", "lenient"))
+        )
+        if self.audit:
+            self.audit.log(
+                event_type="CITATION_GUARD",
+                day=day,
+                payload={"context": "chat", "mode": checked.mode, "verified": checked.verified, "rejected_ids": checked.rejected_ids},
+            )
+        result.update(
+            answer=checked.narrative,
+            mode="llm" if checked.mode.startswith("verified") else "deterministic_fallback",
+            citation_verified=checked.verified,
+            rejected_ids=checked.rejected_ids,
+            model=cfg.get("model"),
+        )
+        return result

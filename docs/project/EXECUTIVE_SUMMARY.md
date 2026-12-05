@@ -1,9 +1,9 @@
-# Risk Radar (UC04) — Executive Summary
+# Trace (UC04) — Executive Summary
 
 ## Business Value
 Enterprise operational and technology risks rarely announce themselves as a single catastrophic event. Instead, weak signals—minor defects, isolated control failures, localized incidents, and creeping Key Risk Indicators (KRIs)—accumulate across disconnected systems over days. Traditional point-in-time thresholds and siloed reporting miss these cross-source trajectories until customer or regulatory impact has already occurred.
 
-**Risk Radar** unifies fragmented risk artifacts into an evolving, typed **Knowledge Graph** and scores temporal accumulation day by day. By requiring **both** structural entity linkage and semantic alignment before grouping signals, Risk Radar detects genuine emerging risks early within the target detection window while suppressing coincidental noise with explicit `"Why NOT"` justifications.
+**Trace** unifies fragmented risk artifacts into an evolving, typed **Knowledge Graph** and scores temporal accumulation day by day. By requiring **both** structural entity linkage and semantic alignment before grouping signals, Trace detects genuine emerging risks early within the target detection window while suppressing coincidental noise with explicit `"Why NOT"` justifications.
 
 ## Key Capabilities Delivered
 - **Schema-Adaptive Multi-Source Ingestion (`pyseed`)**: Normalizes CSV, JSON, JSONL, ZIP, and `challenges.txt` packs into a unified schema without code changes.
@@ -20,4 +20,4 @@ Enterprise operational and technology risks rarely announce themselves as a sing
 ## Next Steps
 1. Seed official hackathon scenario packs via `python pyseed.py <dataset>` and validate detection windows with `python evaluate.py`.
 2. Tune `config/thresholds.yaml` if needed using `python evaluate.py --tune`.
-3. Connect enterprise ticketing/GRC streams (Jira, ServiceNow, Archer/MetricStream) to `POST /api/seed` for continuous daily risk radar monitoring.
+3. Connect enterprise ticketing/GRC streams (Jira, ServiceNow, Archer/MetricStream) to `POST /api/seed` for continuous daily risk monitoring.

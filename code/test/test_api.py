@@ -20,7 +20,7 @@ def test_api_full_lifecycle(tmp_path) -> None:
     # 1. Dashboard serves cleanly
     home = client.get("/")
     assert home.status_code == 200
-    assert "Risk Radar" in home.text
+    assert "Trace" in home.text
 
     # 2. Seed via JSON API
     seed_resp = client.post(

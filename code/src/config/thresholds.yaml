@@ -1,4 +1,4 @@
-# Risk Radar — Temporal Emergence Thresholds & Scoring Weights
+# Trace — Temporal Emergence Thresholds & Scoring Weights
 # All detection logic is deterministic and tunable via this file or the evaluation harness.
 
 rolling_window_days: 7
@@ -37,3 +37,40 @@ novelty:
   # Minimum cluster size for Louvain / modularity novel pattern discovery
   min_community_size: 3
   min_confidence: 0.25
+
+# Score-shaping constants of the temporal engine. Each signal is normalised to 0..1 by a saturation point.
+scoring:
+  volume_saturation: 5              # linked records at which the volume signal saturates
+  diversity_saturation: 4           # distinct artifact types at which source diversity saturates
+  persistence_saturation: 4         # active days at which persistence saturates (capped by window length)
+  severity_scale: 5                 # severity scale maximum (records are normalised to 1..5)
+  severity_slope_weight: 0.55       # severity_trend = w * slope_norm + (1 - w) * mean_severity_norm
+  severity_slope_offset: 0.5        # slope_norm = clip((slope + offset) / range, 0, 1)
+  severity_slope_range: 1.5
+  acceleration_ratio_saturation: 2  # second-half / first-half ratio at which acceleration saturates
+  acceleration_new_burst: 0.7       # acceleration when all records are in the second half (>= 2 records)
+  acceleration_new_single: 0.4      # ...and when only one such record exists
+  emerging_min_avg_severity: 2.6    # EMERGING also needs mean severity at least this high
+  incomplete_ratio_gate: 0.25       # missing-data gate: incompleteness above this blocks EMERGING
+  delayed_ratio_gate: 0.33          # ...or more than this share of delayed signals
+  incomplete_record_cutoff: 0.8     # records below this completeness are listed in open questions
+  unknown_min_avg_severity: 3.2     # unmatched-but-severe clusters route to UNKNOWN PATTERN
+  unknown_max_fm_similarity: 0.12   # ...or clusters that match no known failure mode this weakly
+  contradiction_high_severity: 3.0  # a pass/mitigation contradicts only when a linked signal is this severe
+  contradiction_ratio_divisor: 0.5  # contradiction ratio = contradicting / (records * divisor)
+  noise_confidence_cap: 0.25        # suppressed noise groups never show confidence above this
+  noise_similarity_scale: 0.3
+  projection_min_daily_rate: 0.05   # trajectory projection shown only when confidence grows faster than this/day
+
+# Graph construction and community detection.
+graph:
+  max_candidates_per_record: 8      # nearest structural candidates considered per new record
+  strong_link_min_shared: 2         # shared strong anchors that link records even without text similarity
+  connectedness_density_weight: 0.5 # connectedness = w * density + (1 - w) * entity_ratio
+  louvain_resolution: 0.8
+  louvain_seed: 42
+  novel_default_connectedness: 0.5
+  max_links_per_record: 4           # hybrid links created per new record
+  candidate_lookback: 16            # most recent records per anchor entity scanned for candidates
+  novelty_sample_size: 600          # highest-severity/most-recent window records fed to Louvain
+  novelty_max_bucket: 80            # entities linked to more records than this are too generic to project

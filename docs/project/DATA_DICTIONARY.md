@@ -52,8 +52,8 @@
 
 | Version | Risk Present | Acceptable Window | Detected Day | Timing Error | False Emerging Alerts | Result |
 |---|---|---|---|---|---|---|
-| `main` (A) | Yes (`SVC-CARD-GW`) | `[39, 63]` | Day 47 | `0d` | `0` | **PASS** |
-| `reseed` (B) | Yes (`SVC-CARD-GW`) | `[39, 63]` | Day 47 | `0d` | `0` | **PASS** |
+| `main` (A) | Yes (`SVC-CARD-GW`) | `[39, 63]` | Day 41 | `0d` | `0` | **PASS** |
+| `reseed` (B) | Yes (`SVC-CARD-GW`) | `[39, 63]` | Day 41 | `0d` | `0` | **PASS** |
 | `shifted` (C) | Yes (`SVC-PROC-ADP`) | `[53, 77]` | Day 55 | `0d` | `0` | **PASS** |
 | `null` (D) | No (decoys/noise only) | — | None | `0d` | `0` | **PASS** |
-| `hard` (E) | Yes (dropped alerts, 0.68x) | `[39, 63]` | Day 47 | `0d` | `0` | **PASS** |
+| `hard` (E) | Yes (dropped alerts, 0.68x) | `[39, 63]` | Day 41 | `0d` | `0` | **PASS** |

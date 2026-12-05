@@ -35,6 +35,12 @@ export const WORKSPACES = [
     endpoints: ["GET /api/state → timeline", "GET /api/hypotheses/{id}/history"],
   },
   {
+    id: "assistant", label: "Assistant", icon: "chat", group: "Analyse", route: "#/assistant",
+    stages: ["Investigate", "Challenge"],
+    purpose: "Ask questions about the viewed day in plain language; every answer cites evidence and passes the Citation Guard.",
+    endpoints: ["POST /api/assistant/chat"],
+  },
+  {
     id: "data", label: "Data Explorer", icon: "data", group: "Evidence", route: "#/data",
     stages: ["Investigate"],
     purpose: "Records available up to the viewed day, and the datasets that can be loaded.",
@@ -51,6 +57,12 @@ export const WORKSPACES = [
     stages: [],
     purpose: "Ground-truth scoring of the detector. Kept apart from runtime analysis; labels never feed the analyst views.",
     endpoints: ["GET /api/eval"],
+  },
+  {
+    id: "settings", label: "Settings", icon: "settings", group: "Admin", route: "#/settings",
+    stages: [],
+    purpose: "Your account, user management and the AI assistant configuration (model, endpoint, prompts, guard mode).",
+    endpoints: ["GET /api/auth/status", "POST /api/auth/password", "POST /api/auth/register", "GET|PUT|DELETE /api/assistant/config", "POST /api/assistant/test"],
   },
 ];
 

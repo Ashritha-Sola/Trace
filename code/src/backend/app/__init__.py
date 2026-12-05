@@ -1,1 +1,1 @@
-"""Risk Radar application package."""
+"""Trace application package."""

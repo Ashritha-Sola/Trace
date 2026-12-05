@@ -1,0 +1,35 @@
+# Trace — AI assistant (chat + narration) defaults.
+#
+# Precedence: this file  <  environment (LLM_BASE_URL, LLM_MODEL)  <  admin overrides saved from
+# Settings → Assistant (stored in the database). The API key is NEVER stored here or in the
+# database: it is read from LLM_API_KEY (or OPENAI_API_KEY) only, and the API only reports
+# whether one is configured.
+#
+# Any OpenAI-compatible /chat/completions endpoint works: Gemini (generativelanguage.googleapis.com/v1beta/openai),
+# OpenAI, vLLM, LM Studio, or a fully local Ollama (base_url http://localhost:11434/v1, api_key_required false).
+# With no model reachable, Trace answers deterministically from the evidence store.
+
+enabled: true
+base_url: "https://generativelanguage.googleapis.com/v1beta/openai"
+model: "gemini-3.5-flash-lite"
+api_key_required: true
+temperature: 0.1
+max_tokens: 400
+timeout_s: 20
+history_turns: 6          # previous chat turns sent with each question
+
+# Citation Guard for chat: "strict" drops any sentence that cites no evidence id;
+# "lenient" keeps connective sentences but still drops any sentence citing an unknown id.
+citation_mode: lenient
+
+system_prompt: |
+  You are Trace's risk investigation assistant. You support human risk analysts; you never make
+  risk decisions, approve, dismiss or escalate on their behalf.
+  Answer ONLY from the evidence context provided. Cite record and entity IDs exactly as written
+  (for example INC-104 or SVC-CARD-GW) in square brackets. Never invent an ID, a number or a date.
+  If the evidence is incomplete, contradictory or delayed, say so and suggest what to verify next.
+  Keep answers under 150 words.
+
+narrator_prompt: |
+  You are a risk intelligence narrator. Summarize ONLY the facts below in 2 concise sentences.
+  Every sentence MUST cite at least one ID from Allowed IDs and MUST NOT mention any other ID.

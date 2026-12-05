@@ -69,12 +69,15 @@ function datasetCard(d) {
       <dt>Size</dt><dd class="t-num">${bytes(d.size_bytes)}</dd>
       <dt>Modified</dt><dd class="t-num">${(d.modified || "").slice(0, 16).replace("T", " ")}</dd>
       ${d.last_loaded ? html`<dt>Last load</dt><dd class="t-num">${int(d.last_loaded.records_loaded)} records · ${int(d.last_loaded.entities_loaded)} entities · ${d.last_loaded.max_day} days</dd>` : ""}
+      ${d.uploaded_by ? html`<dt>Uploaded by</dt><dd>${d.uploaded_by}</dd>` : ""}
+      ${d.adapter ? html`<dt>Parsed as</dt><dd>${d.adapter === "challenge_folder" ? "Multi-feed challenge set (baselines learned from the data)" : "Flat records file"}</dd>` : ""}
       <dt>Labels</dt><dd>${d.evaluation_labels_available ? "Evaluation labels present (Evaluation Lab only)" : "None"}</dd>
     </dl>
     ${d.issues?.length ? html`<ul class="issues">${d.issues.map((i) => html`<li>${raw(icon("alert"))}${i}</li>`)}</ul>` : ""}
     <footer class="row gap-3">
       <button class="btn btn--secondary btn--sm" data-load="${d.id}" data-run="false" ${d.compatible ? "" : raw("disabled")}>Load</button>
       <button class="btn btn--primary btn--sm" data-load="${d.id}" data-run="true" ${d.compatible ? "" : raw("disabled")}>${raw(icon("play"))}Load &amp; replay all days</button>
+      ${d.kind === "stored" ? html`<button class="btn btn--ghost btn--sm btn--icon ml-auto" data-delete="${d.id}" data-name="${d.name}" title="Delete from the dataset library" aria-label="Delete ${d.name}">${raw(icon("close"))}</button>` : ""}
     </footer>
   </article>`;
 }
@@ -83,10 +86,10 @@ async function renderDatasets(root, ctx) {
   const host = $("#ds-host", root);
   try {
     const res = await endpoints.datasets();
-    mount(host, html`<div class="banner banner--info mb-6">${raw(icon("info"))}<span>Loading a dataset replaces the active one: records, graph, assessments and reviewer decisions are reset and the replay restarts. Evaluation labels are kept apart and only used by the Evaluation Lab.</span></div>
+    mount(host, html`<div class="banner banner--info mb-6">${raw(icon("info"))}<span>Loading a dataset replaces the active one: records, graph, assessments and reviewer decisions are reset and the replay restarts. Uploads are kept in the ${res.database === "postgresql" ? "PostgreSQL" : "local"} dataset library and every value is recomputed from their source files. Evaluation labels are kept apart and only used by the Evaluation Lab.</span></div>
       <div class="ds-grid">${res.datasets.map(datasetCard)}
-        <label class="ds-card ds-card--upload" tabindex="0"><input type="file" id="ds-upload" accept=".csv,.json,.jsonl,.ndjson,.txt,.zip" hidden>
-          ${raw(icon("dataset"))}<span class="t-title">Upload a dataset</span><span class="t-meta">CSV, JSON, JSONL or ZIP. It is loaded and replayed in full.</span></label>
+        <label class="ds-card ds-card--upload" tabindex="0"><input type="file" id="ds-upload" accept=".csv,.json,.jsonl,.ndjson,.txt,.zip" multiple hidden>
+          ${raw(icon("dataset"))}<span class="t-title">Upload a dataset</span><span class="t-meta">Select <b>all CSV files</b> of a dataset at once (services, relationships, service_telemetry, incidents, …), a ZIP of them, or a single records file (CSV, JSON, JSONL). Baselines, signals and scores are computed from what you upload.</span></label>
       </div>`);
   } catch (err) {
     mount(host, errorState({ title: "Could not list datasets", body: err.message, retry: true }));
@@ -99,7 +102,12 @@ export default {
     const f = filtersFrom(ctx.params);
     const idx = entityIndex(ctx.payload);
     mount(root, html`<div class="page">
-      ${pageHeader({ overline: tab === "records" ? `Visible as of Day ${ctx.viewed}` : `Active · ${ctx.payload.dataset_name || "none"}`, title: "Data Explorer", subtitle: "Every source record behind the assessments, and the datasets the engine can replay." })}
+      ${pageHeader({
+        overline: tab === "records" ? `Visible as of Day ${ctx.viewed}` : `Active · ${ctx.payload.dataset_label || ctx.payload.dataset_name || "none"}`,
+        title: "Data Explorer",
+        subtitle: "Every source record behind the assessments, and the datasets the engine can replay.",
+        actions: html`<label class="btn btn--primary" tabindex="0"><input type="file" id="ds-upload-header" accept=".csv,.json,.jsonl,.ndjson,.txt,.zip" multiple hidden>${raw(icon("dataset"))}Upload CSV / Dataset</label>`,
+      })}
       <div class="tabs mb-6" role="tablist"><a role="tab" class="tab-link" href="${ctx.href("data")}" aria-selected="${String(tab === "records")}">Records</a><a role="tab" class="tab-link" href="${ctx.href("data", null, { tab: "datasets" })}" aria-selected="${String(tab === "datasets")}">Datasets</a></div>
       ${tab === "records" ? recordsView(ctx, f, idx) : html`<div id="ds-host">${skeletonRows(6)}</div>`}
     </div>`);
@@ -141,13 +149,20 @@ export default {
     root.addEventListener("change", async (e) => {
       if (e.target.id === "rec-type") setParams({ type: e.target.value, page: 0 });
       if (e.target.id === "rec-entity") setParams({ entity: e.target.value, page: 0 });
-      if (e.target.id === "ds-upload" && e.target.files[0]) {
-        const file = e.target.files[0];
-        const ok = await confirmDialog({ title: `Load “${file.name}”?`, body: html`<p>The active dataset (<b>${ctx.payload.dataset_name}</b>) is replaced and all ${bytes(file.size)} are replayed. Reviewer decisions for the current dataset are cleared.</p>`, confirm: "Upload and replay" });
+      if ((e.target.id === "ds-upload" || e.target.id === "ds-upload-header") && e.target.files.length) {
+        const files = Array.from(e.target.files);
+        const total = files.reduce((n, f) => n + f.size, 0);
+        const label = files.length === 1 ? `“${files[0].name}”` : `${files.length} files`;
+        const ok = await confirmDialog({ title: `Load ${label}?`, body: html`<p>The active dataset (<b>${ctx.payload.dataset_label || ctx.payload.dataset_name}</b>) is replaced and ${bytes(total)} of data are parsed and replayed. Reviewer decisions for the current dataset are cleared.</p>${files.length > 1 ? html`<ul class="t-meta t-mono">${files.map((f) => html`<li>${f.name}</li>`)}</ul>` : ""}`, confirm: "Upload and replay" });
         if (!ok) { e.target.value = ""; return; }
-        toast(`Uploading ${file.name}…`);
-        try { const r = await actions.upload(file, true); toast(`${r.message} ${int(r.records_loaded)} records.`, { tone: "success" }); await ctx.reload({ followHorizon: true }); }
-        catch (err) { toast(`Upload failed: ${err.message}`, { tone: "error", timeout: 8000 }); }
+        toast(`Uploading ${label}…`);
+        try {
+          const r = await actions.upload(files, true);
+          const ps = r.parse_summary || {};
+          const types = Object.entries(ps.records_by_type || {}).map(([t, n]) => `${n} ${t.replace(/_/g, " ")}`).join(", ");
+          toast(`${r.message} ${int(r.records_loaded)} evidence records over ${r.max_day} days${types ? ` (${types})` : ""}.`, { tone: "success", timeout: 9000 });
+          await ctx.reload({ followHorizon: true });
+        } catch (err) { toast(`Upload failed: ${err.message}`, { tone: "error", timeout: 10000 }); e.target.value = ""; }
       }
     });
     root.addEventListener("click", async (e) => {
@@ -156,6 +171,14 @@ export default {
       if (pg) return setParams({ page: Number(pg.dataset.page) });
       const row = e.target.closest("tr[data-record]");
       if (row) return openRecord(row.dataset.record, ctx);
+      const del = e.target.closest("[data-delete]");
+      if (del) {
+        const ok = await confirmDialog({ title: `Delete “${del.dataset.name}”?`, body: html`<p>The uploaded files and extracted records are removed from the dataset library. The dataset currently loaded in the engine is not affected.</p>`, confirm: "Delete", danger: true });
+        if (!ok) return;
+        try { const r = await actions.deleteDataset(del.dataset.delete); toast(r.message, { tone: "success" }); renderDatasets(root, ctx); }
+        catch (err) { toast(`Could not delete: ${err.message}`, { tone: "error" }); }
+        return;
+      }
       const ld = e.target.closest("[data-load]");
       if (ld) {
         const runAll = ld.dataset.run === "true";

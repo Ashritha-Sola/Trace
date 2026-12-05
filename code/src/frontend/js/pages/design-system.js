@@ -325,7 +325,7 @@ function renderPage(d) {
       <div class="page-header__titles">
         <div class="breadcrumb"><span>Foundations</span>${raw(icon("chevron"))}<span>Stage 2</span></div>
         <h1 class="t-h1">Design system</h1>
-        <p class="t-lead">Visual language, components and layout foundations for Risk Radar, rendered with live data from ${d.state?.dataset_name || "the active dataset"}.</p>
+        <p class="t-lead">Visual language, components and layout foundations for Trace, rendered with live data from ${d.state?.dataset_name || "the active dataset"}.</p>
       </div>
     </header>
     <nav class="ds-anchor-nav" aria-label="Sections" style="margin:-8px 0 var(--sp-10)">
@@ -373,7 +373,7 @@ async function start(viewed) {
   mount($("#page"), skeletonRows(8));
   const d = await loadData(viewed);
   if (d.error) {
-    mount($("#page"), errorState({ title: "Risk Radar service unavailable", body: d.error instanceof ApiError ? d.error.message : String(d.error), retry: true }));
+    mount($("#page"), errorState({ title: "Trace service unavailable", body: d.error instanceof ApiError ? d.error.message : String(d.error), retry: true }));
     return;
   }
   ctx.viewed = d.viewed;

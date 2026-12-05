@@ -9,7 +9,7 @@ const MARK = `<svg class="nav__mark" viewBox="0 0 24 24" fill="none" aria-hidden
 /** counts: { inbox: number } — badge shows real emerging count for the viewed day only. */
 export function renderNav({ active = "", counts = {}, footer = "" } = {}) {
   return html`
-    <div class="nav__brand">${raw(MARK)}<div class="nav__name">Risk Radar<small>Emerging risk intelligence</small></div></div>
+    <div class="nav__brand">${raw(MARK)}<div class="nav__name">Trace<small>Emerging risk intelligence</small></div></div>
     ${GROUPS.map((g) => html`
       <div class="nav__section">
         <div class="nav__heading">${g}</div>

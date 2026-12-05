@@ -49,11 +49,12 @@ class TemporalEngine:
         min_day = max(1, day - window + 1)
 
         if window_records is None:
-            window_records = [r for r in kg.records_by_id.values() if min_day <= r.day <= day]
+            window_records = [r for d in range(min_day, day + 1) for r in kg._records_by_day.get(d, [])]
         if not window_records:
             return []
 
         clusters = precomputed_clusters if precomputed_clusters is not None else kg.get_candidate_clusters(window_records)
+        c = self.cfg
         insights: list[Insight] = []
         covered_sets: list[set[str]] = []
 
@@ -93,10 +94,12 @@ class TemporalEngine:
                     risk=f"Unlinked Signal Cluster ({risk_label})",
                     day=day,
                     cluster_id=f"NOISE-{idx + 1}",
-                    confidence=round(min(0.25, avg_sim * 0.3), 3),
+                    confidence=round(
+                        min(c.s("noise_confidence_cap", 0.25), avg_sim * c.s("noise_similarity_scale", 0.3)), 3
+                    ),
                     confidence_breakdown=ConfidenceBreakdown(
-                        volume=round(min(1.0, len(noise_recs) / 5.0), 3),
-                        source_diversity=round(min(1.0, len({r.type for r in noise_recs}) / 4.0), 3),
+                        volume=round(min(1.0, len(noise_recs) / c.s("volume_saturation", 5)), 3),
+                        source_diversity=round(min(1.0, len({r.type for r in noise_recs}) / c.s("diversity_saturation", 4)), 3),
                         graph_connectedness=0.0,
                     ),
                     entities=entities,
@@ -111,7 +114,6 @@ class TemporalEngine:
                         f"{avg_sim:.2f}, but share 0 applications, controls, processes, or failure modes "
                         f"in the Knowledge Graph — suppressed as uncorrelated noise."
                     ),
-                    scenario_id=self._dominant_scenario(noise_recs),
                 )
             )
 
@@ -126,7 +128,7 @@ class TemporalEngine:
             n_insight = self._score_cluster(day=day, min_day=min_day, cluster=n_cluster, kg=kg)
             n_insight.novelty = True
             # Novel Louvain discoveries are always routed for human review rather than autonomous emerging alerts
-            if n_insight.confidence >= self.cfg.novelty.get("min_confidence", 0.25):
+            if n_insight.status != "none" and n_insight.confidence >= self.cfg.novelty.get("min_confidence", 0.25):
                 n_insight.status = "unknown_pattern"
                 n_insight.open_questions.append(
                     "Unknown cross-entity pattern detected outside standard rules; human analyst should verify "
@@ -145,37 +147,48 @@ class TemporalEngine:
         cluster: ClusterCandidate,
         kg: KnowledgeGraph,
     ) -> Insight:
-        recs = cluster.records
+        all_recs = cluster.records
+        # Pass / mitigation / resolution records are counter-evidence, never corroboration (ISS-06).
+        failing = [r for r in all_recs if not self._is_pass(r)]
+        recs = failing or list(all_recs)
         window_len = max(1, day - min_day + 1)
+        c = self.cfg
 
-        volume_score = min(1.0, len(recs) / 5.0)
+        volume_score = min(1.0, len(recs) / c.s("volume_saturation", 5))
         distinct_types = {r.type for r in recs}
-        diversity_score = min(1.0, len(distinct_types) / 4.0)
+        diversity_score = min(1.0, len(distinct_types) / c.s("diversity_saturation", 4))
 
         days_arr = np.array([r.day for r in recs], dtype=float)
         sevs_arr = np.array([r.severity for r in recs], dtype=float)
         avg_sev = float(np.mean(sevs_arr))
-        avg_sev_norm = avg_sev / 5.0
+        avg_sev_norm = avg_sev / c.s("severity_scale", 5)
         if len(recs) >= 2 and np.ptp(days_arr) > 0:
             slope = float(np.polyfit(days_arr, sevs_arr, 1)[0])
-            slope_norm = max(0.0, min(1.0, (slope + 0.5) / 1.5))
+            slope_norm = max(
+                0.0, min(1.0, (slope + c.s("severity_slope_offset", 0.5)) / c.s("severity_slope_range", 1.5))
+            )
         else:
-            slope_norm = 0.5
-        severity_trend_score = round(min(1.0, 0.55 * slope_norm + 0.45 * avg_sev_norm), 3)
+            slope_norm = 0.5  # no trend measurable from a single day: neutral midpoint
+        slope_w = c.s("severity_slope_weight", 0.55)
+        severity_trend_score = round(min(1.0, slope_w * slope_norm + (1.0 - slope_w) * avg_sev_norm), 3)
 
         active_days = sorted({r.day for r in recs})
-        persistence_score = min(1.0, len(active_days) / min(4.0, float(max(2, window_len))))
+        persistence_score = min(
+            1.0, len(active_days) / min(c.s("persistence_saturation", 4), float(max(2, window_len)))
+        )
         connectedness_score = cluster.connectedness
 
         mid_day = min_day + (day - min_day) / 2.0
         first_half = sum(1 for r in recs if r.day <= mid_day)
         second_half = sum(1 for r in recs if r.day > mid_day)
         if first_half == 0:
-            accel_score = 0.7 if second_half >= 2 else 0.4
+            accel_score = c.s("acceleration_new_burst", 0.7) if second_half >= 2 else c.s("acceleration_new_single", 0.4)
         else:
-            accel_score = min(1.0, max(0.0, (second_half / first_half) / 2.0))
+            accel_score = min(1.0, max(0.0, (second_half / first_half) / c.s("acceleration_ratio_saturation", 2)))
 
-        contradiction_reasons, contradiction_ratio = self._detect_contradictions(recs, kg)
+        contradiction_reasons, contradiction_ratio, contradiction_notes = self._detect_contradictions(
+            all_recs, kg, c.s("contradiction_high_severity", 3.0), c.s("contradiction_ratio_divisor", 0.5)
+        )
         avg_completeness = float(np.mean([r.completeness for r in recs]))
         incompleteness_ratio = max(0.0, 1.0 - avg_completeness)
         delayed_ratio = sum(1 for r in recs if r.delayed) / len(recs)
@@ -216,7 +229,13 @@ class TemporalEngine:
         min_recs = int(t_cfg.get("min_cluster_records", 3))
 
         has_contradiction = len(contradiction_reasons) > 0
-        has_missing_data = incompleteness_ratio > 0.25 or delayed_ratio > 0.33
+        failing_days = {r.day for r in failing}
+        fail_sev = (sum(r.severity for r in failing) / len(failing)) if failing else 0.0
+        has_concern = len(failing_days) >= 2 and (
+            len(failing) >= min_recs or (len(failing) >= 2 and fail_sev >= c.s("contradiction_high_severity", 3.0))
+        )
+        incomplete_gate = c.s("incomplete_ratio_gate", 0.25)
+        has_missing_data = incompleteness_ratio > incomplete_gate or delayed_ratio > c.s("delayed_ratio_gate", 0.33)
         meets_structural_gates = (
             len(distinct_types) >= min_div
             and len(active_days) >= min_pers
@@ -227,23 +246,31 @@ class TemporalEngine:
         risk_label, fm_sim = kg.semantic.infer_failure_mode(recs)
         open_questions: list[str] = []
         why_not: str | None = None
+        status: InsightStatus
 
-        if (
+        if not has_concern:
+            status = "none"
+            why_not = (
+                f"Insufficient failing evidence to raise a concern: {len(failing)} failing record(s) on "
+                f"{len(failing_days)} day(s) (need ≥2 days and ≥{min_recs} records, or ≥2 records averaging severity ≥3); "
+                f"{len(all_recs) - len(failing)} pass/resolution record(s) are counter-evidence, not corroboration."
+            )
+        elif (
             confidence >= em_thresh
             and meets_structural_gates
-            and avg_sev >= 2.6
+            and avg_sev >= c.s("emerging_min_avg_severity", 2.6)
             and not has_contradiction
             and not has_missing_data
         ):
-            status: InsightStatus = "emerging"
+            status = "emerging"
         elif confidence >= amb_thresh or (
             raw_score >= amb_thresh and len(cluster.shared_entities) >= 1 and (has_contradiction or has_missing_data)
         ):
             status = "ambiguous"
             if has_contradiction:
                 open_questions.extend(contradiction_reasons)
-            if incompleteness_ratio > 0.25:
-                incomplete_ids = [r.id for r in recs if r.completeness < 0.8][:8]
+            if incompleteness_ratio > incomplete_gate:
+                incomplete_ids = [r.id for r in recs if r.completeness < c.s("incomplete_record_cutoff", 0.8)][:8]
                 open_questions.append(
                     f"Incomplete entity/context metadata on {', '.join(incomplete_ids)} "
                     f"(avg completeness {avg_completeness:.0%}) — confirm affected application/control scope."
@@ -263,7 +290,11 @@ class TemporalEngine:
                     f"Confidence ({confidence:.2f}) is in the ambiguous band [{amb_thresh:.2f}, {em_thresh:.2f}); "
                     "human risk analyst verification recommended."
                 )
-        elif len(recs) >= min_recs and (avg_sev >= 3.2 or fm_sim < 0.12) and len(cluster.shared_entities) >= 1:
+        elif (
+            len(recs) >= min_recs
+            and (avg_sev >= c.s("unknown_min_avg_severity", 3.2) or fm_sim < c.s("unknown_max_fm_similarity", 0.12))
+            and len(cluster.shared_entities) >= 1
+        ):
             # Unknown / unclassified operational anomaly routed to human review
             status = "unknown_pattern"
             open_questions.append(
@@ -295,10 +326,13 @@ class TemporalEngine:
         # Section 7 Expected Prototype Output fields
         first_sig_day = min(active_days) if active_days else day
         detection_window = f"Day {day} (accumulated Days {first_sig_day}–{day})"
-        counter_evidence = list(contradiction_reasons)
+        counter_evidence = list(contradiction_reasons) + contradiction_notes
+        counter_evidence.extend(
+            self._context_explanations(list(cluster.shared_entities) + [r.app for r in all_recs if r.app], day, min_day, kg)
+        )
         if delayed_ratio > 0:
             counter_evidence.append(f"{sum(1 for r in recs if r.delayed)}/{len(recs)} signals had delayed observation timestamps.")
-        if incompleteness_ratio > 0.25:
+        if incompleteness_ratio > incomplete_gate:
             counter_evidence.append(f"Average metadata completeness is {avg_completeness:.0%}.")
 
         obj_names = [
@@ -326,7 +360,7 @@ class TemporalEngine:
         trajectory_projection: str | None = None
         if status in {"ambiguous", "unknown_pattern", "none"} and len(active_days) >= 2 and confidence < em_thresh:
             daily_rate = confidence / max(1, len(active_days))
-            if daily_rate > 0.05:
+            if daily_rate > c.s("projection_min_daily_rate", 0.05):
                 days_needed = max(1, int(np.ceil((em_thresh - confidence) / daily_rate)))
                 trajectory_projection = (
                     f"At current accumulation rate (+{daily_rate:.2f}/active day), "
@@ -334,7 +368,11 @@ class TemporalEngine:
                 )
 
         # Keep bounded representative evidence/timeline for 90K scalability while preserving exact count
-        rep_recs = recs if len(recs) <= 25 else (recs[:8] + sorted(recs, key=lambda x: -x.severity)[:9] + recs[-8:])
+        rep_recs = (
+            all_recs
+            if len(all_recs) <= 25
+            else (all_recs[:8] + sorted(all_recs, key=lambda x: -x.severity)[:9] + all_recs[-8:])
+        )
         seen_tl: set[str] = set()
         dedup_rep: list[Record] = []
         for r in rep_recs:
@@ -364,8 +402,8 @@ class TemporalEngine:
             confidence=confidence,
             confidence_breakdown=breakdown,
             entities=cluster.shared_entities,
-            evidence=[r.id for r in dedup_rep] if len(recs) > 50 else [r.id for r in recs],
-            evidence_count=len(recs),
+            evidence=[r.id for r in dedup_rep] if len(all_recs) > 50 else [r.id for r in all_recs],
+            evidence_count=len(all_recs),
             graph_path=cluster.graph_path,
             graph_path_detailed=cluster.graph_path_detailed,
             timeline=timeline,
@@ -378,17 +416,39 @@ class TemporalEngine:
             trajectory_projection=trajectory_projection,
             blast_radius=blast_radius,
             objectives_exposed=objectives_exposed,
-            scenario_id=self._dominant_scenario(recs),
         )
 
     @staticmethod
-    def _detect_contradictions(recs: Sequence[Record], kg: KnowledgeGraph) -> tuple[list[str], float]:
+    def _is_pass(r: Record) -> bool:
+        status_norm = (r.status or "").strip().lower()
+        return status_norm in CONTRADICTION_STATUS_TOKENS or bool(CONTRADICTION_TEXT_PATTERNS.search(r.text))
+
+    @staticmethod
+    def _context_explanations(entities: Sequence[str], day: int, min_day: int, kg: KnowledgeGraph) -> list[str]:
+        """Changes/releases or business events on the same services inside the window (observed by `day`)."""
+        notes: list[str] = []
+        for eid in sorted(set(entities)):
+            cat = kg.entity_catalog.get(eid)
+            for ev in (cat.extra.get("context_events", []) if cat else []):
+                if min_day <= ev["day"] <= day:
+                    notes.append(f"Alternative explanation: {ev['id']} ({ev['label']}) on {eid}, Day {ev['day']}: {ev['text']}")
+        return notes[:4]
+
+    @classmethod
+    def _detect_contradictions(
+        cls, recs: Sequence[Record], kg: KnowledgeGraph, high_severity: float = 3.0, ratio_divisor: float = 0.5
+    ) -> tuple[list[str], float, list[str]]:
+        """Active contradictions (block a definitive conclusion) and explanatory notes (do not)."""
         reasons: list[str] = []
+        notes: list[str] = []
         rec_ids = {r.id for r in recs}
         contradicting_count = 0
-        has_high_sev = any(o.severity >= 3.0 for o in recs)
+        failing = [o for o in recs if o.severity >= high_severity and not cls._is_pass(o)]
 
-        for r in recs[:200]:
+        def related(a: Record, b: Record) -> bool:
+            return bool((a.control and a.control == b.control) or (a.app and a.app == b.app))
+
+        for r in recs[:400]:
             if r.contradicts and r.contradicts in rec_ids:
                 contradicting_count += 1
                 reasons.append(
@@ -396,30 +456,30 @@ class TemporalEngine:
                 )
             if kg.graph.has_node(r.id):
                 for nbr in kg.graph.neighbors(r.id):
-                    if nbr in rec_ids and kg.graph[r.id][nbr].get("relation") == "CONTRADICTS":
-                        if r.id < nbr:
-                            reasons.append(
-                                f"Contradictory link between {r.id} and {nbr} requires human reconciliation."
-                            )
-            status_norm = (r.status or "").strip().lower()
-            if has_high_sev and (
-                status_norm in CONTRADICTION_STATUS_TOKENS or CONTRADICTION_TEXT_PATTERNS.search(r.text)
-            ):
-                contradicting_count += 1
-                reasons.append(
-                    f"Record {r.id} indicates pass/mitigation ('{r.status or r.text[:60]}') while other linked signals show elevated severity."
+                    if nbr in rec_ids and r.id < nbr and kg.graph[r.id][nbr].get("relation") == "CONTRADICTS":
+                        reasons.append(f"Contradictory link between {r.id} and {nbr} requires human reconciliation.")
+            if not cls._is_pass(r):
+                continue
+            label = r.status or r.text[:60]
+            prior = [f for f in failing if related(f, r) and f.day <= r.day]
+            if not prior:
+                notes.append(
+                    f"{r.id} ('{label}', Day {r.day}) predates the failing evidence on the same scope; treated as prior state, not counter-evidence."
                 )
+                continue
+            later = [f for f in failing if related(f, r) and f.day > r.day]
+            if later:
+                notes.append(
+                    f"{r.id} ('{label}', Day {r.day}) was superseded by later failing evidence on the same scope "
+                    f"({', '.join(f.id for f in later[:3])})."
+                )
+                continue
+            contradicting_count += 1
+            reasons.append(
+                f"Record {r.id} indicates pass/mitigation ('{label}') on Day {r.day} after failing evidence "
+                f"({', '.join(f.id for f in prior[-3:])}) and nothing newer has failed — confirm true operational status."
+            )
 
         dedup_reasons = list(dict.fromkeys(reasons))[:10]
-        ratio = min(1.0, contradicting_count / max(1, len(recs) * 0.5)) if dedup_reasons else 0.0
-        return dedup_reasons, ratio
-
-    @staticmethod
-    def _dominant_scenario(recs: Sequence[Record]) -> str | None:
-        scenarios = [r.scenario_id for r in recs[:200] if r.scenario_id]
-        if not scenarios:
-            return None
-        counts: dict[str, int] = {}
-        for s in scenarios:
-            counts[s] = counts.get(s, 0) + 1
-        return max(counts.items(), key=lambda kv: kv[1])[0]
+        ratio = min(1.0, contradicting_count / max(1, len(recs) * ratio_divisor)) if dedup_reasons else 0.0
+        return dedup_reasons, ratio, list(dict.fromkeys(notes))[:5]

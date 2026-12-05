@@ -1,6 +1,7 @@
-// Risk Radar application: shell, hash router, global day context and replay controls.
+// Trace application: shell, hash router, global day context and replay controls.
 // Route: #/<workspace>[/<id>]?day=<viewed>&… — the viewed day is part of every URL so views are shareable.
-import { actions, endpoints } from "./api.js";
+import { actions, endpoints, setUnauthorizedHandler } from "./api.js";
+import { needsSignIn, refreshStatus, session, showSignIn, signOut } from "./session.js";
 import { absorb, invalidate, loadDay, store } from "./store.js";
 import { renderContextBar, renderNav } from "./shell.js";
 import { $, html, mount, raw } from "./ui/dom.js";
@@ -17,8 +18,10 @@ import temporal from "./pages/temporal.js";
 import data from "./pages/data.js";
 import assurance from "./pages/assurance.js";
 import evaluation from "./pages/evaluation.js";
+import assistant from "./pages/assistant.js";
+import settings from "./pages/settings.js";
 
-const PAGES = { overview, inbox, investigate, graph, temporal, data, assurance, evaluation };
+const PAGES = { overview, inbox, investigate, graph, temporal, data, assurance, evaluation, assistant, settings };
 const THEMES = [["ledger", "Light"], ["nocturne", "Dark"]];
 
 const appEl = $("#app");
@@ -64,9 +67,16 @@ function setDay(day) {
   go(r.page, keepId, params);
 }
 
+function userBadge() {
+  const st = session.status;
+  if (!st?.auth_enabled || !st.user) return "";
+  return html`<div class="nav__user" title="Signed in as ${st.user.username} (${st.user.role})">${raw(icon("user"))}<span class="nav__label truncate">${st.user.username}<small>${st.user.role}</small></span>
+    <button class="btn btn--ghost btn--sm btn--icon" data-action="sign-out" aria-label="Sign out" title="Sign out">${raw(icon("logout"))}</button></div>`;
+}
+
 function themeButtons() {
   const cur = document.documentElement.dataset.theme;
-  return html`<div class="nav__tools">
+  return html`${userBadge()}<div class="nav__tools">
     <div class="nav__theme" role="group" aria-label="Theme">${THEMES.map(([id, label]) => html`<button data-theme-set="${id}" aria-pressed="${String(cur === id)}">${label}</button>`)}</div>
     <button class="nav__toggle" data-action="nav-toggle" aria-label="Collapse navigation" title="Collapse navigation">${raw(icon("panel"))}</button>
   </div>`;
@@ -120,7 +130,7 @@ async function route() {
   }
   if (token !== renderToken) return;
   renderChrome();
-  document.title = `${WORKSPACES.find((w) => w.id === r.page)?.label || "Risk Radar"} · Day ${store.viewed} · Risk Radar`;
+  document.title = `${WORKSPACES.find((w) => w.id === r.page)?.label || "Trace"} · Day ${store.viewed} · Trace`;
   const ctx = { payload: store.payload, viewed: store.viewed, horizon: store.horizon, maxDay: store.maxDay, id: r.id, params: r.params, href, go, reload, isCurrent: () => token === renderToken };
   try {
     // update() handles in-workspace navigation (selection, focus); returning false asks for a full re-render.
@@ -193,8 +203,8 @@ document.addEventListener("click", (e) => {
   if (!t) return;
   if (t.dataset.themeSet) {
     document.documentElement.dataset.theme = t.dataset.themeSet;
-    localStorage.setItem("rr-theme", t.dataset.themeSet);
-    window.dispatchEvent(new CustomEvent("rr:theme"));
+    localStorage.setItem("trace-theme", t.dataset.themeSet);
+    window.dispatchEvent(new CustomEvent("trace:theme"));
     renderChrome();
     return;
   }
@@ -206,6 +216,7 @@ document.addEventListener("click", (e) => {
   else if (a === "replay-all") replay("all");
   else if (a === "replay-reset") replay("reset");
   else if (a === "retry") reload();
+  else if (a === "sign-out") signOut();
   else if (a === "nav-toggle") {
     const collapsed = appEl.dataset.nav === "collapsed" || (!appEl.dataset.nav && window.innerWidth < 1440);
     appEl.dataset.nav = collapsed ? "expanded" : "collapsed";
@@ -224,12 +235,29 @@ document.addEventListener("keydown", (e) => {
 
 window.addEventListener("hashchange", route);
 
+let signingIn = false;
+setUnauthorizedHandler(async () => {
+  // Session expired mid-use: ask to sign in again, then resume where the analyst was.
+  if (signingIn) return;
+  signingIn = true;
+  try { await refreshStatus(); } catch { /* server unreachable: the error state will show */ }
+  await showSignIn("Your session has ended. Please sign in again.");
+  signingIn = false;
+  await reload();
+});
+
 async function boot() {
-  document.documentElement.dataset.theme = localStorage.getItem("rr-theme") || "ledger";
+  document.documentElement.dataset.theme = localStorage.getItem("trace-theme") || "ledger";
   try {
+    await refreshStatus();
+    if (needsSignIn()) {
+      signingIn = true;
+      await showSignIn();
+      signingIn = false;
+    }
     absorb(await endpoints.state());
   } catch (err) {
-    mount($("#main"), html`<div class="page">${errorState({ title: "Risk Radar service unavailable", body: err.message, retry: true })}</div>`);
+    mount($("#main"), html`<div class="page">${errorState({ title: "Trace service unavailable", body: err.message, retry: true })}</div>`);
     return;
   }
   if (!store.horizon && store.maxDay) {

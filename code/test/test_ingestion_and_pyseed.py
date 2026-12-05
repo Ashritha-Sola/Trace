@@ -42,10 +42,10 @@ def test_ingestion_csv_and_challenges_txt(tmp_path: Path) -> None:
 
 
 def test_pyseed_zip_end_to_end(tmp_path: Path, monkeypatch) -> None:
-    monkeypatch.setenv("RISK_RADAR_STATE_DIR", str(tmp_path / "state"))
-    monkeypatch.setenv("RISK_RADAR_AUDIT_LOG", str(tmp_path / "state" / "audit.jsonl"))
-    monkeypatch.setenv("RISK_RADAR_SEEDED_RECORDS", str(tmp_path / "state" / "records.jsonl"))
-    monkeypatch.setenv("RISK_RADAR_GROUND_TRUTH", str(tmp_path / "state" / "gt.json"))
+    monkeypatch.setenv("TRACE_STATE_DIR", str(tmp_path / "state"))
+    monkeypatch.setenv("TRACE_AUDIT_LOG", str(tmp_path / "state" / "audit.jsonl"))
+    monkeypatch.setenv("TRACE_SEEDED_RECORDS", str(tmp_path / "state" / "records.jsonl"))
+    monkeypatch.setenv("TRACE_GROUND_TRUTH", str(tmp_path / "state" / "gt.json"))
 
     zip_path = tmp_path / "pack.zip"
     with zipfile.ZipFile(zip_path, "w") as zf:

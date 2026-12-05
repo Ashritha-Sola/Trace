@@ -3,13 +3,16 @@
 from __future__ import annotations
 
 import hashlib
+import json
+import os
 from collections import defaultdict
 from datetime import datetime, timezone
 from typing import Any
 
+from .assistant import AssistantService
 from .audit import AuditLogger
 from .bot import ErrorGuidanceBot
-from .config import AppSettings, ThresholdConfig, get_settings, load_threshold_config
+from .config import AppSettings, ThresholdConfig, get_settings, load_threshold_config, load_yaml
 from .graph import KnowledgeGraph
 from .ingestion import load_seeded_store, normalize_entities, normalize_raw_rows, save_seeded_store
 from .narrator import GroundedNarrator
@@ -19,15 +22,17 @@ from .temporal import TemporalEngine
 
 
 class ReplayEngine:
-    """Simulated clock and state container for Risk Radar."""
+    """Simulated clock and state container for Trace."""
 
     def __init__(
         self,
         settings: AppSettings | None = None,
         threshold_cfg: ThresholdConfig | None = None,
         auto_load_store: bool = True,
+        assistant: AssistantService | None = None,
     ) -> None:
         self.settings = settings or get_settings()
+        self.assistant = assistant or AssistantService(self.settings)
         self.threshold_cfg = threshold_cfg or load_threshold_config()
         self.audit = AuditLogger(self.settings.audit_log_path)
         self.semantic = SemanticEngine(self.settings.embedding_model_name)
@@ -35,10 +40,11 @@ class ReplayEngine:
             semantic_engine=self.semantic,
             semantic_threshold=self.threshold_cfg.thresholds.get("semantic_similarity_min", 0.18),
             rolling_window_days=self.threshold_cfg.rolling_window_days,
+            graph_cfg=self.threshold_cfg.graph,
         )
         self.temporal = TemporalEngine(self.threshold_cfg)
-        self.narrator = GroundedNarrator(self.settings, audit=self.audit)
-        self.bot = ErrorGuidanceBot(self.settings, audit=self.audit)
+        self.narrator = GroundedNarrator(self.settings, audit=self.audit, assistant=self.assistant)
+        self.bot = ErrorGuidanceBot(self.settings, audit=self.audit, assistant=self.assistant)
 
         self.dataset_name: str = "No Dataset"
         self.records: list[Record] = []
@@ -51,6 +57,8 @@ class ReplayEngine:
         self.daily_diffs: dict[int, GraphDiff] = {}
         self.reviews: dict[str, dict[str, Any]] = {}
         self.review_journal: list[dict[str, Any]] = []
+        self.dataset_key: str = ""
+        self._persist_state_enabled = False
 
         if auto_load_store:
             recs, gt, ents, ds_name = load_seeded_store(
@@ -67,7 +75,12 @@ class ReplayEngine:
                     dataset_name=ds_name,
                     persist=False,
                     log_seed=False,
+                    restore_reviews=True,
                 )
+                saved_day = int(self._load_state_store().get(self.dataset_key, {}).get("current_day", 0) or 0)
+                self._persist_state_enabled = True
+                if saved_day > 0:
+                    self.seek_day(saved_day, log_audit=False)
 
     def load_dataset(
         self,
@@ -78,6 +91,7 @@ class ReplayEngine:
         clear_existing: bool = True,
         persist: bool = True,
         log_seed: bool = True,
+        restore_reviews: bool | None = None,
     ) -> dict[str, Any]:
         """Seed or append records and entity catalogue and reset clock to day 0."""
         if clear_existing:
@@ -85,11 +99,7 @@ class ReplayEngine:
             self.ground_truth = list(ground_truth or [])
             self.entities = list(entities or [])
             self.dataset_name = dataset_name
-            self.reviews.clear()
-            self.review_journal.clear()
             self.semantic.clear_cache()
-            if log_seed:
-                self.audit.reset()
         else:
             existing_ids = {r.id for r in self.records}
             new_recs = [r for r in records if r.id not in existing_ids]
@@ -110,10 +120,22 @@ class ReplayEngine:
 
         self.max_day = max((r.day for r in self.records), default=0)
         self.current_day = 0
+        self.semantic.set_taxonomy(self._dataset_risk_themes())
         self.kg.load_entity_catalog(self.entities)
         self.kg.reset()
         self.daily_insights.clear()
         self.daily_diffs.clear()
+
+        # Reviews belong to one dataset (name + record ids); audit log stays append-only (ISS-02 / ISS-03).
+        self.dataset_key = self._compute_dataset_key()
+        self._persist_state_enabled = persist
+        restore = persist if restore_reviews is None else restore_reviews
+        saved = self._load_state_store().get(self.dataset_key, {}) if restore else {}
+        if clear_existing:
+            self.reviews = dict(saved.get("reviews", {}))
+            self.review_journal = list(saved.get("journal", []))
+        if persist:
+            self._persist_state()
 
         if persist:
             save_seeded_store(
@@ -138,6 +160,7 @@ class ReplayEngine:
                     "ground_truth_count": len(self.ground_truth),
                     "max_day": self.max_day,
                     "clear_existing": clear_existing,
+                    "dataset_key": self.dataset_key,
                 },
             )
 
@@ -149,6 +172,50 @@ class ReplayEngine:
             "max_day": self.max_day,
             "current_day": self.current_day,
         }
+
+    def _dataset_risk_themes(self) -> dict[str, str]:
+        """Risk themes declared by the dataset itself (e.g. risks.csv) extend the configured taxonomy."""
+        if not load_yaml(self.settings.config_dir / "failure_modes.yaml").get("include_dataset_risks", True):
+            return {}
+        return {
+            e.name: str(e.extra.get("description", ""))
+            for e in self.entities
+            if e.type == "risk_theme" and e.name
+        }
+
+    def _compute_dataset_key(self) -> str:
+        h = hashlib.sha256(self.dataset_name.encode("utf-8"))
+        for r in self.records:
+            h.update(r.id.encode("utf-8"))
+            h.update(b"|")
+        return h.hexdigest()[:16]
+
+    @property
+    def _state_store_path(self):
+        return self.settings.state_dir / "engine_state.json"
+
+    def _load_state_store(self) -> dict[str, Any]:
+        try:
+            return json.loads(self._state_store_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return {}
+
+    def _persist_state(self) -> None:
+        """Persist reviews, review journal and replay clock per dataset (atomic replace)."""
+        if not self._persist_state_enabled or not self.dataset_key:
+            return
+        store = self._load_state_store()
+        store[self.dataset_key] = {
+            "dataset_name": self.dataset_name,
+            "current_day": self.current_day,
+            "reviews": self.reviews,
+            "journal": self.review_journal,
+        }
+        path = self._state_store_path
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(store, default=str), encoding="utf-8")
+        os.replace(tmp, path)
 
     def reset_clock(self) -> None:
         self.current_day = 0
@@ -347,6 +414,7 @@ class ReplayEngine:
             self.reset_clock()
         while self.current_day < clamped:
             self.step_day(log_audit=log_audit)
+        self._persist_state()
         return self.current_day
 
     def run_all(self, log_audit: bool = True) -> dict[int, list[Insight]]:
@@ -403,6 +471,7 @@ class ReplayEngine:
                 **snapshot,
             }
         )
+        self._persist_state()
 
         self.audit.log(
             event_type="REVIEWER_ACTION",
@@ -425,7 +494,10 @@ class ReplayEngine:
 
     def inject_demo_noise(self, day: int | None = None) -> dict[str, Any]:
         target_day = day or max(1, self.current_day)
+        existing = {r.id for r in self.records}
         uid = len(self.records) + 1
+        while f"NOISE-{uid}" in existing or f"NOISE-{uid + 1}" in existing:
+            uid += 2
         noise_rows = [
             {
                 "id": f"NOISE-{uid}",
@@ -437,7 +509,6 @@ class ReplayEngine:
                 "control": f"CTL-UNRELATED-{uid}",
                 "process": f"PRC-UNRELATED-{uid}",
                 "bu": "BU-SHARED-SERVICES",
-                "scenario_id": "LIVE-NOISE",
             },
             {
                 "id": f"NOISE-{uid + 1}",
@@ -449,7 +520,6 @@ class ReplayEngine:
                 "control": f"CTL-ARCHIVE-{uid + 1}",
                 "process": f"PRC-ARCHIVE-{uid + 1}",
                 "bu": "BU-TREASURY",
-                "scenario_id": "LIVE-NOISE",
             },
         ]
         new_recs = normalize_raw_rows(noise_rows)
@@ -678,9 +748,7 @@ class ReplayEngine:
         question: str | None = None,
         day: int | None = None,
     ) -> dict[str, Any]:
-        target_day = day if day is not None else self.current_day
-        if target_day > self.current_day:
-            self.seek_day(target_day, log_audit=False)
+        target_day = min(day if day is not None else self.current_day, self.current_day)
         insights = self.daily_insights.get(target_day, [])
         return self.bot.explain(
             kg=self.kg,
@@ -694,3 +762,18 @@ class ReplayEngine:
     def answer_question(self, question: str, day: int | None = None) -> dict[str, Any]:
         res = self.bot_explain(question=question, day=day)
         return {"answer": res["summary"], "citations": res["citations"], "guidance_steps": res["guidance_steps"]}
+
+    def chat(
+        self,
+        messages: list[dict[str, str]],
+        day: int | None = None,
+        insight_id: str | None = None,
+        entity_id: str | None = None,
+    ) -> dict[str, Any]:
+        target_day = day if day is not None else self.current_day
+        # Chat never advances the replay clock: it only reads days that were already processed.
+        target_day = max(0, min(target_day, self.current_day))
+        insights = self.daily_insights.get(target_day, [])
+        res = self.bot.chat(self.kg, insights, target_day, messages, insight_id=insight_id, entity_id=entity_id)
+        res["day"] = target_day
+        return res

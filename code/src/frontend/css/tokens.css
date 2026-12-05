@@ -1,4 +1,4 @@
-/* Risk Radar design tokens.
+/* Trace design tokens.
    Three colour directions share one semantic token contract; components only ever use semantic tokens.
    Default (no data-theme / data-theme="ledger") is the selected direction. */
 

@@ -47,7 +47,7 @@ export function absorb(p) {
   if (!p) return;
   if (Number.isFinite(p.current_day)) store.horizon = p.current_day;
   if (Number.isFinite(p.max_day)) store.maxDay = p.max_day;
-  if (p.dataset_name !== undefined) store.dataset = p.dataset_name;
+  if (p.dataset_name !== undefined) store.dataset = p.dataset_label || p.dataset_name;
   if (Number.isFinite(p.total_records)) store.totalRecords = p.total_records;
 }
 

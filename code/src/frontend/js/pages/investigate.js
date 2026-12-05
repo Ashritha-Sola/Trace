@@ -9,7 +9,7 @@ import { icon } from "../ui/icons.js";
 import { byPriority, featureLabel, REVIEW, reviewLabel, score, signed, statusMeta } from "../ui/format.js";
 import { chip, emptyState, errorState, meter, panel, reviewBadge, severityBars, skeletonRows, statusBadge } from "../ui/components.js";
 import { confirmDialog, toast } from "../ui/overlay.js";
-import { entityIndex, entityName, notStarted, pluralize } from "./common.js";
+import { entityIndex, entityName, notStarted, pluralize, resolveInsight } from "./common.js";
 import { assistantAnswer, openRecord } from "./shared.js";
 
 const TABS = [["assessment", "Assessment"], ["evidence", "Evidence"], ["trajectory", "Trajectory"], ["graph", "Graph"], ["ask", "Ask"]];
@@ -148,8 +148,8 @@ function decisionPanel(ins) {
     ${ins.review_basis === "carried_forward" ? html`<p class="t-meta mb-3">Carried forward from an earlier assessment of this hypothesis (${ins.reviewed_insight_id}).</p>` : ""}
     <form id="review-form" class="stack gap-4">
       <fieldset class="decisions"><legend class="sr-only">Decision</legend>${DECISIONS.map(([v, l, d]) => html`<label class="decision"><input type="radio" name="decision" value="${v}" required ${ins.review_status === v ? raw("checked") : ""}><span class="decision__label">${l}</span><span class="decision__hint">${d}</span></label>`)}</fieldset>
-      <label class="field"><span class="field__label">Rationale</span><textarea class="input textarea" name="rationale" rows="3" placeholder="What did you check? Why this decision?"></textarea></label>
-      <label class="field"><span class="field__label">Reviewer</span><input class="input" name="reviewer" value="${reviewer}" placeholder="Your name or ID" autocomplete="name"></label>
+      <label class="field"><span class="field__label">Rationale</span><textarea class="input textarea" name="rationale" maxlength="2000" rows="3" placeholder="What did you check? Why this decision?"></textarea></label>
+      <label class="field"><span class="field__label">Reviewer</span><input class="input" name="reviewer" value="${reviewer}" placeholder="Your name or ID" autocomplete="name" maxlength="80"></label>
       ${retro ? html`<div class="banner banner--warn">${raw(icon("clock"))}<span>Recorded on processing Day ${st.ctx.horizon} against the Day ${ins.day} assessment, so it is labelled <b>retrospective</b> and is not shown in views of days before ${st.ctx.horizon}.</span></div>` : ""}
       <button class="btn btn--primary">${raw(icon("check"))}Record decision</button>
       <p class="t-meta">Decisions never change scores or thresholds; they are written to the audit trail.</p>
@@ -213,7 +213,7 @@ export default {
     if (!ctx.horizon) return mount(root, notStarted(ctx)) && null;
     const insights = [...(ctx.payload.insights || [])].sort(byPriority);
     const hyp = ctx.params.get("hyp");
-    let ins = ctx.id ? insights.find((i) => i.id === ctx.id) : (hyp && insights.find((i) => i.hypothesis_id === hyp)) || insights.find((i) => i.status !== "none") || insights[0];
+    let ins = resolveInsight(insights, ctx.id, hyp);
     if (ctx.id && !ins) {
       // Assessment ids are day-specific: open the day it belongs to (only if already processed).
       try {

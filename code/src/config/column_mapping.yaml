@@ -1,6 +1,6 @@
 # Flexible field-name mapping for heterogeneous CSV / JSON / JSONL datasets.
 # When seeding real hackathon datasets via pyseed, column names matching any alias
-# are normalized into the canonical Risk Radar Record schema.
+# are normalized into the canonical Trace Record schema.
 
 field_aliases:
   id: ["id", "record_id", "event_id", "artifact_id", "ticket_id", "kri_id", "ore_id", "issue_id"]

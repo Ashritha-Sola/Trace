@@ -1,0 +1,67 @@
+# Trace — raw-feed signal extraction (challenge multi-CSV adapter).
+#
+# Every number the adapter uses to turn raw hourly/event feeds into evidence records lives here,
+# so nothing is tuned in code. Baselines are always LEARNED from the uploaded data itself
+# (per service × hour × weekday/weekend); these values only say how far from that learned
+# normal a reading must be before it becomes evidence.
+
+baseline:
+  # Quiet-baseline window used to learn "normal for this hour and weekday" (Day 1 = first telemetry day).
+  # The challenge spec guarantees Days 0-34 are quiet, so 33 learned days stays inside the baseline.
+  days: 33
+  # For shorter uploads the baseline shrinks so it never covers more than this share of the timeline.
+  max_fraction: 0.4
+  # Never learn a baseline from fewer days than this (too few samples for a stable mean/std).
+  min_days: 3
+
+delay:
+  # An observation is "delayed" when observed_ts - event_ts reaches this many hours.
+  telemetry_hours: 24
+  # Customer-impact feed: delayed when it was observed this many days or more after it happened.
+  impact_days: 2
+
+telemetry:
+  latency_weight: 0.55            # combined z = w_lat * z(latency) + w_err * z(error_rate)
+  error_weight: 0.45
+  latency_std_floor: 2.0          # ms; floor on learned std so flat baselines don't explode z-scores
+  error_std_floor: 0.0005
+  anomaly_z: 1.8                  # an hour is anomalous when combined z >= this
+  min_anomalous_hours: 4          # ...and a day becomes a KRI signal with at least this many such hours
+  min_mean_z: 1.2                 # ...and a daily mean z at least this high
+  gap_min_hours: 20               # fewer hourly samples than this in a day => telemetry-gap issue
+  gap_severity: 2.0
+  gap_completeness: 0.55
+  severity_base: 2.0              # severity = min(cap, base + mean_z * slope)
+  severity_slope: 0.6
+  severity_cap: 4.5
+
+authorization:
+  soft_decline_weight: 0.5
+  timeout_weight: 0.5
+  soft_decline_std_floor: 0.001
+  timeout_std_floor: 0.0004
+  anomaly_z: 1.8
+  min_anomalous_hours: 5
+  min_mean_z: 1.25
+  severity_base: 2.2
+  severity_slope: 0.6
+  severity_cap: 4.8
+
+security_alerts:
+  burst_std_multiplier: 2.2       # daily count >= baseline_mean + k * max(std_floor, baseline_std)
+  std_floor: 1.5
+  min_count: 8                    # and never fewer than this many alerts in a day
+  fallback_mean: 4.5              # used only for a service with no baseline history at all
+  fallback_std: 2.0
+
+customer_impact:
+  burst_std_multiplier: 2.2
+  std_floor: 1.0
+  min_count: 6
+  fallback_mean: 2.0
+  fallback_std: 1.2
+
+control_tests:
+  failed_severity: 4.0
+  passed_severity: 1.0
+  failed_tokens: ["failed", "fail"]

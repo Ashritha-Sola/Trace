@@ -22,12 +22,16 @@ class AuditLogger:
         self.log_path = Path(log_path)
         self.log_path.parent.mkdir(parents=True, exist_ok=True)
         self._lock = Lock()
+        # (path, seq, hash) of the last appended entry; avoids re-reading the whole log on every append
+        self._tail: tuple[Path, int, str] | None = None
 
     def _compute_hash(self, body: dict[str, Any]) -> str:
         canonical = json.dumps(body, sort_keys=True, separators=(",", ":"), default=str)
         return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
     def _last_state(self) -> tuple[int, str]:
+        if self._tail is not None and self._tail[0] == self.log_path and self.log_path.exists():
+            return self._tail[1], self._tail[2]
         if not self.log_path.exists():
             return 0, GENESIS_HASH
         seq = 0
@@ -46,6 +50,7 @@ class AuditLogger:
         with self._lock:
             if self.log_path.exists():
                 self.log_path.unlink()
+            self._tail = None
 
     def log(
         self,
@@ -71,6 +76,7 @@ class AuditLogger:
             entry_dict = {**body, "hash": entry_hash}
             with self.log_path.open("a", encoding="utf-8") as fh:
                 fh.write(json.dumps(entry_dict, default=str) + "\n")
+            self._tail = (self.log_path, seq, entry_hash)
             return AuditEntry(**entry_dict)
 
     def read_entries(self, limit: int | None = None, event_type: str | None = None) -> list[AuditEntry]:

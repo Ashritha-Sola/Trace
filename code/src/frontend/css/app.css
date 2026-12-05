@@ -1,4 +1,4 @@
-/* Workspace styles for the Risk Radar application. Semantic tokens only; builds on components.css + layout.css. */
+/* Workspace styles for the Trace application. Semantic tokens only; builds on components.css + layout.css. */
 
 /* ── Utilities ── */
 .mt-2 { margin-top: var(--sp-2); } .mt-3 { margin-top: var(--sp-3); } .mt-5 { margin-top: var(--sp-5); } .mt-6 { margin-top: var(--sp-6); } .mt-8 { margin-top: var(--sp-8); }
@@ -370,3 +370,29 @@
   .replay .contextbar__label { display: none; }
 }
 .contextbar__group--shrink { min-width: 150px; }
+
+/* ---- Sign-in -------------------------------------------------------------------------------- */
+.auth { min-height: 100vh; display: grid; place-items: center; padding: var(--sp-8, 32px); background: var(--surface-2); }
+.auth__card { width: min(420px, 100%); }
+.auth__card .row > svg { width: 32px; height: 32px; color: var(--accent); }
+
+/* ---- Nav user badge --------------------------------------------------------------------------- */
+.nav__user { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); margin-bottom: var(--sp-3); border-radius: var(--radius-md); border: 1px solid var(--chrome-border); color: var(--chrome-text-strong); }
+.nav__user > svg { width: 18px; height: 18px; flex: none; color: var(--chrome-text); }
+.nav__user .nav__label { display: flex; flex-direction: column; min-width: 0; flex: 1; font-size: var(--fs-dense); }
+.nav__user small { color: var(--chrome-text); font-size: var(--fs-meta); }
+.nav__user .btn { color: var(--chrome-text); }
+.app[data-nav="collapsed"] .nav__user .nav__label { display: none; }
+
+/* ---- Assistant chat --------------------------------------------------------------------------- */
+.chat { display: flex; flex-direction: column; min-height: 60vh; }
+.chat__log { flex: 1; overflow-y: auto; max-height: 62vh; padding: var(--sp-6); display: flex; flex-direction: column; gap: var(--sp-5); }
+.chat__msg { max-width: min(760px, 88%); padding: var(--sp-5) var(--sp-6); border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--surface); }
+.chat__msg p { margin: 0; white-space: pre-wrap; }
+.chat__msg--user { align-self: flex-end; background: var(--accent-soft); border-color: var(--accent-soft); }
+.chat__msg--bot { align-self: flex-start; }
+.chat__form { border-top: 1px solid var(--border); padding: var(--sp-5) var(--sp-6); }
+
+/* ---- Settings form ---------------------------------------------------------------------------- */
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--sp-5) var(--sp-6); }
+.form-grid .field:has(textarea), .form-grid__full { grid-column: 1 / -1; }

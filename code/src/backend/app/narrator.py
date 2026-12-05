@@ -5,8 +5,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-import httpx
-
+from .assistant import AssistantService
 from .audit import AuditLogger
 from .config import AppSettings
 from .schemas import Insight
@@ -27,16 +26,19 @@ class CitationGuardResult:
 class GroundedNarrator:
     """Produces explainable narratives strictly grounded in verified insight evidence IDs."""
 
-    def __init__(self, settings: AppSettings, audit: AuditLogger | None = None) -> None:
+    def __init__(
+        self, settings: AppSettings, audit: AuditLogger | None = None, assistant: AssistantService | None = None
+    ) -> None:
         self.settings = settings
         self.audit = audit
+        self.assistant = assistant or AssistantService(settings)
 
     def narrate(self, insight: Insight) -> CitationGuardResult:
         """Generate narrative via optional LLM or deterministic template, then enforce Citation Guard."""
         allowed_ids = set(insight.evidence) | set(insight.entities) | set(insight.blast_radius)
         template_text = self._deterministic_template(insight)
 
-        if self.settings.llm_api_key:
+        if self.assistant.llm_available():
             llm_text = self._call_optional_llm(insight)
             if llm_text:
                 guarded = self.verify_citations(llm_text, allowed_ids, fallback=template_text)
@@ -57,8 +59,13 @@ class GroundedNarrator:
         return guarded
 
     @staticmethod
-    def verify_citations(text: str, allowed_ids: set[str], fallback: str) -> CitationGuardResult:
-        """Reject any sentence citing record/entity IDs outside the grounded evidence set."""
+    def verify_citations(text: str, allowed_ids: set[str], fallback: str, mode: str = "strict") -> CitationGuardResult:
+        """Reject any sentence citing record/entity IDs outside the grounded evidence set.
+
+        strict:  every sentence must cite at least one allowed ID, otherwise the whole text falls back.
+        lenient: (chat) sentences citing an unknown ID are dropped, uncited connective sentences are kept,
+                 and at least one sentence must carry a verified citation.
+        """
         sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s.strip()]
         if not sentences:
             return CitationGuardResult(verified=True, narrative=fallback, rejected_ids=[], mode="template")
@@ -66,6 +73,7 @@ class GroundedNarrator:
         rejected_ids: list[str] = []
         valid_sentences: list[str] = []
 
+        cited_ok = 0
         for sent in sentences:
             cited = set(ID_TOKEN_PATTERN.findall(sent))
             unknown = sorted(cid for cid in cited if cid not in allowed_ids)
@@ -73,9 +81,27 @@ class GroundedNarrator:
                 rejected_ids.extend(unknown)
             elif cited:
                 valid_sentences.append(sent)
+                cited_ok += 1
+            elif mode == "lenient":
+                valid_sentences.append(sent)
             else:
                 # Sentence without any grounded citation is rejected under strict citation guard
                 rejected_ids.append("<uncited_sentence>")
+
+        if mode == "lenient":
+            if cited_ok == 0:
+                return CitationGuardResult(
+                    verified=False,
+                    narrative=fallback,
+                    rejected_ids=sorted(set(rejected_ids)) or ["<no_verified_citation>"],
+                    mode="template_fallback_after_guard",
+                )
+            return CitationGuardResult(
+                verified=not rejected_ids,
+                narrative=" ".join(valid_sentences),
+                rejected_ids=sorted(set(rejected_ids)),
+                mode="verified" if not rejected_ids else "verified_with_redactions",
+            )
 
         if rejected_ids or not valid_sentences:
             return CitationGuardResult(
@@ -126,10 +152,8 @@ class GroundedNarrator:
         return f"No material emergence raised for [{ev_str}] ({ent_str}): {reason}"
 
     def _call_optional_llm(self, insight: Insight) -> str | None:
-        prompt = (
-            "You are a risk intelligence narrator. Summarize ONLY the facts below in 2 concise sentences. "
-            "CRITICAL RULE: Every sentence MUST explicitly cite at least one ID from Allowed IDs, "
-            "and MUST NOT mention any ID not in Allowed IDs.\n"
+        cfg = self.assistant.effective()
+        facts = (
             f"Status: {insight.status}\n"
             f"Risk: {insight.risk}\n"
             f"Day: {insight.day}\n"
@@ -139,22 +163,6 @@ class GroundedNarrator:
             f"Open Questions: {insight.open_questions}\n"
             f"Why Not: {insight.why_not}\n"
         )
-        try:
-            url = self.settings.llm_base_url.rstrip("/") + "/chat/completions"
-            headers = {
-                "Authorization": f"Bearer {self.settings.llm_api_key}",
-                "Content-Type": "application/json",
-            }
-            payload: dict[str, Any] = {
-                "model": self.settings.llm_model,
-                "messages": [{"role": "user", "content": prompt}],
-                "temperature": 0.1,
-                "max_tokens": 220,
-            }
-            with httpx.Client(timeout=12.0) as client:
-                resp = client.post(url, headers=headers, json=payload)
-                resp.raise_for_status()
-                data = resp.json()
-                return str(data["choices"][0]["message"]["content"]).strip()
-        except Exception:
-            return None
+        return self.assistant.complete(
+            [{"role": "user", "content": facts}], system=str(cfg.get("narrator_prompt") or ""), cfg=cfg
+        )
