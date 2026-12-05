@@ -1,0 +1,20 @@
+services:
+  risk-radar:
+    build:
+      context: .
+      args:
+        INSTALL_ML: "false"
+    ports:
+      - "8000:8000"
+    environment:
+      - RISK_RADAR_STATE_DIR=/app/.state
+      - RISK_RADAR_DATA_DIR=/app/data
+      # Optional: set OPENAI_API_KEY / LLM_API_KEY for LLM-assisted narration (Citation Guard always active)
+      # - OPENAI_API_KEY=${OPENAI_API_KEY}
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config
+      - risk_radar_state:/app/.state
+
+volumes:
+  risk_radar_state:

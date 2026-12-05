@@ -1,100 +1,107 @@
-# [Project Name]
+# Risk Radar — UC04 Temporal Emergence Intelligence
 
-> Replace this whole README with your own — keep the section headings below,
-> since a missing/placeholder README costs you points under the "Artifacts
-> completeness" evaluation category (see the FAQ in the help repo for what's
-> being scored, at a high level).
+**Wells Fargo Code"IT"On Hackathon 2026 — UC04: Detecting Risk Signals That Develop Over Time**
 
-## Table of Contents
-- [Problem](#problem)
-- [Solution](#solution)
-- [Architecture](#architecture)
-- [How to run](#how-to-run)
-- [Tech stack](#tech-stack)
-- [Security](#security)
-- [Team](#team)
+Risk Radar is a deterministic, explainable, Knowledge Graph- and Temporal-Reasoning-based early-warning system. It ingests timestamped risk and operational artifacts (`issue`, `ore`, `incident`, `control_failure`, `defect`, `kri`) day by day, links related evidence across sources in an evolving typed NetworkX Knowledge Graph, detects emerging risks within target detection windows, suppresses uncorrelated noise with `"Why NOT"` explanations, flags contradictory/incomplete evidence as **Ambiguous** for human investigation, and records every event in a tamper-evident SHA-256 hash-chained audit log.
 
-## Problem
-Your team's use case is in [`USE_CASE.md`](USE_CASE.md) (assigned by the organisers); the problem statement PDF
-and its synthetic data arrive in [`docs/`](docs/) on Fri 4 Dec.
-What's the specific gap you're closing, and for whom?
-
-## Solution
-What does your solution do? Who is it for? What's the core user flow?
-
-## Architecture
-See [`artifacts/arch/`](artifacts/arch/) for the diagram. Summarize the key
-components and data flow here in 3-5 sentences.
-
-## How to run
-```bash
-# Clone
-git clone <this-repo-url>
-cd <this-repo>
-
-# Build & run (Docker is the expected path: replace the placeholder Dockerfile at the repo root with your own)
-docker build -t my-submission .
-docker run --env-file .env -p 8080:8080 my-submission
-
-# Or run tests locally
-cd code
-pip install -r requirements.txt   # or: npm install / mvn install / go build ...
-pytest                            # or your stack's test runner
-```
-
-## Tech stack
-- **Frontend:**
-- **Backend:**
-- **Database:**
-- **Other (LLM/GenAI APIs, infra, etc.):**
-
-## Security
-Briefly describe: where secrets/config come from (should be `.env`, never
-committed — see `.env.example`), whether/how you handle any PII in your
-data, and anything else a reviewer should know.
-
-## Team
-Team name and members are in `submission.yaml`. Add each member's role here:
-- [Member name](https://github.com/<username>): role
+> **No Hardcoded Fake Data**: Risk Radar ships clean with zero synthetic demo data baked into the runtime. Use `pyseed.py` (or the dashboard upload button / `POST /api/seed`) to seed your dataset (`challenges.txt`, CSVs, JSON, JSONL, or ZIP), and the Knowledge Graph, temporal timelines, insights, and evaluation metrics are generated dynamically from your seeded data.
 
 ---
-### Must-have files (delete this section before submitting)
-We build, test and run every repo automatically from a fresh clone, without internet access, before the judges
-review the finalists. A repo that builds and runs gets credit for those checks. If it doesn't build in our sandbox,
-you don't lose points for it: those checks just aren't scored, and organisers look at it by hand. A repo with **no
-Dockerfile** (or still the placeholder) can't earn them at all.
 
-Use the **Submission self-check** to make sure yours works: **Actions → Submission self-check → Run workflow**, then
-open the run's Summary (or run `bash .github/scripts/self-check.sh` if you have Docker). It's advisory and doesn't
-affect your score. Run it after big changes and once more before the freeze.
+## Quick Start (Local Python)
 
-| File | Why it matters |
-|---|---|
-| Your own `Dockerfile` at the repo root (or in `code/`) | We build and start your app from it. The `Dockerfile` in the template is a **placeholder** with the rules in it: replace the whole file |
-| Every file your Dockerfile copies, e.g. `code/requirements.txt` / `package.json` / `pom.xml` / `go.mod` | A missing one fails the build: in our dry run, 2 of 10 builds failed on a missing `code/requirements.txt` |
-| Your test tool **inside the image**: `pytest` in `requirements.txt` / `jest` in `devDependencies` | We run your tests inside your own image; without the test tool they can't run at all |
-| An app that listens on `0.0.0.0` on the port your Dockerfile `EXPOSE`s, ideally with a `GET /health` route | We start the container and check it answers; `127.0.0.1`/`localhost` can't be reached from outside the container |
-| Tests under `code/test/` that pass **without internet** | Tests run with no network: mock LLM and other external API calls |
-| `README.md` (your own, all sections), `artifacts/arch/` diagram, `artifacts/demo/DEMO.md` link | Scored as artifacts |
-| Your deck in `docs/` (`CodeItOn_LT_Demo_UC##_Team##_2026.pptx`), copied from `docs/Presentation template/` | Used for the finalist presentation and judging |
-| `.env.example` (names only, no real values) and `submission.yaml` as we filled it in | Needed to start the app; identifies your team |
-
-Or check it by hand from a fresh clone:
 ```bash
-git clone <this-repo-url> check && cd check
-docker build -t check .
-docker run --rm --network=none check python -m pytest   # or: npm test / mvn -o test
+# 1. Activate the virtual environment (or create one with uv/python -m venv)
+source .venv/bin/activate
+
+# 2. Seed your dataset using pyseed (e.g. challenges.txt, raw_data.zip, or a CSV folder)
+python pyseed.py challenges.txt
+
+# 3. Start the Risk Radar API & Dashboard
+uvicorn backend.app.main:app --host 0.0.0.0 --port 8000
 ```
 
-### Submission checklist (delete before submitting)
-- [ ] Deleted all `Delete this file` placeholder READMEs under `code/src`, `code/test`, `artifacts/arch`, `artifacts/demo`
-- [ ] Left `submission.yaml` as the organisers filled it in (team and use case come from the roster)
-- [ ] Added a real architecture diagram to `artifacts/arch/`
-- [ ] Added a demo link to `artifacts/demo/DEMO.md` **before the 06:00 hard freeze** (unlisted YouTube / Loom)
-- [ ] Added your deck to `docs/` as `CodeItOn_LT_Demo_UC##_Team##_2026.pptx`, every `[placeholder]` filled in, guidance slide deleted
-- [ ] Replaced the placeholder `Dockerfile` with your own; it builds **from a fresh clone** (every file it copies is committed) and the app responds on its exposed port
-- [ ] Tests exist under `code/test`, the test tool is installed in the image, and they pass with no internet
-- [ ] `.env.example` lists every required environment variable (no real secrets)
-- [ ] No committed secrets, API keys, or real personal data anywhere in the repo
-- [ ] Ran **Actions → Submission self-check → Run workflow** on your final code: green (or you know why it isn't)
-- [ ] Everything pushed before **06:00**: the repo becomes read-only then, with no grace period
+Open **http://localhost:8000** in your browser.
+
+---
+
+## Quick Start (Docker / One Command)
+
+```bash
+docker compose up --build
+```
+
+Then seed live against the running container:
+
+```bash
+python pyseed.py path/to/your_data_or_challenges.txt --server http://localhost:8000
+```
+
+To build with offline `sentence-transformers` (`all-MiniLM-L6-v2`) baked into the image:
+
+```bash
+docker build --build-arg INSTALL_ML=true -t risk-radar:ml .
+```
+
+---
+
+## Using `pyseed.py`
+
+`pyseed.py` accepts any `.csv`, `.json`, `.jsonl`, `.zip`, directory of CSV/JSON files, or `.txt` (`challenges.txt` formatted as CSV, JSON, or JSONL). Column names are automatically mapped using `config/column_mapping.yaml`.
+
+```bash
+# Seed a file or directory locally and run all simulated days
+python pyseed.py challenges.txt
+
+# Seed with a separate ground-truth file
+python pyseed.py ./raw_data --ground-truth ./ground_truth.csv
+
+# Push live to a running Risk Radar server and keep clock at Day 0 for live scrubbing
+python pyseed.py ./raw_data.zip --server http://localhost:8000 --no-run
+
+# Append additional records without clearing existing seeded data
+python pyseed.py extra_events.csv --append
+```
+
+---
+
+## Running the Evaluation Harness
+
+Evaluate detection accuracy, earliest/latest acceptable day-window compliance, and false-alert rate against ground truth:
+
+```bash
+# Evaluate currently seeded data + ground truth
+python evaluate.py
+
+# Evaluate directly from a dataset path + ground truth file
+python evaluate.py --data ./raw_data --ground-truth ./ground_truth.csv
+
+# Run grid-search threshold tuning
+python evaluate.py --tune
+```
+
+---
+
+## Running Automated Tests
+
+```bash
+pytest -v
+```
+
+---
+
+## Project Structure
+
+- `backend/app/schemas.py` — Canonical `Record`, `Insight`, `GraphDiff`, `GroundTruthEntry`, and `AuditEntry` models
+- `backend/app/ingestion.py` — Multi-format CSV/JSON/JSONL/ZIP/`challenges.txt` normalizer & schema mapper
+- `backend/app/semantics.py` — Deterministic semantic engine (`all-MiniLM-L6-v2` offline when installed, TF-IDF word+char n-gram cosine fallback)
+- `backend/app/graph.py` — Typed NetworkX Knowledge Graph, Hybrid Linking, Daily Diffs, Blast Radius, Louvain Novelty Discovery
+- `backend/app/temporal.py` — Rolling-window multi-factor scoring, Contradiction/Incompleteness/Delay penalties, Three-State Decision (`emerging` / `ambiguous` / `none`), Trajectory Projection
+- `backend/app/narrator.py` — Grounded narrator + strict Citation Guard + optional LLM narration
+- `backend/app/audit.py` — Tamper-evident SHA-256 hash-chained JSONL audit log & integrity verifier
+- `backend/app/replay.py` — Stateful simulated clock (`step`, `seek`, `run_all`, `reset`) & Graph Q&A
+- `backend/app/eval_harness.py` — Scenario-level window evaluation & threshold grid-search tuner
+- `backend/app/main.py` — FastAPI REST API + static dashboard host
+- `frontend/` — Interactive single-page Risk Radar dashboard (zero external CDN dependencies)
+- `config/` — Tunable `thresholds.yaml` and `column_mapping.yaml`
+- `docs/` — Architecture, AI Safeguards, and Executive Summary
