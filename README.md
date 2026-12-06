@@ -186,8 +186,8 @@ Models, prompts, rules and safeguards are described in [`docs/project/AI_SAFEGUA
 
 ## Team
 The team is listed in [`submission.yaml`](submission.yaml) (team T20):
-- [Ashritha Sola](https://github.com/Ashritha-Sola): *role to be added*
-- [KanishCodes](https://github.com/KanishCodes): *role to be added*
-- [Jackdope](https://github.com/Jackdope): *role to be added*
-- [manasa-0715](https://github.com/manasa-0715): *role to be added*
-- [naurinshabeer](https://github.com/naurinshabeer): *role to be added*
+- [Ashritha Sola](https://github.com/Ashritha-Sola): API, Frontend & Deployment Lead
+- [KanishCodes](https://github.com/KanishCodes): Ingestion & Audit Lead
+- [Jackdope](https://github.com/Jackdope): AI & Knowledge Graph Lead
+- [manasa-0715](https://github.com/manasa-0715): Temporal Detection & Evaluation Lead
+- [naurinshabeer](https://github.com/naurinshabeer): Data & Schema Lead
