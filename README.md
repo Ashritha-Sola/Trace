@@ -69,7 +69,6 @@ Data flows as follows:
 
 **With PostgreSQL (recommended)**
 ```bash
-git clone <this-repo-url>
 cd <this-repo>
 cp .env.example .env          # set POSTGRES_PASSWORD; optionally LLM_API_KEY, TRACE_ADMIN_*
 docker compose up --build
